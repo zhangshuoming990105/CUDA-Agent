@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/softplus_tensor_core.cu": {
+    "mtime": 1770060435.6950061,
+    "size": 1731,
+    "hash": "18430531e39e7cef203e81730b88532742d569a0f76644820f532ef69b8f0063"
+  },
+  "kernels/softplus_tensor_core_binding.cpp": {
+    "mtime": 1770060063.0944226,
+    "size": 1191,
+    "hash": "17ba36a792e9734fd3c610c68fc91e7c00a936c51e4c2fd44fc43b36c2dfa86e"
+  }
+}

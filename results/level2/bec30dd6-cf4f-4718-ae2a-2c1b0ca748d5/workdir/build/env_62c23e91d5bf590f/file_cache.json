@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/fused_bias_scale_batchnorm_avgpool.cu": {
+    "mtime": 1770055034.4740865,
+    "size": 3666,
+    "hash": "ea55c283bfb3b2ec7c5a08fbabca304c08ec7f7c6ec483ce51ee0d2dc7c1951d"
+  },
+  "kernels/fused_bias_scale_batchnorm_avgpool_binding.cpp": {
+    "mtime": 1770055177.4566007,
+    "size": 2807,
+    "hash": "3f8cc7f1ba3892abdcf26d5b17c3cbf5366d8bf3bfe46539dcf223fe451e25b3"
+  }
+}

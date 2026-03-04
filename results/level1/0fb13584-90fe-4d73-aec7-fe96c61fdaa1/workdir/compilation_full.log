@@ -1,0 +1,398 @@
+=== Compilation Failed ===
+Command: Compiling 9 source files
+Build directory: build/env_d24bb5d0d38682a7
+TORCH_CUDA_ARCH_LIST: 9.0
+
+=== Full Output ===
+
+[92mSuccessfully preprocessed all matching files.[0m
+
+Error building extension 'cuda_extension': [1/10] c++ -MMD -MF conv_transpose_cuda_hip.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_cuda_hip.cpp -o conv_transpose_cuda_hip.o -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
+FAILED: conv_transpose_cuda_hip.o 
+c++ -MMD -MF conv_transpose_cuda_hip.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_cuda_hip.cpp -o conv_transpose_cuda_hip.o -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_cuda_hip.cpp:4:10: fatal error: cudnn.h: No such file or directory
+    4 | #include <cudnn.h>
+      |          ^~~~~~~~~
+compilation terminated.
+[2/10] c++ -MMD -MF conv_cuda_hip.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_cuda_hip.cpp -o conv_cuda_hip.o -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
+FAILED: conv_cuda_hip.o 
+c++ -MMD -MF conv_cuda_hip.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_cuda_hip.cpp -o conv_cuda_hip.o -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_cuda_hip.cpp:4:10: fatal error: cudnn.h: No such file or directory
+    4 | #include <cudnn.h>
+      |          ^~~~~~~~~
+compilation terminated.
+[3/10] /opt/dtk/bin/hipcc  -DWITH_HIP -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2 -DCUDA_HAS_FP16=1 -D__HIP_NO_HALF_OPERATORS__=1 -D__HIP_NO_HALF_CONVERSIONS__=1 -O3 --use_fast_math --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -fno-gpu-rdc -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/depthwise_conv.hip -o depthwise_conv.cuda.o 
+FAILED: depthwise_conv.cuda.o 
+/opt/dtk/bin/hipcc  -DWITH_HIP -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2 -DCUDA_HAS_FP16=1 -D__HIP_NO_HALF_OPERATORS__=1 -D__HIP_NO_HALF_CONVERSIONS__=1 -O3 --use_fast_math --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -fno-gpu-rdc -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/depthwise_conv.hip -o depthwise_conv.cuda.o 
+dcc: error: unsupported option '--use_fast_math'
+[4/10] /opt/dtk/bin/hipcc  -DWITH_HIP -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2 -DCUDA_HAS_FP16=1 -D__HIP_NO_HALF_OPERATORS__=1 -D__HIP_NO_HALF_CONVERSIONS__=1 -O3 --use_fast_math --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -fno-gpu-rdc -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/pointwise_conv.hip -o pointwise_conv.cuda.o 
+FAILED: pointwise_conv.cuda.o 
+/opt/dtk/bin/hipcc  -DWITH_HIP -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2 -DCUDA_HAS_FP16=1 -D__HIP_NO_HALF_OPERATORS__=1 -D__HIP_NO_HALF_CONVERSIONS__=1 -O3 --use_fast_math --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -fno-gpu-rdc -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/pointwise_conv.hip -o pointwise_conv.cuda.o 
+dcc: error: unsupported option '--use_fast_math'
+[5/10] c++ -MMD -MF binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/binding.cpp -o binding.o -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
+In file included from /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/binding.cpp:2:
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+[6/10] c++ -MMD -MF conv_hip_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp -o conv_hip_binding.o -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
+FAILED: conv_hip_binding.o 
+c++ -MMD -MF conv_hip_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp -o conv_hip_binding.o -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
+In file included from /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:8:
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:10:17: error: variable or field ‘conv_cuda_forward’ declared void
+   10 | extern "C" void conv_cuda_forward(
+      |                 ^~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:11:5: error: ‘cudnnHandle_t’ was not declared in this scope
+   11 |     cudnnHandle_t handle,
+      |     ^~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:12:5: error: expected primary-expression before ‘const’
+   12 |     const float* input, const float* weight, const float* bias, float* output,
+      |     ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:12:25: error: expected primary-expression before ‘const’
+   12 |     const float* input, const float* weight, const float* bias, float* output,
+      |                         ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:12:46: error: expected primary-expression before ‘const’
+   12 |     const float* input, const float* weight, const float* bias, float* output,
+      |                                              ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:12:65: error: expected primary-expression before ‘float’
+   12 |     const float* input, const float* weight, const float* bias, float* output,
+      |                                                                 ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:13:5: error: expected primary-expression before ‘const’
+   13 |     const int* input_dims, const int* weight_dims, const int* output_dims,
+      |     ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:13:28: error: expected primary-expression before ‘const’
+   13 |     const int* input_dims, const int* weight_dims, const int* output_dims,
+      |                            ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:13:52: error: expected primary-expression before ‘const’
+   13 |     const int* input_dims, const int* weight_dims, const int* output_dims,
+      |                                                    ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:14:5: error: expected primary-expression before ‘const’
+   14 |     const int* stride, const int* padding, const int* dilation,
+      |     ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:14:24: error: expected primary-expression before ‘const’
+   14 |     const int* stride, const int* padding, const int* dilation,
+      |                        ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:14:44: error: expected primary-expression before ‘const’
+   14 |     const int* stride, const int* padding, const int* dilation,
+      |                                            ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:15:5: error: expected primary-expression before ‘int’
+   15 |     int ndim, void* workspace, size_t ws_size);
+      |     ^~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:15:15: error: expected primary-expression before ‘void’
+   15 |     int ndim, void* workspace, size_t ws_size);
+      |               ^~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:15:39: error: expected primary-expression before ‘ws_size’
+   15 |     int ndim, void* workspace, size_t ws_size);
+      |                                       ^~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:17:19: warning: ‘conv_cuda_workspace_size’ initialized and declared ‘extern’
+   17 | extern "C" size_t conv_cuda_workspace_size(
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:18:5: error: ‘cudnnHandle_t’ was not declared in this scope
+   18 |     cudnnHandle_t handle, const int* input_dims, const int* weight_dims,
+      |     ^~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:18:27: error: expected primary-expression before ‘const’
+   18 |     cudnnHandle_t handle, const int* input_dims, const int* weight_dims,
+      |                           ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:18:50: error: expected primary-expression before ‘const’
+   18 |     cudnnHandle_t handle, const int* input_dims, const int* weight_dims,
+      |                                                  ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:19:5: error: expected primary-expression before ‘const’
+   19 |     const int* output_dims, const int* stride, const int* padding,
+      |     ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:19:29: error: expected primary-expression before ‘const’
+   19 |     const int* output_dims, const int* stride, const int* padding,
+      |                             ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:19:48: error: expected primary-expression before ‘const’
+   19 |     const int* output_dims, const int* stride, const int* padding,
+      |                                                ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:20:5: error: expected primary-expression before ‘const’
+   20 |     const int* dilation, int ndim);
+      |     ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:20:26: error: expected primary-expression before ‘int’
+   20 |     const int* dilation, int ndim);
+      |                          ^~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:20:34: error: expression list treated as compound expression in initializer [-fpermissive]
+   20 |     const int* dilation, int ndim);
+      |                                  ^
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp: In function ‘at::Tensor conv_cuda(at::Tensor, at::Tensor, std::optional<at::Tensor>, const std::vector<int>&, const std::vector<int>&, const std::vector<int>&)’:
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:40:5: error: ‘cudnnHandle_t’ was not declared in this scope
+   40 |     cudnnHandle_t handle = at::native::getCudnnHandle();
+      |     ^~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:50:9: error: ‘cudnnTensorDescriptor_t’ was not declared in this scope; did you mean ‘miopenTensorDescriptor_t’?
+   50 |         cudnnTensorDescriptor_t in_d, out_d;
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenTensorDescriptor_t
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:51:9: error: ‘cudnnFilterDescriptor_t’ was not declared in this scope
+   51 |         cudnnFilterDescriptor_t w_d;
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:52:9: error: ‘cudnnConvolutionDescriptor_t’ was not declared in this scope; did you mean ‘miopenConvolutionDescriptor_t’?
+   52 |         cudnnConvolutionDescriptor_t c_d;
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenConvolutionDescriptor_t
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:53:38: error: ‘in_d’ was not declared in this scope
+   53 |         cudnnCreateTensorDescriptor(&in_d);
+      |                                      ^~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:53:9: error: ‘cudnnCreateTensorDescriptor’ was not declared in this scope; did you mean ‘miopenCreateTensorDescriptor’?
+   53 |         cudnnCreateTensorDescriptor(&in_d);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenCreateTensorDescriptor
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:54:38: error: ‘w_d’ was not declared in this scope
+   54 |         cudnnCreateFilterDescriptor(&w_d);
+      |                                      ^~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:54:9: error: ‘cudnnCreateFilterDescriptor’ was not declared in this scope
+   54 |         cudnnCreateFilterDescriptor(&w_d);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:55:43: error: ‘c_d’ was not declared in this scope
+   55 |         cudnnCreateConvolutionDescriptor(&c_d);
+      |                                           ^~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:55:9: error: ‘cudnnCreateConvolutionDescriptor’ was not declared in this scope; did you mean ‘miopenCreateConvolutionDescriptor’?
+   55 |         cudnnCreateConvolutionDescriptor(&c_d);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenCreateConvolutionDescriptor
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:61:42: error: ‘CUDNN_DATA_FLOAT’ was not declared in this scope
+   61 |         cudnnSetTensorNdDescriptor(in_d, CUDNN_DATA_FLOAT, ndim, in_dims.data(), in_s.data());
+      |                                          ^~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:61:9: error: ‘cudnnSetTensorNdDescriptor’ was not declared in this scope; did you mean ‘miopenSetTensorDescriptor’?
+   61 |         cudnnSetTensorNdDescriptor(in_d, CUDNN_DATA_FLOAT, ndim, in_dims.data(), in_s.data());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenSetTensorDescriptor
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:62:59: error: ‘CUDNN_TENSOR_NCHW’ was not declared in this scope
+   62 |         cudnnSetFilterNdDescriptor(w_d, CUDNN_DATA_FLOAT, CUDNN_TENSOR_NCHW, ndim, w_dims.data());
+      |                                                           ^~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:62:9: error: ‘cudnnSetFilterNdDescriptor’ was not declared in this scope
+   62 |         cudnnSetFilterNdDescriptor(w_d, CUDNN_DATA_FLOAT, CUDNN_TENSOR_NCHW, ndim, w_dims.data());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:64:58: error: ‘CUDNN_CROSS_CORRELATION’ was not declared in this scope
+   64 |                                         dilation.data(), CUDNN_CROSS_CORRELATION, CUDNN_DATA_FLOAT);
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:63:9: error: ‘cudnnSetConvolutionNdDescriptor’ was not declared in this scope; did you mean ‘miopenGetConvolutionNdDescriptor’?
+   63 |         cudnnSetConvolutionNdDescriptor(c_d, ndim-2, padding.data(), stride.data(),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenGetConvolutionNdDescriptor
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:65:9: error: ‘cudnnGetConvolutionNdForwardOutputDim’ was not declared in this scope; did you mean ‘miopenGetConvolutionNdForwardOutputDim’?
+   65 |         cudnnGetConvolutionNdForwardOutputDim(c_d, in_d, w_d, ndim, out_dims.data());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenGetConvolutionNdForwardOutputDim
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:67:9: error: ‘cudnnDestroyTensorDescriptor’ was not declared in this scope; did you mean ‘miopenDestroyTensorDescriptor’?
+   67 |         cudnnDestroyTensorDescriptor(in_d);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenDestroyTensorDescriptor
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:68:9: error: ‘cudnnDestroyFilterDescriptor’ was not declared in this scope
+   68 |         cudnnDestroyFilterDescriptor(w_d);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:69:9: error: ‘cudnnDestroyConvolutionDescriptor’ was not declared in this scope; did you mean ‘miopenDestroyConvolutionDescriptor’?
+   69 |         cudnnDestroyConvolutionDescriptor(c_d);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenDestroyConvolutionDescriptor
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:79:47: error: ‘handle’ was not declared in this scope; did you mean ‘pybind11::handle’?
+   79 |     size_t ws_size = conv_cuda_workspace_size(handle, in_dims.data(), w_dims.data(),
+      |                                               ^~~~~~
+      |                                               pybind11::handle
+In file included from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/detail/type_caster_base.h:12,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/cast.h:15,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/attr.h:14,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/detail/class.h:12,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/pybind11.h:13,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/utils/pybind.h:9,
+                 from /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:5:
+/usr/local/lib/python3.10/dist-packages/torch/include/pybind11/pytypes.h:218:7: note: ‘pybind11::handle’ declared here
+  218 | class handle : public detail::object_api<handle> {
+      |       ^~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:79:46: error: ‘conv_cuda_workspace_size’ cannot be used as a function
+   79 |     size_t ws_size = conv_cuda_workspace_size(handle, in_dims.data(), w_dims.data(),
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   80 |                                               out_dims.data(), stride.data(), padding.data(),
+      |                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   81 |                                               dilation.data(), ndim);
+      |                                               ~~~~~~~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_hip_binding.cpp:85:5: error: ‘conv_cuda_forward’ was not declared in this scope
+   85 |     conv_cuda_forward(handle,
+      |     ^~~~~~~~~~~~~~~~~
+[7/10] c++ -MMD -MF conv_transpose_hip_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp -o conv_transpose_hip_binding.o -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
+FAILED: conv_transpose_hip_binding.o 
+c++ -MMD -MF conv_transpose_hip_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp -o conv_transpose_hip_binding.o -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
+In file included from /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:8:
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:10:17: error: variable or field ‘conv_transpose_forward’ declared void
+   10 | extern "C" void conv_transpose_forward(
+      |                 ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:11:5: error: ‘cudnnHandle_t’ was not declared in this scope
+   11 |     cudnnHandle_t handle,
+      |     ^~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:12:5: error: expected primary-expression before ‘const’
+   12 |     const float* input, const float* weight, const float* bias, float* output,
+      |     ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:12:25: error: expected primary-expression before ‘const’
+   12 |     const float* input, const float* weight, const float* bias, float* output,
+      |                         ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:12:46: error: expected primary-expression before ‘const’
+   12 |     const float* input, const float* weight, const float* bias, float* output,
+      |                                              ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:12:65: error: expected primary-expression before ‘float’
+   12 |     const float* input, const float* weight, const float* bias, float* output,
+      |                                                                 ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:13:5: error: expected primary-expression before ‘const’
+   13 |     const int* input_dims, const int* weight_dims, const int* output_dims,
+      |     ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:13:28: error: expected primary-expression before ‘const’
+   13 |     const int* input_dims, const int* weight_dims, const int* output_dims,
+      |                            ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:13:52: error: expected primary-expression before ‘const’
+   13 |     const int* input_dims, const int* weight_dims, const int* output_dims,
+      |                                                    ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:14:5: error: expected primary-expression before ‘const’
+   14 |     const int* stride, const int* padding, const int* dilation,
+      |     ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:14:24: error: expected primary-expression before ‘const’
+   14 |     const int* stride, const int* padding, const int* dilation,
+      |                        ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:14:44: error: expected primary-expression before ‘const’
+   14 |     const int* stride, const int* padding, const int* dilation,
+      |                                            ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:15:5: error: expected primary-expression before ‘int’
+   15 |     int ndim, void* workspace, size_t ws_size);
+      |     ^~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:15:15: error: expected primary-expression before ‘void’
+   15 |     int ndim, void* workspace, size_t ws_size);
+      |               ^~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:15:39: error: expected primary-expression before ‘ws_size’
+   15 |     int ndim, void* workspace, size_t ws_size);
+      |                                       ^~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp: In function ‘at::Tensor conv_transpose_cuda(at::Tensor, at::Tensor, std::optional<at::Tensor>, const std::vector<int>&, const std::vector<int>&, const std::vector<int>&, const std::vector<int>&)’:
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:47:5: error: ‘cudnnHandle_t’ was not declared in this scope
+   47 |     cudnnHandle_t handle = at::native::getCudnnHandle();
+      |     ^~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:50:9: error: ‘cudnnTensorDescriptor_t’ was not declared in this scope; did you mean ‘miopenTensorDescriptor_t’?
+   50 |         cudnnTensorDescriptor_t in_d, out_d;
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenTensorDescriptor_t
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:51:9: error: ‘cudnnFilterDescriptor_t’ was not declared in this scope
+   51 |         cudnnFilterDescriptor_t w_d;
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:52:9: error: ‘cudnnConvolutionDescriptor_t’ was not declared in this scope; did you mean ‘miopenConvolutionDescriptor_t’?
+   52 |         cudnnConvolutionDescriptor_t c_d;
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenConvolutionDescriptor_t
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:53:38: error: ‘in_d’ was not declared in this scope
+   53 |         cudnnCreateTensorDescriptor(&in_d);
+      |                                      ^~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:53:9: error: ‘cudnnCreateTensorDescriptor’ was not declared in this scope; did you mean ‘miopenCreateTensorDescriptor’?
+   53 |         cudnnCreateTensorDescriptor(&in_d);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenCreateTensorDescriptor
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:54:38: error: ‘out_d’ was not declared in this scope
+   54 |         cudnnCreateTensorDescriptor(&out_d);
+      |                                      ^~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:55:38: error: ‘w_d’ was not declared in this scope
+   55 |         cudnnCreateFilterDescriptor(&w_d);
+      |                                      ^~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:55:9: error: ‘cudnnCreateFilterDescriptor’ was not declared in this scope
+   55 |         cudnnCreateFilterDescriptor(&w_d);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:56:43: error: ‘c_d’ was not declared in this scope
+   56 |         cudnnCreateConvolutionDescriptor(&c_d);
+      |                                           ^~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:56:9: error: ‘cudnnCreateConvolutionDescriptor’ was not declared in this scope; did you mean ‘miopenCreateConvolutionDescriptor’?
+   56 |         cudnnCreateConvolutionDescriptor(&c_d);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenCreateConvolutionDescriptor
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:65:42: error: ‘CUDNN_DATA_FLOAT’ was not declared in this scope
+   65 |         cudnnSetTensorNdDescriptor(in_d, CUDNN_DATA_FLOAT, ndim, in_dims.data(), in_s.data());
+      |                                          ^~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:65:9: error: ‘cudnnSetTensorNdDescriptor’ was not declared in this scope; did you mean ‘miopenSetTensorDescriptor’?
+   65 |         cudnnSetTensorNdDescriptor(in_d, CUDNN_DATA_FLOAT, ndim, in_dims.data(), in_s.data());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenSetTensorDescriptor
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:67:59: error: ‘CUDNN_TENSOR_NCHW’ was not declared in this scope
+   67 |         cudnnSetFilterNdDescriptor(w_d, CUDNN_DATA_FLOAT, CUDNN_TENSOR_NCHW, ndim, w_dims.data());
+      |                                                           ^~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:67:9: error: ‘cudnnSetFilterNdDescriptor’ was not declared in this scope
+   67 |         cudnnSetFilterNdDescriptor(w_d, CUDNN_DATA_FLOAT, CUDNN_TENSOR_NCHW, ndim, w_dims.data());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:69:58: error: ‘CUDNN_CROSS_CORRELATION’ was not declared in this scope
+   69 |                                         dilation.data(), CUDNN_CROSS_CORRELATION, CUDNN_DATA_FLOAT);
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:68:9: error: ‘cudnnSetConvolutionNdDescriptor’ was not declared in this scope; did you mean ‘miopenGetConvolutionNdDescriptor’?
+   68 |         cudnnSetConvolutionNdDescriptor(c_d, ndim-2, padding.data(), stride.data(),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenGetConvolutionNdDescriptor
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:70:54: error: ‘handle’ was not declared in this scope; did you mean ‘pybind11::handle’?
+   70 |         cudnnGetConvolutionBackwardDataWorkspaceSize(handle, w_d, in_d, c_d, out_d,
+      |                                                      ^~~~~~
+      |                                                      pybind11::handle
+In file included from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/detail/type_caster_base.h:12,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/cast.h:15,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/attr.h:14,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/detail/class.h:12,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/pybind11.h:13,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/utils/pybind.h:9,
+                 from /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:5:
+/usr/local/lib/python3.10/dist-packages/torch/include/pybind11/pytypes.h:218:7: note: ‘pybind11::handle’ declared here
+  218 | class handle : public detail::object_api<handle> {
+      |       ^~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:71:54: error: ‘CUDNN_CONVOLUTION_BWD_DATA_ALGO_0’ was not declared in this scope
+   71 |                                                      CUDNN_CONVOLUTION_BWD_DATA_ALGO_0, &ws_size);
+      |                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:70:9: error: ‘cudnnGetConvolutionBackwardDataWorkspaceSize’ was not declared in this scope; did you mean ‘miopenConvolutionBackwardDataGetWorkSpaceSize’?
+   70 |         cudnnGetConvolutionBackwardDataWorkspaceSize(handle, w_d, in_d, c_d, out_d,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenConvolutionBackwardDataGetWorkSpaceSize
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:73:9: error: ‘cudnnDestroyTensorDescriptor’ was not declared in this scope; did you mean ‘miopenDestroyTensorDescriptor’?
+   73 |         cudnnDestroyTensorDescriptor(in_d);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenDestroyTensorDescriptor
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:75:9: error: ‘cudnnDestroyFilterDescriptor’ was not declared in this scope
+   75 |         cudnnDestroyFilterDescriptor(w_d);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:76:9: error: ‘cudnnDestroyConvolutionDescriptor’ was not declared in this scope; did you mean ‘miopenDestroyConvolutionDescriptor’?
+   76 |         cudnnDestroyConvolutionDescriptor(c_d);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         miopenDestroyConvolutionDescriptor
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:82:28: error: ‘handle’ was not declared in this scope; did you mean ‘pybind11::handle’?
+   82 |     conv_transpose_forward(handle,
+      |                            ^~~~~~
+      |                            pybind11::handle
+In file included from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/detail/type_caster_base.h:12,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/cast.h:15,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/attr.h:14,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/detail/class.h:12,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/pybind11/pybind11.h:13,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/utils/pybind.h:9,
+                 from /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:5:
+/usr/local/lib/python3.10/dist-packages/torch/include/pybind11/pytypes.h:218:7: note: ‘pybind11::handle’ declared here
+  218 | class handle : public detail::object_api<handle> {
+      |       ^~~~~~
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/conv_transpose_hip_binding.cpp:82:5: error: ‘conv_transpose_forward’ was not declared in this scope; did you mean ‘conv_transpose_cuda’?
+   82 |     conv_transpose_forward(handle,
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+      |     conv_transpose_cuda
+[8/10] c++ -MMD -MF depthwise_conv_binding_hip.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/depthwise_conv_binding_hip.cpp -o depthwise_conv_binding_hip.o -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
+In file included from /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/depthwise_conv_binding_hip.cpp:7:
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+[9/10] c++ -MMD -MF pointwise_conv_binding_hip.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/pointwise_conv_binding_hip.cpp -o pointwise_conv_binding_hip.o -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
+In file included from /workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/pointwise_conv_binding_hip.cpp:7:
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/0fb13584-90fe-4d73-aec7-fe96c61fdaa1/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+ninja: build stopped: subcommand failed.

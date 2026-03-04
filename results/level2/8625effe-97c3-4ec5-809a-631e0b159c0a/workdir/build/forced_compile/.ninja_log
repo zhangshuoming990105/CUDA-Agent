@@ -1,0 +1,7 @@
+# ninja log v5
+1	3838	1772619965172406297	binding.o	abb112cdec42b884
+0	1924	1772626763138813211	fused_bias_scale_sigmoid.cuda.o	551bc5c836aff763
+0	1944	1772626763160813297	fused_softmax_bias_scale_sigmoid.cuda.o	391d6db550bc3ff7
+0	4004	1772626765225821361	binding.o	8571a32d8673a534
+0	9995	1772626771216844755	fused_softmax_bias_scale_sigmoid_binding_hip.o	c407a5b686b3e680
+1	10387	1772626771608846286	fused_bias_scale_sigmoid_binding_hip.o	8f93fa097a72b10a

@@ -1,0 +1,17 @@
+# ninja log v7
+0	1169	1770053555648157172	fused_scale_batchnorm_avgpool.cuda.o	2c2e0b88a795ec6a
+0	5450	1770053555648157172	binding.o	db5c2268bf3967bb
+1	16654	1770053555648157172	fused_scale_batchnorm_avgpool_binding.o	5b7531a231c62904
+16654	17015	1770053572300449083	cuda_extension.so	b426f445fa3dccf1
+1	594	1770053664678068443	conv_transpose_cuda.o	9b1062e24fd9504b
+2	17506	1770053792132302155	conv_transpose_cuda_binding.o	ecd7c054f7dca329
+17506	18029	1770053809636608862	cuda_extension.so	f1fdffed7d901ec2
+1	1123	1770054136038327886	fused_scale_batchnorm_avgpool.cuda.o	2c2e0b88a795ec6a
+1123	1658	1770054137158347511	cuda_extension.so	f1fdffed7d901ec2
+1	1257	1770054803926032735	fused_convtranspose_bias_scale_batchnorm_avgpool.cuda.o	a0d579828a66329b
+2	16709	1770054803926032735	fused_convtranspose_bias_scale_batchnorm_avgpool_binding.o	35c8d61778817ad9
+16709	17251	1770054820634326518	cuda_extension.so	5eeefb0a8aa6e41d
+2	1149	1770055192796870338	fused_bias_scale_batchnorm_avgpool.cuda.o	693a49cc0321416a
+3	16371	1770055192800870408	fused_bias_scale_batchnorm_avgpool_binding.o	67adde0bf22c72a6
+16371	16884	1770055209165158142	cuda_extension.so	4401bcc17191f3ea
+2	336	1770055510798462348	cuda_extension.so	72f1483ae1c8f99b

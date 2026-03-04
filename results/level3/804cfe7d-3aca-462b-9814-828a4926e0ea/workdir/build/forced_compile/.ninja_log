@@ -1,0 +1,9 @@
+# ninja log v5
+1	3706	1772621041444900680	binding.o	e3c4ed44ec8048e8
+0	1940	1772628818450567337	fused_batchnorm_relu.cuda.o	c1f3cf4f4d4224b6
+0	1960	1772628818470567375	global_avg_pool_parallel.cuda.o	1e4f9334b32ec5c6
+1	1965	1772628818474567382	fused_batchnorm_relu_maxpool.cuda.o	3a9a67b53f4fb35c
+1	3779	1772628820294570794	binding.o	2cd7baf5a5aaf9d
+1	10200	1772628826715582829	global_avg_pool_parallel_binding_hip.o	b243100208ad56da
+1	10308	1772628826823583031	fused_batchnorm_relu_maxpool_binding_hip.o	777f21d743f8bdf7
+1	11478	1772628827993585224	fused_batchnorm_relu_binding_hip.o	9e0156a7c77ff5c6

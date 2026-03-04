@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/cross_entropy_cuda.cu": {
+    "mtime": 1770066438.958372,
+    "size": 3957,
+    "hash": "65fc2b49a8c87393b1035a83005e4c4a621c0ccc5ef04245f72ecaf6d5a167b6"
+  },
+  "kernels/cross_entropy_cuda_binding.cpp": {
+    "mtime": 1770065392.1608846,
+    "size": 1937,
+    "hash": "45d3c9c59657d0310bbb039cbefdb05776100809587035f89588219f02466903"
+  }
+}

@@ -1,0 +1,42 @@
+=== Compilation Failed ===
+Command: Compiling 3 source files
+Build directory: build/env_62c23e91d5bf590f
+TORCH_CUDA_ARCH_LIST: 9.0
+
+=== Full Output ===
+
+
+Error building extension 'cuda_extension': [1/4] /usr/local/cuda/bin/nvcc --generate-dependencies-with-compile --dependency-output reverse_cumsum.cuda.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O3 --use_fast_math -std=c++17 -c /workdir/kernels/reverse_cumsum.cu -o reverse_cumsum.cuda.o 
+[2/4] c++ -MMD -MF binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/binding.cpp -o binding.o 
+In file included from /workdir/binding.cpp:2:
+/workdir/binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workdir/binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+[3/4] c++ -MMD -MF reverse_cumsum_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/reverse_cumsum_binding.cpp -o reverse_cumsum_binding.o 
+FAILED: [code=1] reverse_cumsum_binding.o 
+c++ -MMD -MF reverse_cumsum_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/reverse_cumsum_binding.cpp -o reverse_cumsum_binding.o 
+In file included from /workdir/kernels/reverse_cumsum_binding.cpp:5:
+/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+In file included from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/c10/util/Exception.h:5,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/core/Generator.h:11,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/CPUGeneratorImpl.h:3,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/Context.h:3,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/ATen.h:7,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include/torch/types.h:3,
+                 from /workdir/kernels/reverse_cumsum_binding.cpp:2:
+/workdir/kernels/reverse_cumsum_binding.cpp: In function ‘at::Tensor reverse_cumsum_forward(at::Tensor)’:
+/workdir/kernels/reverse_cumsum_binding.cpp:13:23: error: ‘class at::Tensor’ has no member named ‘shape’; did you mean ‘reshape’?
+   13 |     TORCH_CHECK(input.shape()[0] == 32768, "Input batch size must be 32768");
+      |                       ^~~~~
+/workdir/kernels/reverse_cumsum_binding.cpp:14:23: error: ‘class at::Tensor’ has no member named ‘shape’; did you mean ‘reshape’?
+   14 |     TORCH_CHECK(input.shape()[1] == 32768, "Input row size must be 32768");
+      |                       ^~~~~
+ninja: build stopped: subcommand failed.

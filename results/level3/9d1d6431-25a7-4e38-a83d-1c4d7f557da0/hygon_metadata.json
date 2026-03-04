@@ -1,0 +1,15 @@
+{
+    "problem_id": "9d1d6431-25a7-4e38-a83d-1c4d7f557da0",
+    "score": "3.5",
+    "speedup_torch_compile": "2.1796567629138344",
+    "speedup_torch_baseline": "2.393996414461176",
+    "pytorch_module": "import torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nclass Model(nn.Module):\n    def __init__(self, input_size, layer_sizes, output_size):\n        \"\"\"\n        :param input_size: The number of input features\n        :param layer_sizes: A list of ints containing the sizes of each hidden layer\n        :param output_size: The number of output features\n        \"\"\"\n        super(Model, self).__init__()\n        \n        layers = []\n        current_input_size = input_size\n        \n        for layer_size in layer_sizes:\n            layers.append(nn.Linear(current_input_size, layer_size))\n            layers.append(nn.ReLU())\n            current_input_size = layer_size\n        \n        layers.append(nn.Linear(current_input_size, output_size))\n        \n        self.network = nn.Sequential(*layers)\n    \n    def forward(self, x):\n        \"\"\"\n        :param x: The input tensor, shape (batch_size, input_size)\n        :return: The output tensor, shape (batch_size, output_size)\n        \"\"\"\n        return self.network(x)\n\n# Test code\nbatch_size = 128\ninput_size = 16384\nlayer_sizes = [16384, 16384]\noutput_size = 8192\n\ndef get_inputs():\n    return [torch.rand(batch_size, input_size)]\n\ndef get_init_inputs():\n    return [input_size, layer_sizes, output_size]",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 7.57,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 18936.436,
+    "hygon_torch_compile_us": 19530.907,
+    "hygon_cuda_extension_us": 14754.008,
+    "hygon_speedup_torch_baseline": 1.283477,
+    "hygon_speedup_torch_compile": 1.32377
+}

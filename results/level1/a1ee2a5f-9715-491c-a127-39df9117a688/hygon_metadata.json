@@ -1,0 +1,15 @@
+{
+    "problem_id": "a1ee2a5f-9715-491c-a127-39df9117a688",
+    "score": "3.5",
+    "speedup_torch_compile": "2.2651266753662864",
+    "speedup_torch_baseline": "2.2653063511205644",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a single matrix multiplication (C = A * B) where one of the matrices is tall and skinny (M >> N or N >> M)\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n    \n    def forward(self, A, B):\n        \"\"\"\n        Performs the matrix multiplication.\n\n        Args:\n            A (torch.Tensor): Input matrix of shape (M, K) or (K, M) where M >> N or N >> M.\n            B (torch.Tensor): Input matrix of shape (K, N) or (N, K) where M >> N or N >> M.\n\n        Returns:\n            torch.Tensor: Output matrix of shape (M, N) or (N, M)\n        \"\"\"\n        return torch.matmul(A, B)\n\nM = 16384 * 2\nN = 16 * 2\n\ndef get_inputs():\n    A = torch.rand(M, N)\n    B = torch.rand(N, M)\n    return [A, B]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 7.78,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 15702.502,
+    "hygon_torch_compile_us": 15687.358,
+    "hygon_cuda_extension_us": 22499.922,
+    "hygon_speedup_torch_baseline": 0.697891,
+    "hygon_speedup_torch_compile": 0.697218
+}

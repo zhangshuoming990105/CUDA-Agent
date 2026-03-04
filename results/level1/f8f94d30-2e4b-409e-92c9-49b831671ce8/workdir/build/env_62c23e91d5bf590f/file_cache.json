@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/avg_pool_3d_cuda.cu": {
+    "mtime": 1770056839.508723,
+    "size": 2072,
+    "hash": "11370edc521f0537927727a97dc4cffa58a12816cb5d397977c886930b62bccd"
+  },
+  "kernels/avg_pool_3d_cuda_binding.cpp": {
+    "mtime": 1770056477.0559335,
+    "size": 1125,
+    "hash": "4335d9a5a7f150159ef045514350d47cd19e0824c9415bf7bee7b1f8512ec5fc"
+  }
+}

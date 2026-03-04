@@ -1,0 +1,45 @@
+ninja_required_version = 1.3
+cxx = c++
+nvcc = /opt/dtk/bin/hipcc
+
+cflags = -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -I/workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir -I/workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17
+post_cflags = -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
+cuda_cflags = -DWITH_HIP -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -I/workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir -I/workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2 -DCUDA_HAS_FP16=1 -D__HIP_NO_HALF_OPERATORS__=1 -D__HIP_NO_HALF_CONVERSIONS__=1 -O3 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -fno-gpu-rdc
+cuda_post_cflags = 
+cuda_dlink_post_cflags = 
+ldflags = -shared -L/usr/local/lib/python3.10/dist-packages/torch/lib -lc10 -lc10_hip -ltorch_cpu -ltorch_hip -ltorch -ltorch_python -L/opt/dtk/lib -lamdhip64
+
+rule compile
+  command = $cxx -MMD -MF $out.d $cflags -c $in -o $out $post_cflags
+  depfile = $out.d
+  deps = gcc
+
+rule cuda_compile
+  command = $nvcc  $cuda_cflags -c $in -o $out $cuda_post_cflags
+
+
+
+rule link
+  command = $cxx $in $ldflags -o $out
+
+build custom_transposed_conv3d_binding_hip.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels/custom_transposed_conv3d_binding_hip.cpp
+build fused_swish_groupnorm_hardswish.cuda.o: cuda_compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels/fused_swish_groupnorm_hardswish.hip
+build binding.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/binding.cpp
+build fused_hardswish.cuda.o: cuda_compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels/fused_hardswish.hip
+build conv_transpose_cuda_hip.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels/conv_transpose_cuda_hip.cpp
+build fused_swish_groupnorm.cuda.o: cuda_compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels/fused_swish_groupnorm.hip
+build fused_swish_groupnorm_binding_hip.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels/fused_swish_groupnorm_binding_hip.cpp
+build fused_swish_groupnorm_hardswish_binding_hip.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels/fused_swish_groupnorm_hardswish_binding_hip.cpp
+build fused_hardswish_binding_hip.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels/fused_hardswish_binding_hip.cpp
+build fused_swish_binding_hip.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels/fused_swish_binding_hip.cpp
+build conv_transpose_hip_binding.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels/conv_transpose_hip_binding.cpp
+build fused_swish.cuda.o: cuda_compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels/fused_swish.hip
+build custom_transposed_conv3d.cuda.o: cuda_compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels/custom_transposed_conv3d.hip
+build fused_group_norm.cuda.o: cuda_compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels/fused_group_norm.hip
+build fused_group_norm_binding_hip.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level2/bf772cb9-3fee-456c-8769-52c3c22f1b91/workdir/kernels/fused_group_norm_binding_hip.cpp
+
+
+
+build cuda_extension.so: link custom_transposed_conv3d_binding_hip.o fused_swish_groupnorm_hardswish.cuda.o binding.o fused_hardswish.cuda.o conv_transpose_cuda_hip.o fused_swish_groupnorm.cuda.o fused_swish_groupnorm_binding_hip.o fused_swish_groupnorm_hardswish_binding_hip.o fused_hardswish_binding_hip.o fused_swish_binding_hip.o conv_transpose_hip_binding.o fused_swish.cuda.o custom_transposed_conv3d.cuda.o fused_group_norm.cuda.o fused_group_norm_binding_hip.o
+
+default cuda_extension.so

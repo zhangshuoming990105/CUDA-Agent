@@ -1,0 +1,27 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/conv_cuda_with_relu.cpp": {
+    "mtime": 1770047777.2667704,
+    "size": 6032,
+    "hash": "bcb6ba87ab450d80d3e1ccc403aebc18d7f485392e614b2723b45bcf0cf51f87"
+  },
+  "kernels/conv_cuda_with_relu_binding.cpp": {
+    "mtime": 1770047868.1954014,
+    "size": 4712,
+    "hash": "794d28d9a7e6b863c4483ae25a0d008c09e731e5189728638b6bc894fd71e456"
+  },
+  "kernels/maxpool_cuda.cu": {
+    "mtime": 1770047437.9164145,
+    "size": 3345,
+    "hash": "0a380b115c66c82b43b1e80e0ab9036e64eb8d4e2fb2cebefe54a381a050458f"
+  },
+  "kernels/maxpool_cuda_binding.cpp": {
+    "mtime": 1770047519.2609792,
+    "size": 2731,
+    "hash": "2ab1cb94174af8556161b676721cf1bc5d3bc91ff30e1364c7dfd33693921bfb"
+  }
+}

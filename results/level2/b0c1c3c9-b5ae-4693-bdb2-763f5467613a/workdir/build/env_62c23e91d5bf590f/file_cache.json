@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/fused_norm_add_mul.cu": {
+    "mtime": 1770050808.1171741,
+    "size": 1961,
+    "hash": "9f72754b327d00c8f187a2f13c14662aeb78128c46ddb79c548f52b02c1dc4af"
+  },
+  "kernels/fused_norm_add_mul_binding.cpp": {
+    "mtime": 1770048940.776366,
+    "size": 1684,
+    "hash": "7bf920d8b258afa8bdc3ad3e554611c7037f04cf4f0678e52f4a95a4c2f7a5ee"
+  }
+}

@@ -1,0 +1,100 @@
+=== Compilation Failed ===
+Command: Compiling 3 source files
+Build directory: build/env_62c23e91d5bf590f
+TORCH_CUDA_ARCH_LIST: 9.0
+
+=== Full Output ===
+
+
+Error building extension 'cuda_extension': [1/3] /usr/local/cuda/bin/nvcc --generate-dependencies-with-compile --dependency-output attention_cuda.cuda.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O3 --use_fast_math -std=c++17 -c /workdir/kernels/attention_cuda.cu -o attention_cuda.cuda.o 
+FAILED: [code=1] attention_cuda.cuda.o 
+/usr/local/cuda/bin/nvcc --generate-dependencies-with-compile --dependency-output attention_cuda.cuda.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O3 --use_fast_math -std=c++17 -c /workdir/kernels/attention_cuda.cu -o attention_cuda.cuda.o 
+/workdir/kernels/attention_cuda.cu:3:10: fatal error: half.h: No such file or directory
+    3 | #include <half.h>
+      |          ^~~~~~~~
+compilation terminated.
+[2/3] c++ -MMD -MF attention_cuda_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/attention_cuda_binding.cpp -o attention_cuda_binding.o 
+FAILED: [code=1] attention_cuda_binding.o 
+c++ -MMD -MF attention_cuda_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/attention_cuda_binding.cpp -o attention_cuda_binding.o 
+In file included from /workdir/kernels/attention_cuda_binding.cpp:5:
+/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+/workdir/kernels/attention_cuda_binding.cpp:8:11: error: ‘half’ does not name a type
+    8 |     const half* Q, const half* K, const half* V, half* output);
+      |           ^~~~
+/workdir/kernels/attention_cuda_binding.cpp:8:26: error: ‘half’ does not name a type
+    8 |     const half* Q, const half* K, const half* V, half* output);
+      |                          ^~~~
+/workdir/kernels/attention_cuda_binding.cpp:8:41: error: ‘half’ does not name a type
+    8 |     const half* Q, const half* K, const half* V, half* output);
+      |                                         ^~~~
+/workdir/kernels/attention_cuda_binding.cpp:8:50: error: ‘half’ has not been declared
+    8 |     const half* Q, const half* K, const half* V, half* output);
+      |                                                  ^~~~
+/workdir/kernels/attention_cuda_binding.cpp: In function ‘at::Tensor attention_cuda_forward_pytorch(at::Tensor, at::Tensor, at::Tensor)’:
+/workdir/kernels/attention_cuda_binding.cpp:30:27: error: ISO C++ forbids declaration of ‘type name’ with no type [-fpermissive]
+   30 |         static_cast<const half*>(Q.data_ptr()),
+      |                           ^~~~
+/workdir/kernels/attention_cuda_binding.cpp:30:27: error: expected ‘>’ before ‘half’
+/workdir/kernels/attention_cuda_binding.cpp:30:27: error: expected ‘(’ before ‘half’
+   30 |         static_cast<const half*>(Q.data_ptr()),
+      |                           ^~~~
+      |                           (
+/workdir/kernels/attention_cuda_binding.cpp:30:27: error: ‘half’ was not declared in this scope
+   30 |         static_cast<const half*>(Q.data_ptr()),
+      |                           ^~~~
+/workdir/kernels/attention_cuda_binding.cpp:30:32: error: expected primary-expression before ‘>’ token
+   30 |         static_cast<const half*>(Q.data_ptr()),
+      |                                ^
+/workdir/kernels/attention_cuda_binding.cpp:31:27: error: ISO C++ forbids declaration of ‘type name’ with no type [-fpermissive]
+   31 |         static_cast<const half*>(K.data_ptr()),
+      |                           ^~~~
+/workdir/kernels/attention_cuda_binding.cpp:31:27: error: expected ‘>’ before ‘half’
+/workdir/kernels/attention_cuda_binding.cpp:31:27: error: expected ‘(’ before ‘half’
+   31 |         static_cast<const half*>(K.data_ptr()),
+      |                           ^~~~
+      |                           (
+/workdir/kernels/attention_cuda_binding.cpp:31:32: error: expected primary-expression before ‘>’ token
+   31 |         static_cast<const half*>(K.data_ptr()),
+      |                                ^
+/workdir/kernels/attention_cuda_binding.cpp:32:27: error: ISO C++ forbids declaration of ‘type name’ with no type [-fpermissive]
+   32 |         static_cast<const half*>(V.data_ptr()),
+      |                           ^~~~
+/workdir/kernels/attention_cuda_binding.cpp:32:27: error: expected ‘>’ before ‘half’
+/workdir/kernels/attention_cuda_binding.cpp:32:27: error: expected ‘(’ before ‘half’
+   32 |         static_cast<const half*>(V.data_ptr()),
+      |                           ^~~~
+      |                           (
+/workdir/kernels/attention_cuda_binding.cpp:32:32: error: expected primary-expression before ‘>’ token
+   32 |         static_cast<const half*>(V.data_ptr()),
+      |                                ^
+/workdir/kernels/attention_cuda_binding.cpp:33:21: error: ‘half’ does not name a type
+   33 |         static_cast<half*>(output.data_ptr())
+      |                     ^~~~
+/workdir/kernels/attention_cuda_binding.cpp:33:25: error: expected ‘>’ before ‘*’ token
+   33 |         static_cast<half*>(output.data_ptr())
+      |                         ^
+/workdir/kernels/attention_cuda_binding.cpp:33:25: error: expected ‘(’ before ‘*’ token
+   33 |         static_cast<half*>(output.data_ptr())
+      |                         ^
+      |                         (
+/workdir/kernels/attention_cuda_binding.cpp:33:26: error: expected primary-expression before ‘>’ token
+   33 |         static_cast<half*>(output.data_ptr())
+      |                          ^
+/workdir/kernels/attention_cuda_binding.cpp:34:6: error: expected ‘)’ before ‘;’ token
+   34 |     );
+      |      ^
+      |      )
+/workdir/kernels/attention_cuda_binding.cpp:34:6: error: expected ‘)’ before ‘;’ token
+   34 |     );
+      |      ^
+      |      )
+/workdir/kernels/attention_cuda_binding.cpp:34:6: error: expected ‘)’ before ‘;’ token
+   34 |     );
+      |      ^
+      |      )
+ninja: build stopped: subcommand failed.

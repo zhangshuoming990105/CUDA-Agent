@@ -1,0 +1,6 @@
+# ninja log v5
+1	3699	1772619886700297339	binding.o	a2ada23fedb3c1c7
+0	1926	1772626557720283845	fused_swish_add_bias_group_norm.cuda.o	e45e12d48dddb4ed
+1	3803	1772626559602286707	binding.o	36cbf1b8d6c49a1d
+1	10081	1772626565880296255	fused_swish_add_bias_group_norm_binding_hip.o	421a0641d1aa100d
+10081	10245	1772626566043296503	cuda_extension.so	43bbe13a85efa826

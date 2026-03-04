@@ -1,0 +1,30 @@
+=== Compilation Failed ===
+Command: Compiling 3 source files
+Build directory: build/env_d24bb5d0d38682a7
+TORCH_CUDA_ARCH_LIST: 9.0
+
+=== Full Output ===
+
+[92mSuccessfully preprocessed all matching files.[0m
+
+Error building extension 'cuda_extension': [1/4] /opt/dtk/bin/hipcc  -DWITH_HIP -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2 -DCUDA_HAS_FP16=1 -D__HIP_NO_HALF_OPERATORS__=1 -D__HIP_NO_HALF_CONVERSIONS__=1 -O3 --use_fast_math --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -fno-gpu-rdc -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/04f69595-6a2e-40bc-aed8-2121a26749ee/workdir/kernels/depthwise_conv.hip -o depthwise_conv.cuda.o 
+FAILED: depthwise_conv.cuda.o 
+/opt/dtk/bin/hipcc  -DWITH_HIP -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2 -DCUDA_HAS_FP16=1 -D__HIP_NO_HALF_OPERATORS__=1 -D__HIP_NO_HALF_CONVERSIONS__=1 -O3 --use_fast_math --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -fno-gpu-rdc -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/04f69595-6a2e-40bc-aed8-2121a26749ee/workdir/kernels/depthwise_conv.hip -o depthwise_conv.cuda.o 
+dcc: error: unsupported option '--use_fast_math'
+[2/4] c++ -MMD -MF binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/04f69595-6a2e-40bc-aed8-2121a26749ee/workdir/binding.cpp -o binding.o -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
+In file included from /workspace/cuda-agent-base/CUDA-Agent/results/level1/04f69595-6a2e-40bc-aed8-2121a26749ee/workdir/binding.cpp:2:
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/04f69595-6a2e-40bc-aed8-2121a26749ee/workdir/binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/04f69595-6a2e-40bc-aed8-2121a26749ee/workdir/binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+[3/4] c++ -MMD -MF depthwise_conv_binding_hip.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -c /workspace/cuda-agent-base/CUDA-Agent/results/level1/04f69595-6a2e-40bc-aed8-2121a26749ee/workdir/kernels/depthwise_conv_binding_hip.cpp -o depthwise_conv_binding_hip.o -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
+In file included from /workspace/cuda-agent-base/CUDA-Agent/results/level1/04f69595-6a2e-40bc-aed8-2121a26749ee/workdir/kernels/depthwise_conv_binding_hip.cpp:8:
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/04f69595-6a2e-40bc-aed8-2121a26749ee/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workspace/cuda-agent-base/CUDA-Agent/results/level1/04f69595-6a2e-40bc-aed8-2121a26749ee/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+ninja: build stopped: subcommand failed.

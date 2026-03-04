@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/tanh_kernel.cu": {
+    "mtime": 1770056205.1072917,
+    "size": 1110,
+    "hash": "29ed06dc90ed9f09ef30a20e2f1e8a1d4f2f4070d8fff4d151afc41272af6930"
+  },
+  "kernels/tanh_kernel_binding.cpp": {
+    "mtime": 1770055020.6403582,
+    "size": 991,
+    "hash": "c7cd9ecae52a002e04d3b5dfc8adc2fdebae0df467ebb1589723e22067289c42"
+  }
+}

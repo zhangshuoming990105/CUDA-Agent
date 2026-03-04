@@ -1,0 +1,15 @@
+{
+    "problem_id": "f8f94d30-2e4b-409e-92c9-49b831671ce8",
+    "score": "3.5",
+    "speedup_torch_compile": "2.5484001435800354",
+    "speedup_torch_baseline": "2.5484436552654697",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs 3D Average Pooling.\n    \"\"\"\n    def __init__(self, kernel_size: int, stride: int = None, padding: int = 0):\n        \"\"\"\n        Initializes the Average Pooling layer.\n\n        Args:\n            kernel_size (int): Size of the kernel to apply pooling.\n            stride (int, optional): Stride of the pooling operation. Defaults to None, which uses the kernel size.\n            padding (int, optional): Padding to apply before pooling. Defaults to 0.\n        \"\"\"\n        super(Model, self).__init__()\n        self.avg_pool = nn.AvgPool3d(kernel_size=kernel_size, stride=stride, padding=padding)\n\n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        \"\"\"\n        Applies Average Pooling to the input tensor.\n\n        Args:\n            x (torch.Tensor): Input tensor of shape (batch_size, channels, depth, height, width).\n\n        Returns:\n            torch.Tensor: Output tensor with Average Pooling applied, shape depends on kernel_size, stride and padding.\n        \"\"\"\n        return self.avg_pool(x)\n\nbatch_size = 16\nchannels = 32\ndepth = 128\nheight = 128\nwidth = 256\nkernel_size = 3\nstride = 2\npadding = 1\n\ndef get_inputs():\n    x = torch.rand(batch_size, channels, depth, height, width)\n    return [x]\n\ndef get_init_inputs():\n    return [kernel_size, stride, padding]",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 13.94,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 38077.255,
+    "hygon_torch_compile_us": 37292.081,
+    "hygon_cuda_extension_us": 24654.861,
+    "hygon_speedup_torch_baseline": 1.544412,
+    "hygon_speedup_torch_compile": 1.512565
+}

@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/logsumexp_activation.cu": {
+    "mtime": 1770053259.9858897,
+    "size": 2682,
+    "hash": "e822557fd536f6b8735f0a72b2780c10ef7602f613b4df80e4980f180249a251"
+  },
+  "kernels/logsumexp_activation_binding.cpp": {
+    "mtime": 1770053062.686975,
+    "size": 1434,
+    "hash": "1d31aefc102eaa12077c1dd0a84729c23f52534e5144700e0fcf08715bfcc746"
+  }
+}

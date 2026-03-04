@@ -1,0 +1,37 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/instance_norm_cuda.cu": {
+    "mtime": 1770055774.2209067,
+    "size": 1627,
+    "hash": "ece1892cedbc1144fdfdebdca8f6f7545ef6a308e4f32415282df0f4b017fc95"
+  },
+  "kernels/instance_norm_cuda_binding.cpp": {
+    "mtime": 1770055811.39674,
+    "size": 870,
+    "hash": "a9befde60bf385adbca5539039c890d18bdf0ec7755700e494b7a0c91342a827"
+  },
+  "kernels/instance_norm_optimized_cuda.cu": {
+    "mtime": 1770056136.8412468,
+    "size": 2120,
+    "hash": "42557f9cba23ab0f95ae88540e8a3c7dcad1691ce29e255a8ec08b93160d9c1c"
+  },
+  "kernels/instance_norm_optimized_cuda_binding.cpp": {
+    "mtime": 1770056204.7983181,
+    "size": 960,
+    "hash": "2680b880b9d42b2cdad8a2f6ded3a4973921e490f2347cf4dbc2221a9e908a02"
+  },
+  "kernels/instance_norm_vectorized_cuda.cu": {
+    "mtime": 1770056533.758055,
+    "size": 3573,
+    "hash": "aecebca2823ae84c1c9c19e5a3084854f716e96bc85385c0f0539142ff5150b5"
+  },
+  "kernels/instance_norm_vectorized_cuda_binding.cpp": {
+    "mtime": 1770056584.230968,
+    "size": 969,
+    "hash": "a15862787c13d347451ef0c94eb742d043e57253340c90ab510b71a248e7b7fd"
+  }
+}

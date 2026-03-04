@@ -1,0 +1,15 @@
+{
+    "problem_id": "6e0f80d3-c787-494c-b366-c0ee593f0377",
+    "score": "4.0",
+    "speedup_torch_compile": "4.708336890100154",
+    "speedup_torch_baseline": "5.257537268898098",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Model that performs a transposed convolution, multiplies by a scalar, applies global average pooling, \n    another global average pooling\n    \"\"\"\n    def __init__(self, in_channels, out_channels, kernel_size, stride, padding, output_padding, multiplier):\n        super(Model, self).__init__()\n        self.conv_transpose = nn.ConvTranspose2d(in_channels, out_channels, kernel_size, stride=stride, padding=padding, output_padding=output_padding)\n        self.multiplier = multiplier\n\n    def forward(self, x):\n        x = self.conv_transpose(x)\n        x = x * self.multiplier\n        x = torch.mean(x, dim=[2, 3], keepdim=True)  # First global average pooling\n        x = torch.mean(x, dim=[2, 3], keepdim=True)  # Second global average pooling\n        return x\n\nbatch_size = 16\nin_channels = 64\nout_channels = 128\nheight, width = 128, 128\nkernel_size = 3\nstride = 2\npadding = 1\noutput_padding = 1\nmultiplier = 0.5\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_channels, height, width)]\n\ndef get_init_inputs():\n    return [in_channels, out_channels, kernel_size, stride, padding, output_padding, multiplier]",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 7.76,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 9575.739,
+    "hygon_torch_compile_us": 6216.788,
+    "hygon_cuda_extension_us": 6222.948,
+    "hygon_speedup_torch_baseline": 1.538779,
+    "hygon_speedup_torch_compile": 0.99901
+}

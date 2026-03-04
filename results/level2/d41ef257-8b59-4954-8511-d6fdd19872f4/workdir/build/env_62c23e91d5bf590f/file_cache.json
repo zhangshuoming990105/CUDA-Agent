@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/custom_3dconv.cu": {
+    "mtime": 1770057499.6442704,
+    "size": 2697,
+    "hash": "4936a444a8ebaadb8951221c01c17a97ff39e2ce17e24482ec56bb48556cdc14"
+  },
+  "kernels/custom_3dconv_binding.cpp": {
+    "mtime": 1770057616.7846303,
+    "size": 1526,
+    "hash": "328d6ef4a5c52e336f687d5b146490a8a302cab7c3c95c410c376f5a65b9d1c1"
+  }
+}

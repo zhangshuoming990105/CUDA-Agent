@@ -1,0 +1,27 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/cumprod.cu": {
+    "mtime": 1770066346.0534697,
+    "size": 1471,
+    "hash": "3f4d50abadf195ecd48fb8281df587559773a979733a225be8bfcc4c7960006a"
+  },
+  "kernels/cumprod_binding.cpp": {
+    "mtime": 1770061167.965726,
+    "size": 1090,
+    "hash": "96c5f96c39b228d0025585b9437c4b8e7ca915fd7b5466e1cc2f824cd727085e"
+  },
+  "kernels/optimized_cumprod.cu": {
+    "mtime": 1770066813.1046093,
+    "size": 716,
+    "hash": "a59496c6d11bb5490c9d60ea03c7577aafd333ee351380416148125859ed9ef2"
+  },
+  "kernels/optimized_cumprod_binding.cpp": {
+    "mtime": 1770066296.7598717,
+    "size": 1180,
+    "hash": "1df9417e951bf72d3b71c2f5e9f6c1d08057df0ef3d8c2fd1ee52a8a2433abb0"
+  }
+}

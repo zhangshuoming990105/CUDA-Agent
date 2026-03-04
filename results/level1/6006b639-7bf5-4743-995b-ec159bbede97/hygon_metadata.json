@@ -1,0 +1,15 @@
+{
+    "problem_id": "6006b639-7bf5-4743-995b-ec159bbede97",
+    "score": "3.0",
+    "speedup_torch_compile": "1.1589095303820476",
+    "speedup_torch_baseline": "9.951296976655803",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    A model that computes Cross Entropy Loss for multi-class classification tasks.\n\n    Parameters:\n        None\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n\n    def forward(self, predictions, targets):\n        return torch.nn.functional.cross_entropy(predictions, targets)\n\nbatch_size = 32768\nnum_classes = 4096\ninput_shape = (num_classes,)\ndim = 1\n\ndef get_inputs():\n    return [torch.rand(batch_size, *input_shape), torch.randint(0, num_classes, (batch_size,))]\n\ndef get_init_inputs():\n    return []\n",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 13.83,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 3574.775,
+    "hygon_torch_compile_us": 1788.279,
+    "hygon_cuda_extension_us": 2346.039,
+    "hygon_speedup_torch_baseline": 1.523749,
+    "hygon_speedup_torch_compile": 0.762255
+}

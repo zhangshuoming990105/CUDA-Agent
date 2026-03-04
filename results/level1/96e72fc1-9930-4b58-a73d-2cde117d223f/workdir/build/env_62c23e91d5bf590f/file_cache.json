@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/depthwise_conv_cuda.cu": {
+    "mtime": 1770059765.3319616,
+    "size": 1756,
+    "hash": "0c585cac07c7719fe4d0dedd4bd7f6514a5c78b3cc071efa86c68e1c3fcd480e"
+  },
+  "kernels/depthwise_conv_cuda_binding.cpp": {
+    "mtime": 1770059949.718472,
+    "size": 1881,
+    "hash": "f8c6cb18a7e53dc1ea984e9162c59ed5a2ce33e58c219d782cc37538247d28e5"
+  }
+}

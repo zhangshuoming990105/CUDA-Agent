@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/avg_pool1d_custom.cu": {
+    "mtime": 1770057679.8395085,
+    "size": 1334,
+    "hash": "2570b5dfaa038d67ab754ed2ea096e06877aa8172031acca8907666a68d58fb7"
+  },
+  "kernels/avg_pool1d_custom_binding.cpp": {
+    "mtime": 1770056445.228377,
+    "size": 1291,
+    "hash": "f1eb395374c9f517e325053e97c30be51c3da7aa0347bab7141240e0bcde1351"
+  }
+}

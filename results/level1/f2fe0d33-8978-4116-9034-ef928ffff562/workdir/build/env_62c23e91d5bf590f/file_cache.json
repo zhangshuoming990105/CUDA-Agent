@@ -1,0 +1,27 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/matmul_fused.cu": {
+    "mtime": 1770059112.0065699,
+    "size": 1366,
+    "hash": "2bf0413f75add148108662352bffb54ec2e9035745a26f16ff74c11b931f4a19"
+  },
+  "kernels/matmul_fused_binding.cpp": {
+    "mtime": 1770059284.167097,
+    "size": 1356,
+    "hash": "6e5cede25262e08a0a0a0290adac78eff074a79273d23f5ef7c19598fdd49db0"
+  },
+  "kernels/matmul_large_k.cu": {
+    "mtime": 1770058389.0835292,
+    "size": 1526,
+    "hash": "eddc7b16c4fb2536db1e8a5ff22c790d2030fc7066dc12b31f291d72c6d16751"
+  },
+  "kernels/matmul_large_k_binding.cpp": {
+    "mtime": 1770057592.6356459,
+    "size": 1315,
+    "hash": "38080ec0d5089b1b04e71b2f751b70837a95abcd030e1cf0ae0d6c67f3fca29f"
+  }
+}

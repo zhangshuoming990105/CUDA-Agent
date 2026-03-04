@@ -1,0 +1,27 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/avg_pool_3d.cu": {
+    "mtime": 1770048893.0661905,
+    "size": 1756,
+    "hash": "201d54813cbb3ef0803e708187e7dc645ce20050568b81bb08c0e6f4d3560edb"
+  },
+  "kernels/avg_pool_3d_binding.cpp": {
+    "mtime": 1770049224.9680314,
+    "size": 1026,
+    "hash": "4ad5af5b6a9e66c4cd6f357501358a81370df0f8d759a351bbe640ee51db15a7"
+  },
+  "kernels/fused_bias_clamp_softmax_scale.cu": {
+    "mtime": 1770050415.5009906,
+    "size": 3227,
+    "hash": "fd27da58c39954d594a8de3f02b79ed00284aedbc330c2a5f819aa10edcf6adf"
+  },
+  "kernels/fused_bias_clamp_softmax_scale_binding.cpp": {
+    "mtime": 1770050474.8980365,
+    "size": 1962,
+    "hash": "c328526f4be23ae452a5bd22790e50f7a535d9b1b11136e1afcec66091dbe7e2"
+  }
+}

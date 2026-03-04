@@ -1,0 +1,15 @@
+{
+    "problem_id": "7de9bf21-8271-4020-b3ae-992d25545775",
+    "score": "3.0",
+    "speedup_torch_compile": "1.343111677988505",
+    "speedup_torch_baseline": "1.3852989261101838",
+    "pytorch_module": "import torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nclass Model(nn.Module):\n    def __init__(self, embed_dim, num_heads):\n        \"\"\"\n        Attention Block using Multihead Self-Attention.\n        :param embed_dim: Embedding dimension (the number of channels)\n        :param num_heads: Number of attention heads\n        \"\"\"\n        super(Model, self).__init__()\n        self.attn = nn.MultiheadAttention(embed_dim, num_heads)\n        self.norm = nn.LayerNorm(embed_dim)\n\n    def forward(self, x):\n        \"\"\"\n        Forward pass of the AttentionBlock.\n        :param x: Input tensor of shape (B, C, H, W)\n        :return: Output tensor of the same shape (B, C, H, W)\n        \"\"\"\n        B, C, H, W = x.shape\n        x = x.view(B, C, H * W).permute(2, 0, 1)  # (seq_len, batch_size, embed_dim)\n        attn_output, _ = self.attn(x, x, x)\n        x = self.norm(attn_output + x)  # (seq_len, batch_size, embed_dim)\n        x = x.permute(1, 2, 0).view(B, C, H, W)\n        return x\n\nembed_dim = 128\nnum_heads = 4\nbatch_size = 2\nnum_channels = embed_dim\nimage_height = 128\nimage_width = 128\n\ndef get_inputs():\n    return [torch.rand(batch_size, num_channels, image_height, image_width)]\n\ndef get_init_inputs():\n    return [embed_dim, num_heads]",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 13.97,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 246805.884,
+    "hygon_torch_compile_us": 175133.191,
+    "hygon_cuda_extension_us": 164563.379,
+    "hygon_speedup_torch_baseline": 1.499762,
+    "hygon_speedup_torch_compile": 1.064229
+}

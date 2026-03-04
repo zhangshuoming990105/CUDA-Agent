@@ -1,0 +1,15 @@
+{
+    "problem_id": "fbc02527-d895-4f3b-bd0e-16652627ce55",
+    "score": "3.5",
+    "speedup_torch_compile": "2.8849368792345755",
+    "speedup_torch_baseline": "3.1470235290262547",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a convolution, divides by a constant, and applies LeakyReLU.\n    \"\"\"\n    def __init__(self, in_channels, out_channels, kernel_size, divisor):\n        super(Model, self).__init__()\n        self.conv = nn.Conv2d(in_channels, out_channels, kernel_size)\n        self.divisor = divisor\n\n    def forward(self, x):\n        x = self.conv(x)\n        x = x / self.divisor\n        x = torch.nn.functional.leaky_relu(x, negative_slope=0.01)\n        return x\n\nbatch_size = 128\nin_channels = 8\nout_channels = 64\nheight, width = 128, 128\nkernel_size = 3\ndivisor = 2\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_channels, height, width)]\n\ndef get_init_inputs():\n    return [in_channels, out_channels, kernel_size, divisor]",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 7.47,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 6263.412,
+    "hygon_torch_compile_us": 2871.47,
+    "hygon_cuda_extension_us": 2883.318,
+    "hygon_speedup_torch_baseline": 2.172293,
+    "hygon_speedup_torch_compile": 0.995891
+}

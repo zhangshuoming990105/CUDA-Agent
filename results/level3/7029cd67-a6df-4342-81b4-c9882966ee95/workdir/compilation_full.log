@@ -1,0 +1,9 @@
+=== Compilation Failed ===
+Command: Compiling 5 source files
+Build directory: build/env_62c23e91d5bf590f
+TORCH_CUDA_ARCH_LIST: 9.0
+
+=== Full Output ===
+
+
+/workdir/build/env_62c23e91d5bf590f/cuda_extension.so: undefined symbol: depthwise_conv_launcher

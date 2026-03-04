@@ -1,0 +1,15 @@
+{
+    "problem_id": "5d360c70-222c-4757-ae93-77dfdfe02500",
+    "score": "2.5",
+    "speedup_torch_compile": "1.0007039437413459",
+    "speedup_torch_baseline": "1.1154616579877925",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a Sigmoid activation.\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n    \n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        \"\"\"\n        Applies Sigmoid activation to the input tensor.\n\n        Args:\n            x (torch.Tensor): Input tensor of any shape.\n\n        Returns:\n            torch.Tensor: Output tensor with Sigmoid applied, same shape as input.\n        \"\"\"\n        return torch.sigmoid(x)\n\nbatch_size = 4096\ndim = 393216\n\ndef get_inputs():\n    x = torch.rand(batch_size, dim)\n    return [x]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed\n",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 7.85,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 21540.463,
+    "hygon_torch_compile_us": 44030.38,
+    "hygon_cuda_extension_us": 18455.098,
+    "hygon_speedup_torch_baseline": 1.167182,
+    "hygon_speedup_torch_compile": 2.385811
+}

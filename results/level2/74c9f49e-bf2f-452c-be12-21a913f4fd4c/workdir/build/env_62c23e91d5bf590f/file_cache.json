@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/fused_swish_add_bias_group_norm.cu": {
+    "mtime": 1770049599.4576204,
+    "size": 2443,
+    "hash": "93afd910acff6ee2df6111e3ef78abd2af5eb24e3029e4efe25f8702dc14be7b"
+  },
+  "kernels/fused_swish_add_bias_group_norm_binding.cpp": {
+    "mtime": 1770049634.901837,
+    "size": 2302,
+    "hash": "ace44eeb78178a5e705f021b2d19209fb67ee4a526830876a9821c7d1bc58414"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/optimized_sum.cu": {
+    "mtime": 1770047615.4872072,
+    "size": 797,
+    "hash": "e137c0d63dca1fd08a2c8d53b4bb06b24a59ea8656dfff719c1f5f058da79992"
+  },
+  "kernels/optimized_sum_binding.cpp": {
+    "mtime": 1770047662.8766246,
+    "size": 1529,
+    "hash": "694d73fc06f3dc3b8a649441091cf21381a07091bd8bcf299bad02cd5de5ad8e"
+  }
+}

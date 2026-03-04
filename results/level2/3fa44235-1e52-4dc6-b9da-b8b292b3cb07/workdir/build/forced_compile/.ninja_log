@@ -1,0 +1,5 @@
+# ninja log v5
+0	3766	1772619645070961840	binding.o	7c9e3d971212d4ec
+1	1959	1772626229110784074	fused_groupnorm_min_clamp_dropout.cuda.o	5d1e9980bea271e9
+1	3890	1772626231046787019	binding.o	c6bb9989c36a8ccf
+0	9884	1772626237041796136	fused_groupnorm_min_clamp_dropout_binding_hip.o	b304d500e033fa77

@@ -1,0 +1,15 @@
+{
+    "problem_id": "b0c1c3c9-b5ae-4693-bdb2-763f5467613a",
+    "score": "3.5",
+    "speedup_torch_compile": "2.7580341788646496",
+    "speedup_torch_baseline": "2.8014078509000426",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Model that performs a batch matrix multiplication, instance normalization, summation, residual addition, and multiplication.\n    \"\"\"\n    def __init__(self, in_features, out_features, eps=1e-5, momentum=0.1):\n        super(Model, self).__init__()\n        self.bmm = nn.Linear(in_features, out_features)\n        self.instance_norm = nn.InstanceNorm2d(out_features, eps=eps, momentum=momentum)\n\n    def forward(self, x, y):\n        \"\"\"\n        Args:\n            x (torch.Tensor): Input tensor of shape (batch_size, in_features).\n            y (torch.Tensor): Input tensor of shape (batch_size, out_features).\n\n        Returns:\n            torch.Tensor: Output tensor of shape (batch_size, out_features).\n        \"\"\"\n        x = self.bmm(x)\n        x = self.instance_norm(x.unsqueeze(1).unsqueeze(1)).squeeze(1).squeeze(1)\n        x = x + y\n        x = x * y\n        return x\n\nbatch_size = 1024  # Increased batch size\nin_features = 8192  # Increased input features\nout_features = 8192  # Increased output features\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_features), torch.rand(batch_size, out_features)]\n\ndef get_init_inputs():\n    return [in_features, out_features]\n",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 14.04,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 10249.732,
+    "hygon_torch_compile_us": 9810.5,
+    "hygon_cuda_extension_us": 11512.685,
+    "hygon_speedup_torch_baseline": 0.890299,
+    "hygon_speedup_torch_compile": 0.852147
+}

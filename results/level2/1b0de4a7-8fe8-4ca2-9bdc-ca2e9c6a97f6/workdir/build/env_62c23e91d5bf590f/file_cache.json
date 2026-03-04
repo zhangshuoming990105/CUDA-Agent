@@ -1,0 +1,37 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/fused_bias_relu.cu": {
+    "mtime": 1770053457.3570735,
+    "size": 760,
+    "hash": "c589a5669a5a248085d57d2b675e9bda4a50d5729d6bb0fccae6b7854eeb0556"
+  },
+  "kernels/fused_bias_relu_binding.cpp": {
+    "mtime": 1770053517.4698894,
+    "size": 1560,
+    "hash": "74fc004a992fb42a58bed450f36f14b2bc927469ada31fa468a13a95586e9edd"
+  },
+  "kernels/fused_gemm_bias_relu.cu": {
+    "mtime": 1770054024.7088008,
+    "size": 868,
+    "hash": "6dc721fe6c9311664bc93da350ee5dd274de2bc342c90815334acd0a502040b7"
+  },
+  "kernels/fused_gemm_bias_relu_binding.cpp": {
+    "mtime": 1770054085.7976341,
+    "size": 1945,
+    "hash": "84b90fa63f15e92ff15f19bb8791456366ee53357743f892fa8ed6ee99a42afc"
+  },
+  "kernels/relu.cu": {
+    "mtime": 1770054361.2813933,
+    "size": 629,
+    "hash": "139ca2f872642e1d7cc60f1e96bdfc5f45528baa90deb904b8444254f437cd8b"
+  },
+  "kernels/relu_binding.cpp": {
+    "mtime": 1770054399.777919,
+    "size": 1015,
+    "hash": "44bf4a799b3f8d73b170b85452c9cb9ae3a9f3492ddf8d17864029714542bd2c"
+  }
+}

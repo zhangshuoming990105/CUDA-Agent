@@ -1,0 +1,5 @@
+# ninja log v5
+1	3675	1772621444762460679	binding.o	6e6495bbb8e7db71
+0	2078	1772629085451067792	fused_batchnorm_softmax.cuda.o	b02f7eb32fdca5b1
+0	3721	1772629087099070881	binding.o	ffba0395d0dda138
+1	10483	1772629093861083555	fused_batchnorm_softmax_binding_hip.o	eac3398a4cf53337

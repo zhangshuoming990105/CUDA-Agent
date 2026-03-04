@@ -1,0 +1,37 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/batch_norm_fused.cu": {
+    "mtime": 1770045789.157485,
+    "size": 1659,
+    "hash": "780f6e25d54110f123a1343fde7ed5110270eaef3a6a1c3872085cc5272dbde1"
+  },
+  "kernels/batch_norm_fused_binding.cpp": {
+    "mtime": 1770045826.3296738,
+    "size": 2309,
+    "hash": "3b7e2d999c366572bac37599e8da9ac874f3b0e4c883cc9021b7fba4cd2d9adf"
+  },
+  "kernels/conv_cuda.cpp": {
+    "mtime": 1770047164.7484698,
+    "size": 5578,
+    "hash": "46ce5c2107a0145095be396a42c844d92e9005c9904dea6a7c07788c4da8ee60"
+  },
+  "kernels/conv_cuda_binding.cpp": {
+    "mtime": 1770047200.3086503,
+    "size": 4489,
+    "hash": "c921f899099a6d5b25e19e54031778044a0638b41c20c170ad01b33881d769ab"
+  },
+  "kernels/depthwise_conv.cu": {
+    "mtime": 1770046443.3888085,
+    "size": 2178,
+    "hash": "b4a345730ee5aab2ba7d391b95e81754b82021e99893d3dfde039f10535af354"
+  },
+  "kernels/depthwise_conv_binding.cpp": {
+    "mtime": 1770046443.3888085,
+    "size": 2770,
+    "hash": "676fbb149ef7d9ee2451c9ad73f434caca37290643a4132ddf78729a854788af"
+  }
+}

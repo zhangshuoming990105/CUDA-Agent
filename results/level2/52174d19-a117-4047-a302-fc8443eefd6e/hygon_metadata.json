@@ -1,0 +1,15 @@
+{
+    "problem_id": "52174d19-a117-4047-a302-fc8443eefd6e",
+    "score": "3.5",
+    "speedup_torch_compile": "2.8924482453153373",
+    "speedup_torch_baseline": "2.9892848103278626",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a GEMM, applies Group Normalization, and then HardTanh.\n    \"\"\"\n    def __init__(self, in_features, out_features, num_groups, hardtanh_min, hardtanh_max):\n        super(Model, self).__init__()\n        self.gemm = nn.Linear(in_features, out_features)\n        self.group_norm = nn.GroupNorm(num_groups, out_features)\n        self.hardtanh = nn.Hardtanh(min_val=hardtanh_min, max_val=hardtanh_max)\n\n    def forward(self, x):\n        \"\"\"\n        Args:\n            x (torch.Tensor): Input tensor of shape (batch_size, in_features).\n        Returns:\n            torch.Tensor: Output tensor of shape (batch_size, out_features).\n        \"\"\"\n        x = self.gemm(x)\n        x = self.group_norm(x)\n        x = self.hardtanh(x)\n        return x\n\nbatch_size = 1024\nin_features = 8192\nout_features = 8192\nnum_groups = 16\nhardtanh_min = -2.0\nhardtanh_max = 2.0\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_features)]\n\ndef get_init_inputs():\n    return [in_features, out_features, num_groups, hardtanh_min, hardtanh_max]",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 7.93,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 9981.065,
+    "hygon_torch_compile_us": 9542.698,
+    "hygon_cuda_extension_us": 10045.913,
+    "hygon_speedup_torch_baseline": 0.993545,
+    "hygon_speedup_torch_compile": 0.949908
+}

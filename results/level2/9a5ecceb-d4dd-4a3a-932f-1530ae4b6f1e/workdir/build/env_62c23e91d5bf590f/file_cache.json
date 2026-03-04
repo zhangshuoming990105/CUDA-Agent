@@ -1,0 +1,47 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/conv_cuda.cpp": {
+    "mtime": 1770053761.089852,
+    "size": 5578,
+    "hash": "46ce5c2107a0145095be396a42c844d92e9005c9904dea6a7c07788c4da8ee60"
+  },
+  "kernels/conv_cuda_binding.cpp": {
+    "mtime": 1770053806.0456698,
+    "size": 4489,
+    "hash": "c921f899099a6d5b25e19e54031778044a0638b41c20c170ad01b33881d769ab"
+  },
+  "kernels/conv_transpose_cuda.cpp": {
+    "mtime": 1770053761.089852,
+    "size": 3239,
+    "hash": "eedc8978e01492aa46b023965a02ffa36d21d846f8001e430165fa1a70675399"
+  },
+  "kernels/conv_transpose_cuda_binding.cpp": {
+    "mtime": 1770053822.8256018,
+    "size": 4601,
+    "hash": "da993afb6346ed60c73a9152a958690e4c17774311635e2cca22275c16a33fa6"
+  },
+  "kernels/maxpool3d.cu": {
+    "mtime": 1770053352.4475086,
+    "size": 2694,
+    "hash": "1c82be56fb6d5b11bf448b62af4a8c4e5a63b95704ebe93376ab2313fe9045c5"
+  },
+  "kernels/maxpool3d_binding.cpp": {
+    "mtime": 1770053489.3709536,
+    "size": 1145,
+    "hash": "f647311fa646e13ffcd59885a105c712adc50d66ccf26cab8430e6b2510133a4"
+  },
+  "kernels/maxpool3d_first.cu": {
+    "mtime": 1770054899.617228,
+    "size": 2517,
+    "hash": "f63ff5048ecdf659b0eb378ffb94703779256291dd2d27f5b6af212111e722dd"
+  },
+  "kernels/maxpool3d_first_binding.cpp": {
+    "mtime": 1770054976.340916,
+    "size": 1205,
+    "hash": "67297d55ba05d6638a967d44e083eefde5109a1adcb26dff3fff5583ac90721d"
+  }
+}

@@ -1,0 +1,39 @@
+=== Compilation Failed ===
+Command: Compiling 3 source files
+Build directory: build/env_62c23e91d5bf590f
+TORCH_CUDA_ARCH_LIST: 9.0
+
+=== Full Output ===
+
+
+Error building extension 'cuda_extension': [1/4] /usr/local/cuda/bin/nvcc --generate-dependencies-with-compile --dependency-output segsum_cuda.cuda.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O3 --use_fast_math -std=c++17 -c /workdir/kernels/segsum_cuda.cu -o segsum_cuda.cuda.o 
+[2/4] c++ -MMD -MF binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/binding.cpp -o binding.o 
+In file included from /workdir/binding.cpp:2:
+/workdir/binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workdir/binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+[3/4] c++ -MMD -MF segsum_cuda_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/segsum_cuda_binding.cpp -o segsum_cuda_binding.o 
+FAILED: [code=1] segsum_cuda_binding.o 
+c++ -MMD -MF segsum_cuda_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/segsum_cuda_binding.cpp -o segsum_cuda_binding.o 
+In file included from /workdir/kernels/segsum_cuda_binding.cpp:4:
+/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+In file included from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/c10/util/Exception.h:5,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/core/Generator.h:11,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/CPUGeneratorImpl.h:3,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/Context.h:3,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/ATen.h:7,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include/torch/types.h:3,
+                 from /workdir/kernels/segsum_cuda_binding.cpp:1:
+/workdir/kernels/segsum_cuda_binding.cpp: In function ‘at::Tensor segsum_forward(at::Tensor)’:
+/workdir/kernels/segsum_cuda_binding.cpp:13:23: error: ‘class at::Tensor’ has no member named ‘shape’; did you mean ‘reshape’?
+   13 |     TORCH_CHECK(input.shape() == torch::IntArrayRef({2048, 8, 2, 64}), "Input shape must be (2048, 8, 2, 64)");
+      |                       ^~~~~
+ninja: build stopped: subcommand failed.

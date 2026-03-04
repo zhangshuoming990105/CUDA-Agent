@@ -1,0 +1,10 @@
+# ninja log v7
+0	902	1770055034268451135	fused_batchnorm_bias_swish.cuda.o	9d00cfc6d9518feb
+0	4430	1770055034268451135	binding.o	db5c2268bf3967bb
+0	13879	1770055034268451135	fused_batchnorm_bias_swish_binding.o	2889839fa5c9dced
+13879	14121	1770055048148968149	cuda_extension.so	57ddea213926bbc
+1	882	1770055708757579945	fused_gemm_bias_batchnorm_bias_swish.cuda.o	56456fc7fde3d899
+1	895	1770056057834606187	fused_postprocess.cuda.o	958831ffdfc303ea
+2	13804	1770056057834606187	fused_postprocess_binding.o	57606d1dc2bcced8
+13804	14088	1770056071635120226	cuda_extension.so	1bda2d5bcb8bfd7
+1	249	1770056154946223405	cuda_extension.so	e8e6c2ae5440e5ed

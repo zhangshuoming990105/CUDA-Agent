@@ -1,0 +1,8 @@
+# ninja log v5
+0	3708	1772617868734303001	binding.o	b23fedf761225b3d
+1	1961	1772623188353555409	instance_norm_optimized_cuda.cuda.o	dbd7f384d02c0714
+0	1962	1772623188353555409	instance_norm_cuda.cuda.o	89bfc136b31ddaa7
+1	3734	1772623190132561290	binding.o	d08c13e44fecfa9
+0	10002	1772623196400582009	instance_norm_hip_binding.o	eccebb52395f967f
+1	10034	1772623196432582115	instance_norm_optimized_hip_binding.o	27d80388a23be1ec
+1	10052	1772623196451582178	instance_norm_vectorized_hip_binding.o	f0208ade58d2195b

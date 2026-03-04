@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/max_pool3d.cu": {
+    "mtime": 1770056099.281641,
+    "size": 2329,
+    "hash": "62689ca18501f58025073a58cb9743c80ef2bde6f3dd468cefc3ac75e8b396d1"
+  },
+  "kernels/max_pool3d_binding.cpp": {
+    "mtime": 1770056127.5931756,
+    "size": 1146,
+    "hash": "e1c2e28af601b5be15e13b843195838f399817e140ed1f8886db5595e01b33a0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/depthwise_conv_3x3.cu": {
+    "mtime": 1770059851.5888119,
+    "size": 1627,
+    "hash": "807c48020c9b88e62552f1b16ad79d28d2313a69d1fd90151429e54cb5b88e0c"
+  },
+  "kernels/depthwise_conv_3x3_binding.cpp": {
+    "mtime": 1770059699.9699244,
+    "size": 1442,
+    "hash": "d6897ebe7d6f7e3e43142f5ff01d96e8accec825d6ee125f922063d3c7013875"
+  }
+}

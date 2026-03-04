@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/optimized_conv.cu": {
+    "mtime": 1770061322.3139508,
+    "size": 2400,
+    "hash": "a238eab5e61d14e911026da1c367f96063bb438c0c306ce43dafa41520f63012"
+  },
+  "kernels/optimized_conv_binding.cpp": {
+    "mtime": 1770060330.8885179,
+    "size": 1564,
+    "hash": "9123efdb3da1edf47719e34d0dcfbb7261cd70726cca8ac283b4cf54ef6935d5"
+  }
+}

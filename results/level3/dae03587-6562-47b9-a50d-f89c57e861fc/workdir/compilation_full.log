@@ -1,0 +1,77 @@
+=== Compilation Failed ===
+Command: Compiling 13 source files
+Build directory: build/env_62c23e91d5bf590f
+TORCH_CUDA_ARCH_LIST: 9.0
+
+=== Full Output ===
+
+
+Error building extension 'cuda_extension': [1/9] /usr/local/cuda/bin/nvcc --generate-dependencies-with-compile --dependency-output batchnorm_relu.cuda.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O3 --use_fast_math -std=c++17 -c /workdir/kernels/batchnorm_relu.cu -o batchnorm_relu.cuda.o 
+[2/9] /usr/local/cuda/bin/nvcc --generate-dependencies-with-compile --dependency-output batchnorm.cuda.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O3 --use_fast_math -std=c++17 -c /workdir/kernels/batchnorm.cu -o batchnorm.cuda.o 
+[3/9] /usr/local/cuda/bin/nvcc --generate-dependencies-with-compile --dependency-output batchnorm_relu6.cuda.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O3 --use_fast_math -std=c++17 -c /workdir/kernels/batchnorm_relu6.cu -o batchnorm_relu6.cuda.o 
+[4/9] /usr/local/cuda/bin/nvcc --generate-dependencies-with-compile --dependency-output depthwise_conv.cuda.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O3 --use_fast_math -std=c++17 -c /workdir/kernels/depthwise_conv.cu -o depthwise_conv.cuda.o 
+/workdir/kernels/depthwise_conv.cu(46): warning #177-D: variable "kernel_size" was declared but never referenced
+      int kernel_size = 3;
+          ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+[5/9] c++ -MMD -MF depthwise_conv_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/depthwise_conv_binding.cpp -o depthwise_conv_binding.o 
+FAILED: [code=1] depthwise_conv_binding.o 
+c++ -MMD -MF depthwise_conv_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/depthwise_conv_binding.cpp -o depthwise_conv_binding.o 
+In file included from /workdir/kernels/depthwise_conv_binding.cpp:5:
+/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+/workdir/kernels/depthwise_conv_binding.cpp: In function ‘at::Tensor depthwise_conv_forward(at::Tensor, at::Tensor, std::vector<int>, std::vector<int>, std::vector<int>)’:
+/workdir/kernels/depthwise_conv_binding.cpp:20:98: error: no matching function for call to ‘conv2d(at::Tensor&, at::Tensor&, at::Tensor, std::vector<int>&, std::vector<int>&, std::vector<int>&, int64_t)’
+   20 |     return torch::conv2d(input, weight, torch::Tensor(), stride, padding, dilation, input.size(1));
+      |                                                                                                  ^
+In file included from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/Functions.h:563,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/ATen.h:13,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include/torch/types.h:3,
+                 from /workdir/kernels/depthwise_conv_binding.cpp:1:
+/home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/ops/conv2d.h:26:19: note: candidate: ‘at::Tensor at::conv2d(const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, at::IntArrayRef, at::IntArrayRef, at::IntArrayRef, int64_t)’
+   26 | inline at::Tensor conv2d(const at::Tensor & input, const at::Tensor & weight, const c10::optional<at::Tensor> & bias={}, at::IntArrayRef stride=1, at::IntArrayRef padding=0, at::IntArrayRef dilation=1, int64_t groups=1) {
+      |                   ^~~~~~
+/home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/ops/conv2d.h:26:138: note:   no known conversion for argument 4 from ‘std::vector<int>’ to ‘at::IntArrayRef’ {aka ‘c10::ArrayRef<long int>’}
+   26 | inline at::Tensor conv2d(const at::Tensor & input, const at::Tensor & weight, const c10::optional<at::Tensor> & bias={}, at::IntArrayRef stride=1, at::IntArrayRef padding=0, at::IntArrayRef dilation=1, int64_t groups=1) {
+      |                                                                                                                          ~~~~~~~~~~~~~~~~^~~~~~~~
+In file included from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/Functions.h:563,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/ATen.h:13,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include/torch/types.h:3,
+                 from /workdir/kernels/depthwise_conv_binding.cpp:1:
+/home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/ops/conv2d.h:48:19: note: candidate: ‘at::Tensor at::conv2d(const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, at::IntArrayRef, c10::string_view, at::IntArrayRef, int64_t)’
+   48 | inline at::Tensor conv2d(const at::Tensor & input, const at::Tensor & weight, const c10::optional<at::Tensor> & bias, at::IntArrayRef stride, c10::string_view padding, at::IntArrayRef dilation=1, int64_t groups=1) {
+      |                   ^~~~~~
+/home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/ops/conv2d.h:48:135: note:   no known conversion for argument 4 from ‘std::vector<int>’ to ‘at::IntArrayRef’ {aka ‘c10::ArrayRef<long int>’}
+   48 | inline at::Tensor conv2d(const at::Tensor & input, const at::Tensor & weight, const c10::optional<at::Tensor> & bias, at::IntArrayRef stride, c10::string_view padding, at::IntArrayRef dilation=1, int64_t groups=1) {
+      |                                                                                                                       ~~~~~~~~~~~~~~~~^~~~~~
+[6/9] c++ -MMD -MF batchnorm_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/batchnorm_binding.cpp -o batchnorm_binding.o 
+In file included from /workdir/kernels/batchnorm_binding.cpp:5:
+/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+[7/9] c++ -MMD -MF batchnorm_relu6_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/batchnorm_relu6_binding.cpp -o batchnorm_relu6_binding.o 
+In file included from /workdir/kernels/batchnorm_relu6_binding.cpp:5:
+/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+[8/9] c++ -MMD -MF batchnorm_relu_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/batchnorm_relu_binding.cpp -o batchnorm_relu_binding.o 
+In file included from /workdir/kernels/batchnorm_relu_binding.cpp:5:
+/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+ninja: build stopped: subcommand failed.

@@ -1,0 +1,59 @@
+=== Compilation Failed ===
+Command: Compiling 3 source files
+Build directory: build/env_62c23e91d5bf590f
+TORCH_CUDA_ARCH_LIST: 9.0
+
+=== Full Output ===
+
+
+Error building extension 'cuda_extension': [1/4] c++ -MMD -MF matmul_cuda.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/matmul_cuda.cpp -o matmul_cuda.o 
+FAILED: [code=1] matmul_cuda.o 
+c++ -MMD -MF matmul_cuda.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/matmul_cuda.cpp -o matmul_cuda.o 
+/workdir/kernels/matmul_cuda.cpp: In function ‘void matmul_cuda_forward(const float*, const float*, float*, cudaStream_t)’:
+/workdir/kernels/matmul_cuda.cpp:10:70: error: ‘cublasGetErrorName’ was not declared in this scope; did you mean ‘cudaGetErrorName’?
+   10 |             throw std::runtime_error(std::string("cuBLAS error: ") + cublasGetErrorName(err)); \
+      |                                                                      ^~~~~~~~~~~~~~~~~~
+/workdir/kernels/matmul_cuda.cpp:19:5: note: in expansion of macro ‘CHECK_CUBLAS’
+   19 |     CHECK_CUBLAS(cublasCreate(&handle));
+      |     ^~~~~~~~~~~~
+/workdir/kernels/matmul_cuda.cpp:10:70: error: ‘cublasGetErrorName’ was not declared in this scope; did you mean ‘cudaGetErrorName’?
+   10 |             throw std::runtime_error(std::string("cuBLAS error: ") + cublasGetErrorName(err)); \
+      |                                                                      ^~~~~~~~~~~~~~~~~~
+/workdir/kernels/matmul_cuda.cpp:20:5: note: in expansion of macro ‘CHECK_CUBLAS’
+   20 |     CHECK_CUBLAS(cublasSetStream(handle, stream));
+      |     ^~~~~~~~~~~~
+/workdir/kernels/matmul_cuda.cpp:10:70: error: ‘cublasGetErrorName’ was not declared in this scope; did you mean ‘cudaGetErrorName’?
+   10 |             throw std::runtime_error(std::string("cuBLAS error: ") + cublasGetErrorName(err)); \
+      |                                                                      ^~~~~~~~~~~~~~~~~~
+/workdir/kernels/matmul_cuda.cpp:23:5: note: in expansion of macro ‘CHECK_CUBLAS’
+   23 |     CHECK_CUBLAS(cublasSetMathMode(handle, CUBLAS_TF32_TENSOR_OP_MATH));
+      |     ^~~~~~~~~~~~
+/workdir/kernels/matmul_cuda.cpp:10:70: error: ‘cublasGetErrorName’ was not declared in this scope; did you mean ‘cudaGetErrorName’?
+   10 |             throw std::runtime_error(std::string("cuBLAS error: ") + cublasGetErrorName(err)); \
+      |                                                                      ^~~~~~~~~~~~~~~~~~
+/workdir/kernels/matmul_cuda.cpp:30:5: note: in expansion of macro ‘CHECK_CUBLAS’
+   30 |     CHECK_CUBLAS(cublasSgemm(
+      |     ^~~~~~~~~~~~
+/workdir/kernels/matmul_cuda.cpp:10:70: error: ‘cublasGetErrorName’ was not declared in this scope; did you mean ‘cudaGetErrorName’?
+   10 |             throw std::runtime_error(std::string("cuBLAS error: ") + cublasGetErrorName(err)); \
+      |                                                                      ^~~~~~~~~~~~~~~~~~
+/workdir/kernels/matmul_cuda.cpp:47:5: note: in expansion of macro ‘CHECK_CUBLAS’
+   47 |     CHECK_CUBLAS(cublasDestroy(handle));
+      |     ^~~~~~~~~~~~
+[2/4] c++ -MMD -MF binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/binding.cpp -o binding.o 
+In file included from /workdir/binding.cpp:2:
+/workdir/binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workdir/binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+[3/4] c++ -MMD -MF matmul_cuda_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/matmul_cuda_binding.cpp -o matmul_cuda_binding.o 
+In file included from /workdir/kernels/matmul_cuda_binding.cpp:6:
+/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+ninja: build stopped: subcommand failed.

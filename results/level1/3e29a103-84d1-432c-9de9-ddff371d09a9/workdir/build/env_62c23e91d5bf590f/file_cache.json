@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/matvec.cu": {
+    "mtime": 1770056982.1365247,
+    "size": 1205,
+    "hash": "8c1cbf09e6c7e2314d007dfa89485eac5e0aa544f1afc266ea79d9bdabde882a"
+  },
+  "kernels/matvec_binding.cpp": {
+    "mtime": 1770056411.4135115,
+    "size": 1369,
+    "hash": "2f360f9574c4704a818a4d5300c3034dc5e88dbb78ec4c9adb89774a578b088d"
+  }
+}

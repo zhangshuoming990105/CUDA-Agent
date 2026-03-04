@@ -1,0 +1,148 @@
+{
+  "citation": "",
+  "description": "",
+  "features": {
+    "problem_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "level": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "split": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "error_category": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "first_error_line": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "workdir": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "model_py": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "model_new_py": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "binding_cpp": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "binding_registry_h": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "kernel_files": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "metadata_json": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "hygon_metadata_json": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "compile_success": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "verify_success": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "compile_time_sec": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "torch_baseline_us": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "torch_compile_us": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "cuda_extension_us": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "speedup_vs_baseline": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "speedup_vs_compile": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "compile_error": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "verify_error": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "is_outlier": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "outlier_risk": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "outlier_note": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "outlier_flags": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "original_split": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "uses_cuda_extension": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "uses_cudnn_path": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "strict_verified": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "strict_filter_reason": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "strict_verified_v2": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "original_split_v2": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "strict_filter_reason_v2": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "homepage": "",
+  "license": ""
+}

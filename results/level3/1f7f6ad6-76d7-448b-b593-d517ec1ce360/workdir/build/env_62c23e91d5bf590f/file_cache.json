@@ -1,0 +1,37 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/fused_flatten_norm.cu": {
+    "mtime": 1770050007.281821,
+    "size": 806,
+    "hash": "db64a932a8d22a32b96ef9b330ebc16fd137b01864d7667bfd8aadabd28eadf4"
+  },
+  "kernels/fused_flatten_norm_binding.cpp": {
+    "mtime": 1770050069.657209,
+    "size": 1266,
+    "hash": "331a5baf0628894490f76b2072de7541b24fb5dec8a566b15832f8a9da5f3f09"
+  },
+  "kernels/fused_kernel.cu": {
+    "mtime": 1770049009.0636086,
+    "size": 907,
+    "hash": "34bd60ad08a79ed6bb5c4b7904b08698e8d67b2f06d6d57f8356e57099040eb4"
+  },
+  "kernels/fused_kernel_binding.cpp": {
+    "mtime": 1770049038.835317,
+    "size": 1486,
+    "hash": "d35fb59d57f6c1f052a6863aa6412620abc5f46a447afa4db5bc81e40a31448f"
+  },
+  "kernels/vlad_normalization.cu": {
+    "mtime": 1770047823.5232248,
+    "size": 2094,
+    "hash": "372e8abef5eaa1e24346ed1b871e6fda5df032789ab0a39c5cac91242aa9cc8e"
+  },
+  "kernels/vlad_normalization_binding.cpp": {
+    "mtime": 1770047865.0988176,
+    "size": 1921,
+    "hash": "7a59c3b2af7b463bfd873136bac15e0bb9c4f9c373c32a28ac4c820da94df4da"
+  }
+}

@@ -1,0 +1,15 @@
+{
+    "problem_id": "38c59828-426b-4ab7-9542-1f1769710d15",
+    "score": "3.0",
+    "speedup_torch_compile": "1.0519623334267063",
+    "speedup_torch_baseline": "1.4257118245952578",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a Softmax activation.\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n    \n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        \"\"\"\n        Applies Softmax activation to the input tensor.\n\n        Args:\n            x (torch.Tensor): Input tensor of shape (batch_size, num_features).\n\n        Returns:\n            torch.Tensor: Output tensor with Softmax applied, same shape as input.\n        \"\"\"\n        return torch.softmax(x, dim=1)\n\nbatch_size = 4096\ndim = 393216\n\ndef get_inputs():\n    x = torch.rand(batch_size, dim)\n    return [x]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 13.91,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 125545.483,
+    "hygon_torch_compile_us": 111453.772,
+    "hygon_cuda_extension_us": 95549.048,
+    "hygon_speedup_torch_baseline": 1.313938,
+    "hygon_speedup_torch_compile": 1.166456
+}

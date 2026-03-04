@@ -1,0 +1,11 @@
+# ninja log v5
+1	3925	1772619786746158554	binding.o	5cc036cdb91af7be
+0	1939	1772626442780109037	fused_bias_hardswish.cuda.o	1e1cfaf8745a9c3e
+1	2621	1772626443460110071	fully_fused_bias_hardswish_groupnorm_mean.cuda.o	ffbc08e95ca78cbf
+1	2621	1772626443460110071	fused_groupnorm_mean.cuda.o	be245a8518679227
+1	2653	1772626443493110121	fused_hardswish_groupnorm_mean.cuda.o	db82009e23030194
+2	3848	1772626444694111948	binding.o	dec8afe7717294a6
+1	10293	1772626451140121752	fully_fused_bias_hardswish_groupnorm_mean_binding_hip.o	2f5e029c5f269f8b
+2	10312	1772626451159121780	fused_bias_hardswish_binding_hip.o	e6185d248baf18cc
+2	10464	1772626451310122010	fused_hardswish_groupnorm_mean_binding_hip.o	2850b1fa8cebcb79
+1	10695	1772626451541122361	fused_groupnorm_mean_binding_hip.o	e41f64cb14447345

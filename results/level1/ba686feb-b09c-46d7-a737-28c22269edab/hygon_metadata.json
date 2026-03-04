@@ -1,0 +1,15 @@
+{
+    "problem_id": "ba686feb-b09c-46d7-a737-28c22269edab",
+    "score": "3.0",
+    "speedup_torch_compile": "1.6799855095550948",
+    "speedup_torch_baseline": "5.7815684320757255",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    A model that computes Kullback-Leibler Divergence for comparing two distributions.\n\n    Parameters:\n        None\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n\n    def forward(self, predictions, targets):\n        return torch.nn.functional.kl_div(torch.log(predictions), targets, reduction='batchmean')\n\nbatch_size = 8192 * 2\ninput_shape = (8192 * 2,)\ndim = 1\n\ndef get_inputs():\n    scale = torch.rand(())\n    return [(torch.rand(batch_size, *input_shape)*scale).softmax(dim=-1), torch.rand(batch_size, *input_shape).softmax(dim=-1)]\n\ndef get_init_inputs():\n    return []\n",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 13.63,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 19403.017,
+    "hygon_torch_compile_us": 8931.729,
+    "hygon_cuda_extension_us": 7612.074,
+    "hygon_speedup_torch_baseline": 2.548979,
+    "hygon_speedup_torch_compile": 1.173363
+}

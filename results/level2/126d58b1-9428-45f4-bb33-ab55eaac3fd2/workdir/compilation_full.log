@@ -1,0 +1,56 @@
+=== Compilation Failed ===
+Command: Compiling 2 source files
+Build directory: build/env_62c23e91d5bf590f
+TORCH_CUDA_ARCH_LIST: 9.0
+
+=== Full Output ===
+
+
+Error building extension 'cuda_extension': [1/2] c++ -MMD -MF fused_kernels.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/fused_kernels.cpp -o fused_kernels.o 
+FAILED: [code=1] fused_kernels.o 
+c++ -MMD -MF fused_kernels.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/fused_kernels.cpp -o fused_kernels.o 
+In file included from /workdir/kernels/fused_kernels.cpp:5:
+/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+/workdir/kernels/fused_kernels.cpp: In function ‘void fused_linear_sigmoid_kernel(float*, const float*, const float*, const float*)’:
+/workdir/kernels/fused_kernels.cpp:9:15: error: ‘blockIdx’ was not declared in this scope
+    9 |     int tid = blockIdx.x * 256 + threadIdx.x;
+      |               ^~~~~~~~
+/workdir/kernels/fused_kernels.cpp:9:34: error: ‘threadIdx’ was not declared in this scope
+    9 |     int tid = blockIdx.x * 256 + threadIdx.x;
+      |                                  ^~~~~~~~~
+/workdir/kernels/fused_kernels.cpp:20:30: error: ‘reinterpret_cast’ from type ‘const float*’ to type ‘float4*’ casts away qualifiers
+   20 |             float4 in_val = *reinterpret_cast<float4*>(input + row * input_size + k);
+      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workdir/kernels/fused_kernels.cpp:21:29: error: ‘reinterpret_cast’ from type ‘const float*’ to type ‘float4*’ casts away qualifiers
+   21 |             float4 w_val = *reinterpret_cast<float4*>(weight + col * input_size + k);
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workdir/kernels/fused_kernels.cpp: In function ‘void fused_linear_logsumexp_kernel(float*, const float*, const float*, const float*)’:
+/workdir/kernels/fused_kernels.cpp:36:15: error: ‘blockIdx’ was not declared in this scope
+   36 |     int tid = blockIdx.x;  // each block processes one sample
+      |               ^~~~~~~~
+/workdir/kernels/fused_kernels.cpp:48:34: error: ‘reinterpret_cast’ from type ‘const float*’ to type ‘float4*’ casts away qualifiers
+   48 |                 float4 in_val = *reinterpret_cast<float4*>(input + tid * hidden_size + k);
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workdir/kernels/fused_kernels.cpp:49:33: error: ‘reinterpret_cast’ from type ‘const float*’ to type ‘float4*’ casts away qualifiers
+   49 |                 float4 w_val = *reinterpret_cast<float4*>(weight + col * hidden_size + k);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workdir/kernels/fused_kernels.cpp: In function ‘at::Tensor linear_sigmoid_fused_forward(at::Tensor, at::Tensor, at::Tensor)’:
+/workdir/kernels/fused_kernels.cpp:84:34: error: expected primary-expression before ‘<’ token
+   84 |     fused_linear_sigmoid_kernel<<<blocks, 256>>>(output.data_ptr<float>(),
+      |                                  ^
+/workdir/kernels/fused_kernels.cpp:84:48: error: expected primary-expression before ‘>’ token
+   84 |     fused_linear_sigmoid_kernel<<<blocks, 256>>>(output.data_ptr<float>(),
+      |                                                ^
+/workdir/kernels/fused_kernels.cpp: In function ‘at::Tensor linear_logsumexp_fused_forward(at::Tensor, at::Tensor, at::Tensor)’:
+/workdir/kernels/fused_kernels.cpp:100:36: error: expected primary-expression before ‘<’ token
+  100 |     fused_linear_logsumexp_kernel<<<blocks, 1>>>(output.data_ptr<float>(),
+      |                                    ^
+/workdir/kernels/fused_kernels.cpp:100:48: error: expected primary-expression before ‘>’ token
+  100 |     fused_linear_logsumexp_kernel<<<blocks, 1>>>(output.data_ptr<float>(),
+      |                                                ^
+ninja: build stopped: subcommand failed.

@@ -1,0 +1,15 @@
+{
+    "problem_id": "cc2fd346-7252-4990-909c-3bb2c648edf3",
+    "score": "3.0",
+    "speedup_torch_compile": "1.3610055026993224",
+    "speedup_torch_baseline": "2.4620868356202994",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Model that performs a convolution, applies Group Normalization, Tanh, HardSwish, \n    Residual Addition, and LogSumExp.\n    \"\"\"\n    def __init__(self, in_channels, out_channels, kernel_size, groups, eps=1e-5):\n        super(Model, self).__init__()\n        self.conv = nn.Conv2d(in_channels, out_channels, kernel_size)\n        self.group_norm = nn.GroupNorm(groups, out_channels, eps=eps)\n        self.tanh = nn.Tanh()\n        self.hard_swish = nn.Hardswish()\n\n    def forward(self, x):\n        # Convolution\n        x_conv = self.conv(x)\n        # Group Normalization\n        x_norm = self.group_norm(x_conv)\n        # Tanh\n        x_tanh = self.tanh(x_norm)\n        # HardSwish\n        x_hard_swish = self.hard_swish(x_tanh)\n        # Residual Addition\n        x_res = x_conv + x_hard_swish\n        # LogSumExp\n        x_logsumexp = torch.logsumexp(x_res, dim=1, keepdim=True)\n        return x_logsumexp\n\nbatch_size = 128\nin_channels = 8\nout_channels = 64\nheight, width = 128, 128\nkernel_size = 3\ngroups = 16\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_channels, height, width)]\n\ndef get_init_inputs():\n    return [in_channels, out_channels, kernel_size, groups]",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 7.9,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 22740.666,
+    "hygon_torch_compile_us": 8156.443,
+    "hygon_cuda_extension_us": 8496.931,
+    "hygon_speedup_torch_baseline": 2.676339,
+    "hygon_speedup_torch_compile": 0.959928
+}

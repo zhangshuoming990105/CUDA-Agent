@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/min_reduction.cu": {
+    "mtime": 1770060710.3298619,
+    "size": 1931,
+    "hash": "1afa1e9ebe7f91aa1f5df35b9ae8ef726db2a80b0f4eaa54db9d3fea1c415f0e"
+  },
+  "kernels/min_reduction_binding.cpp": {
+    "mtime": 1770056446.7988954,
+    "size": 1182,
+    "hash": "f06ee5c45f26f2918b24e03f3a1e86711149bdaae7765409e0b4ed40d1f85290"
+  }
+}

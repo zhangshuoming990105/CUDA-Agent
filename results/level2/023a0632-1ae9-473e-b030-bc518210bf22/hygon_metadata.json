@@ -1,0 +1,15 @@
+{
+    "problem_id": "023a0632-1ae9-473e-b030-bc518210bf22",
+    "score": "3.5",
+    "speedup_torch_compile": "2.269176191611731",
+    "speedup_torch_baseline": "2.3101340251194773",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Model that performs a GEMM, BatchNorm, GELU, and ReLU in sequence.\n    \"\"\"\n    def __init__(self, in_features, out_features):\n        super(Model, self).__init__()\n        self.gemm = nn.Linear(in_features, out_features)\n        self.batch_norm = nn.BatchNorm1d(out_features)\n\n    def forward(self, x):\n        \"\"\"\n        Args:\n            x (torch.Tensor): Input tensor of shape (batch_size, in_features).\n        Returns:\n            torch.Tensor: Output tensor of shape (batch_size, out_features).\n        \"\"\"\n        x = self.gemm(x)\n        x = self.batch_norm(x)\n        x = torch.nn.functional.gelu(x)\n        x = torch.relu(x)\n        return x\n\nbatch_size = 16384\nin_features = 4096\nout_features = 4096\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_features)]\n\ndef get_init_inputs():\n    return [in_features, out_features]",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 13.83,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 34617.343,
+    "hygon_torch_compile_us": 31180.981,
+    "hygon_cuda_extension_us": 28800.528,
+    "hygon_speedup_torch_baseline": 1.201969,
+    "hygon_speedup_torch_compile": 1.082653
+}

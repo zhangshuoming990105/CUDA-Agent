@@ -1,0 +1,15 @@
+# ninja log v5
+1	2341	1772617697943108720	custom_transposed_conv.cuda.o	4857d2f5a104eef4
+2	2395	1772617697997108782	correct_transposed_conv.cuda.o	ca6125a10e364667
+1	3110	1772617698711109594	optimized_transposed_conv.cuda.o	90fddb3b72bb702e
+1	3877	1772617699484110473	binding.o	abb79c5ef3630423
+1	10098	1772617705706117551	correct_transposed_conv_binding_hip.o	75bf1132175d7ad5
+1	10238	1772617705846117710	custom_transposed_conv_binding_hip.o	f4330f0033f9fe65
+1	10352	1772617705959117839	optimized_transposed_conv_binding_hip.o	9b886e547e3a5104
+1	2351	1772622870473504648	custom_transposed_conv.cuda.o	2f186bcefd8c1814
+0	2353	1772622870474504652	correct_transposed_conv.cuda.o	11a8257ca6ac7608
+1	3101	1772622871224507131	optimized_transposed_conv.cuda.o	ba70da32e590ea77
+1	3845	1772622871973509607	binding.o	85c0dbb595b4eed8
+1	10152	1772622878280530455	custom_transposed_conv_binding_hip.o	4514a187e260dd3a
+0	10154	1772622878282530461	correct_transposed_conv_binding_hip.o	c37e53e31b7cc1a4
+1	11211	1772622879340533959	optimized_transposed_conv_binding_hip.o	fed9e8b5c2f63b03

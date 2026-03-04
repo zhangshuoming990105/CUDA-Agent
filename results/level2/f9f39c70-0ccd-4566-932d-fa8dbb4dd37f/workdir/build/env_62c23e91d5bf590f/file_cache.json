@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/fused_bias_sigmoid_scaling_residual.cu": {
+    "mtime": 1770053801.6935427,
+    "size": 736,
+    "hash": "dc12a11366e7533f0ff447c32fd903c91fb38ed95bd5a5fd222d16484ea58adb"
+  },
+  "kernels/fused_bias_sigmoid_scaling_residual_binding.cpp": {
+    "mtime": 1770053834.7055247,
+    "size": 1607,
+    "hash": "35392cb22f074d8f7500ada78a139fde9f559ed212aade1b1780d9718a3ac85c"
+  }
+}

@@ -1,0 +1,46 @@
+=== Compilation Failed ===
+Command: Compiling 11 source files
+Build directory: build/env_62c23e91d5bf590f
+TORCH_CUDA_ARCH_LIST: 9.0
+
+=== Full Output ===
+
+
+Error building extension 'cuda_extension': [1/3] /usr/local/cuda/bin/nvcc --generate-dependencies-with-compile --dependency-output custom_conv.cuda.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O3 --use_fast_math -std=c++17 -c /workdir/kernels/custom_conv.cu -o custom_conv.cuda.o 
+[2/3] c++ -MMD -MF custom_conv_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/custom_conv_binding.cpp -o custom_conv_binding.o 
+FAILED: [code=1] custom_conv_binding.o 
+c++ -MMD -MF custom_conv_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/custom_conv_binding.cpp -o custom_conv_binding.o 
+In file included from /workdir/kernels/custom_conv_binding.cpp:6:
+/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+In file included from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/c10/util/Exception.h:5,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/core/Generator.h:11,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/CPUGeneratorImpl.h:3,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/Context.h:3,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/ATen/ATen.h:7,
+                 from /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include/torch/types.h:3,
+                 from /workdir/kernels/custom_conv_binding.cpp:1:
+/workdir/kernels/custom_conv_binding.cpp: In function ‘at::Tensor custom_conv_forward(at::Tensor, at::Tensor, at::Tensor)’:
+/workdir/kernels/custom_conv_binding.cpp:15:38: error: expected ‘)’ before ‘input’
+   15 |     TORCH_CHECK(input.size(0) == 128 input.shape()input.shape() input.size(1) == 64 input.shape()input.shape() input.size(2) == 128 input.shape()input.shape() input.size(3) == 128 == torch::IntArrayRef({128, 64, 128, 128}));
+      |                                      ^~~~~
+/workdir/kernels/custom_conv_binding.cpp:15:5: note: to match this ‘(’
+   15 |     TORCH_CHECK(input.size(0) == 128 input.shape()input.shape() input.size(1) == 64 input.shape()input.shape() input.size(2) == 128 input.shape()input.shape() input.size(3) == 128 == torch::IntArrayRef({128, 64, 128, 128}));
+      |     ^~~~~~~~~~~
+/workdir/kernels/custom_conv_binding.cpp:15:5: error: too few arguments to function ‘long int __builtin_expect(long int, long int)’
+   15 |     TORCH_CHECK(input.size(0) == 128 input.shape()input.shape() input.size(1) == 64 input.shape()input.shape() input.size(2) == 128 input.shape()input.shape() input.size(3) == 128 == torch::IntArrayRef({128, 64, 128, 128}));
+      |     ^~~~~~~~~~~
+/workdir/kernels/custom_conv_binding.cpp:15:5: error: expected primary-expression before ‘)’ token
+   15 |     TORCH_CHECK(input.size(0) == 128 input.shape()input.shape() input.size(1) == 64 input.shape()input.shape() input.size(2) == 128 input.shape()input.shape() input.size(3) == 128 == torch::IntArrayRef({128, 64, 128, 128}));
+      |     ^~~~~~~~~~~
+/workdir/kernels/custom_conv_binding.cpp:20:24: error: ‘class at::Tensor’ has no member named ‘shape’; did you mean ‘reshape’?
+   20 |     TORCH_CHECK(weight.shape() == torch::IntArrayRef({128, 64, 3, 3}));
+      |                        ^~~~~
+/workdir/kernels/custom_conv_binding.cpp:25:22: error: ‘class at::Tensor’ has no member named ‘shape’; did you mean ‘reshape’?
+   25 |     TORCH_CHECK(bias.shape() == torch::IntArrayRef({128}));
+      |                      ^~~~~
+ninja: build stopped: subcommand failed.

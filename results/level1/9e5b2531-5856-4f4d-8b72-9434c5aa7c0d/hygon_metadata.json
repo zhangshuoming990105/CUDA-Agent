@@ -1,0 +1,15 @@
+{
+    "problem_id": "9e5b2531-5856-4f4d-8b72-9434c5aa7c0d",
+    "score": "3.5",
+    "speedup_torch_compile": "2.60022567137842",
+    "speedup_torch_baseline": "2.600494421684514",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a single matrix multiplication (C = A * B) with A and B being symmetric matrices.\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n    \n    def forward(self, A, B):\n        \"\"\"\n        Performs matrix multiplication of two symmetric matrices.\n\n        Args:\n            A (torch.Tensor): Input matrix A, shape (N, N), symmetric.\n            B (torch.Tensor): Input matrix B, shape (N, N), symmetric.\n\n        Returns:\n            torch.Tensor: Output matrix C, shape (N, N).\n        \"\"\"\n        return torch.matmul(A, B)\n\nN = 4096\n\ndef get_inputs():\n    \"\"\"\n    Generates a pair of random symmetric matrices for testing.\n\n    Returns:\n        list: List containing two symmetric tensors A and B.\n    \"\"\"\n    A = torch.rand(N, N)\n    A = (A + A.T) / 2  # Ensure symmetry\n    B = torch.rand(N, N)\n    B = (B + B.T) / 2  # Ensure symmetry\n    return [A, B]\n\ndef get_init_inputs():\n    \"\"\"\n    No specific initialization inputs needed for this model.\n\n    Returns:\n        list: Empty list.\n    \"\"\"\n    return []",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 7.25,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 6337.169,
+    "hygon_torch_compile_us": 6282.625,
+    "hygon_cuda_extension_us": 6153.993,
+    "hygon_speedup_torch_baseline": 1.029765,
+    "hygon_speedup_torch_compile": 1.020902
+}

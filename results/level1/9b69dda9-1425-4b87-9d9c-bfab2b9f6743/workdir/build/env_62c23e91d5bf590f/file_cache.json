@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/batchnorm_inf.cu": {
+    "mtime": 1770060240.5573194,
+    "size": 1782,
+    "hash": "90c64907017eeccb325bc1d4e7f760ce32df63c581af71389f5e3834090c7408"
+  },
+  "kernels/batchnorm_inf_binding.cpp": {
+    "mtime": 1770056265.6376584,
+    "size": 2294,
+    "hash": "a4511cba19e526fd420bbc587956125d48328ebb65446f18453aa68047ca830b"
+  }
+}

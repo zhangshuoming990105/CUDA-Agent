@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/fused_max_sum_scale.cu": {
+    "mtime": 1770051912.8267,
+    "size": 1299,
+    "hash": "5c286e912e01a6b796acf4064261ea43f6bfc323f1b9d03c2ea032b4e0bc404b"
+  },
+  "kernels/fused_max_sum_scale_binding.cpp": {
+    "mtime": 1770052090.9338686,
+    "size": 1321,
+    "hash": "befb9d124c1bec23e113681c5972e9060b4ae995405dcea6375d766c367bcb7e"
+  }
+}

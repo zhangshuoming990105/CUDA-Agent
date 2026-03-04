@@ -1,0 +1,6 @@
+# ninja log v5
+0	3661	1772620487429131440	binding.o	af5a091d682cfd97
+0	1895	1772628337722689496	fused_bias_sigmoid_scaling_residual.cuda.o	cc0f8561d8df5c9a
+0	3673	1772628339506692737	binding.o	e8f285d61eca31d9
+0	10269	1772628346101704719	fused_bias_sigmoid_scaling_residual_binding_hip.o	de254cecd63e5269
+10269	10434	1772628346265705017	cuda_extension.so	4fdba68f065c1fe0

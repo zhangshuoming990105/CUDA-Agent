@@ -1,0 +1,15 @@
+{
+    "problem_id": "68177b72-b753-418f-a5cf-c263e7e980cf",
+    "score": "3.0",
+    "speedup_torch_compile": "1.0467561736664928",
+    "speedup_torch_baseline": "9.386219167840707",
+    "pytorch_module": "import torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nimport math\n\n# From https://github.com/karpathy/minGPT/blob/master/mingpt/model.py\n\nclass Model(nn.Module):\n    \"\"\"\n    Implementation of the GELU activation function currently in Google BERT repo (identical to OpenAI GPT).\n    Reference: Gaussian Error Linear Units (GELU) paper: https://arxiv.org/abs/1606.08415\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n    \n    def forward(self, x):\n        return 0.5 * x * (1.0 + torch.tanh(math.sqrt(2.0 / math.pi) * (x + 0.044715 * torch.pow(x, 3.0))))\n\nbatch_size = 8192\ndim = 8192\n\ndef get_inputs():\n    return [torch.rand(batch_size, dim)]\n\ndef get_init_inputs():\n    return []",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 7.68,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 7260.067,
+    "hygon_torch_compile_us": 732.359,
+    "hygon_cuda_extension_us": 732.815,
+    "hygon_speedup_torch_baseline": 9.907094,
+    "hygon_speedup_torch_compile": 0.999378
+}

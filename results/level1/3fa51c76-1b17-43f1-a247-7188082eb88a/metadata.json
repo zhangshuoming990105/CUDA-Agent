@@ -1,0 +1,7 @@
+{
+    "problem_id": "3fa51c76-1b17-43f1-a247-7188082eb88a",
+    "score": "3.0",
+    "speedup_torch_compile": "1.5313666679004592",
+    "speedup_torch_baseline": "3.2961083462306484",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\n\nclass Model(nn.Module):\n    \"\"\"\n    A model that performs a reverse cumulative sum operation along a specified dimension.\n\n    Parameters:\n        dim (int): The dimension along which to perform the reverse cumulative sum.\n    \"\"\"\n\n    def __init__(self, dim):\n        super(Model, self).__init__()\n        self.dim = dim\n\n    def forward(self, x):\n        return torch.cumsum(x.flip(self.dim), dim=self.dim).flip(self.dim)\n\n\nbatch_size = 32768\ninput_shape = (32768,)\ndim = 1\n\n\ndef get_inputs():\n    # Create a smaller input for debugging\n    return [torch.rand(8, 16).cuda()]\n\n\ndef get_init_inputs():\n    return [dim]\n"
+}

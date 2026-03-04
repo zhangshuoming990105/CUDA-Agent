@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/swish_kernel.cu": {
+    "mtime": 1770056018.2349732,
+    "size": 760,
+    "hash": "84951fcf04c280ddbbe49589b170de207b42b9433ab2c878cb19f22e0053ba56"
+  },
+  "kernels/swish_kernel_binding.cpp": {
+    "mtime": 1770055119.8817806,
+    "size": 1027,
+    "hash": "2517bc7bc602628130f4615029a8dd50876cc0a19692da2bd00d691600af205b"
+  }
+}

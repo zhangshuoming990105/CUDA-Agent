@@ -1,0 +1,15 @@
+{
+    "problem_id": "1a7cdeae-bf0d-4e0c-8166-34f7110d5f25",
+    "score": "4.0",
+    "speedup_torch_compile": "117.59560658417007",
+    "speedup_torch_baseline": "117.71684722416391",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a matrix multiplication of a diagonal matrix with another matrix.\n    C = diag(A) * B\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n    \n    def forward(self, A, B):\n        \"\"\"\n        Performs the matrix multiplication.\n\n        Args:\n            A (torch.Tensor): A 1D tensor representing the diagonal of the diagonal matrix. Shape: (N,).\n            B (torch.Tensor): A 2D tensor representing the second matrix. Shape: (N, M).\n\n        Returns:\n            torch.Tensor: The result of the matrix multiplication. Shape: (N, M).\n        \"\"\"\n        return torch.diag(A) @ B\n\nM = 4096\nN = 4096\n\ndef get_inputs():\n    A = torch.rand(N)\n    B = torch.rand(N, M)\n    return [A, B]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 14.12,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 6398.656,
+    "hygon_torch_compile_us": 6331.12,
+    "hygon_cuda_extension_us": 197.08,
+    "hygon_speedup_torch_baseline": 32.467303,
+    "hygon_speedup_torch_compile": 32.124619
+}

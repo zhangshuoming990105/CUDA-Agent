@@ -1,0 +1,15 @@
+{
+    "problem_id": "69513675-f437-4a6f-a60d-8404ae476ea2",
+    "score": "3.5",
+    "speedup_torch_compile": "2.7493181498341235",
+    "speedup_torch_baseline": "2.749665061988026",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a single matrix multiplication (C = A * B)\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n    \n    def forward(self, A: torch.Tensor, B: torch.Tensor) -> torch.Tensor:\n        \"\"\"\n        Performs matrix multiplication.\n\n        Args:\n            A: Input tensor of shape (M, K).\n            B: Input tensor of shape (K, N).\n\n        Returns:\n            Output tensor of shape (M, N).\n        \"\"\"\n        return torch.matmul(A.T, B.T)\n\nM = 1024 * 2\nK = 4096 * 2\nN = 2048 * 2\n\ndef get_inputs():\n    A = torch.rand(K, M)\n    B = torch.rand(N, K)\n    return [A, B]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 7.52,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 11711.791,
+    "hygon_torch_compile_us": 11146.535,
+    "hygon_cuda_extension_us": 19041.063,
+    "hygon_speedup_torch_baseline": 0.615081,
+    "hygon_speedup_torch_compile": 0.585395
+}

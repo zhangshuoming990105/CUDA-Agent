@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/fused_bias_scale_residual.cu": {
+    "mtime": 1770049380.0958965,
+    "size": 810,
+    "hash": "e4c101b6b08ec92453d3973410210ff67540579470e74b24adc44753eba5cee8"
+  },
+  "kernels/fused_bias_scale_residual_binding.cpp": {
+    "mtime": 1770049412.9198794,
+    "size": 1801,
+    "hash": "442c01f97d4f90b181fef50713a7c7c4534efb565b052ab7d6c4a3411a8ff901"
+  }
+}

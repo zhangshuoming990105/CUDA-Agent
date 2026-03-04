@@ -1,0 +1,7 @@
+{
+    "problem_id": "255aa9df-b7e6-433c-a17a-1cc20db1aa1d",
+    "score": "4.0",
+    "speedup_torch_compile": "5.869276044508004",
+    "speedup_torch_baseline": "5.984451610035841",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Model that performs a transposed 3D convolution, applies ReLU, and then applies group normalization.\n    \"\"\"\n    def __init__(self, in_channels, out_channels, kernel_size, groups, bias=False):\n        super(Model, self).__init__()\n        self.conv_transpose = nn.ConvTranspose3d(in_channels, out_channels, kernel_size, bias=bias)\n        self.relu = nn.ReLU()\n        self.group_norm = nn.GroupNorm(num_groups=groups, num_channels=out_channels)\n\n    def forward(self, x):\n        \"\"\"\n        Args:\n            x (torch.Tensor): Input tensor of shape (batch_size, in_channels, D, H, W).\n\n        Returns:\n            torch.Tensor: Output tensor of shape (batch_size, out_channels, D, H, W).\n        \"\"\"\n        x = self.conv_transpose(x)\n        x = self.relu(x)\n        x = self.group_norm(x)\n        return x\n\nbatch_size = 16\nin_channels = 64\nout_channels = 128\nD, H, W = 32, 32, 32\nkernel_size = 3\ngroups = 8\nbias = False\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_channels, D, H, W)]\n\ndef get_init_inputs():\n    return [in_channels, out_channels, kernel_size, groups, bias]"
+}

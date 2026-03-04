@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/fused_sigmoid_sum.cu": {
+    "mtime": 1770051934.6663687,
+    "size": 1187,
+    "hash": "d644ba5f6c59234c4defb5cef45d3cb4d04088796a309094e626bfa4e4a7d4ae"
+  },
+  "kernels/fused_sigmoid_sum_binding.cpp": {
+    "mtime": 1770052012.8243697,
+    "size": 1306,
+    "hash": "faf1fe3ba627bb7c56c1117c1581a5dac9371fdb6994157abd81705352fedf2c"
+  }
+}

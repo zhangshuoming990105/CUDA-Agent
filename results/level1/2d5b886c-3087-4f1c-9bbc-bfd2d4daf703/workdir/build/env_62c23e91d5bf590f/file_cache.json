@@ -1,0 +1,17 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/hardsigmoid.cu": {
+    "mtime": 1770061990.616776,
+    "size": 871,
+    "hash": "93e172286a968375937716fd6522554b3e9b7f962945bc995cbea2ea2394196a"
+  },
+  "kernels/hardsigmoid_binding.cpp": {
+    "mtime": 1770055372.0511901,
+    "size": 1161,
+    "hash": "4bfe21d6343a583b637a5cdd331c7eb59e9f6fe9e957b81e392218b4ab0dc19f"
+  }
+}

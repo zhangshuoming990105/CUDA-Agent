@@ -1,0 +1,46 @@
+=== Compilation Failed ===
+Command: Compiling 5 source files
+Build directory: build/env_62c23e91d5bf590f
+TORCH_CUDA_ARCH_LIST: 9.0
+
+=== Full Output ===
+
+
+Error building extension 'cuda_extension': [1/4] /usr/local/cuda/bin/nvcc --generate-dependencies-with-compile --dependency-output fast_argmax.cuda.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O3 --use_fast_math -std=c++17 -c /workdir/kernels/fast_argmax.cu -o fast_argmax.cuda.o 
+[2/4] /usr/local/cuda/bin/nvcc --generate-dependencies-with-compile --dependency-output argmax_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O3 --use_fast_math -std=c++17 -c /workdir/kernels/argmax_kernel.cu -o argmax_kernel.cuda.o 
+FAILED: [code=2] argmax_kernel.cuda.o 
+/usr/local/cuda/bin/nvcc --generate-dependencies-with-compile --dependency-output argmax_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O3 --use_fast_math -std=c++17 -c /workdir/kernels/argmax_kernel.cu -o argmax_kernel.cuda.o 
+/workdir/kernels/argmax_kernel.cu(38): error: no suitable constructor exists to convert from "ArgmaxElement *" to "thrust::THRUST_200302_900_NS::device_ptr<ArgmaxElement>"
+      thrust::device_ptr<ArgmaxElement> dev_elements_ptr = thrust::raw_pointer_cast(dev_elements.data());
+                                                           ^
+
+/workdir/kernels/argmax_kernel.cu(39): error: no suitable constructor exists to convert from "ArgmaxElement *" to "thrust::THRUST_200302_900_NS::device_ptr<ArgmaxElement>"
+      thrust::device_ptr<ArgmaxElement> dev_results_ptr = thrust::raw_pointer_cast(dev_results.data());
+                                                          ^
+
+/workdir/kernels/argmax_kernel.cu(42): error: no suitable conversion function from "thrust::THRUST_200302_900_NS::device_ptr<ArgmaxElement>" to "ArgmaxElement *" exists
+      prepare_argmax_elements_kernel<<<total_blocks, 1>>>(input, dev_elements_ptr);
+                                                                 ^
+
+/workdir/kernels/argmax_kernel.cu(47): error: namespace "thrust" has no member "sequence"
+          thrust::sequence(dev_elements_ptr + block * 4096, dev_elements_ptr + block * 4096 + 4096);
+                  ^
+
+/workdir/kernels/argmax_kernel.cu(60): error: no suitable constructor exists to convert from "long *" to "thrust::THRUST_200302_900_NS::device_ptr<long>"
+      thrust::device_ptr<long> dev_output_ptr = thrust::raw_pointer_cast(dev_output.data());
+                                                ^
+
+/workdir/kernels/argmax_kernel.cu(63): error: class "thrust::THRUST_200302_900_NS::device_reference<ArgmaxElement>" has no member "index"
+          dev_output[block] = dev_results[block].index;
+                                                 ^
+
+6 errors detected in the compilation of "/workdir/kernels/argmax_kernel.cu".
+[3/4] c++ -MMD -MF fast_argmax_binding.o.d -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/TH -isystem /home/tiger/.pyenv/versions/3.11.2/lib/python3.11/site-packages/torch/include/THC -isystem /usr/local/cuda/include -isystem /home/tiger/.pyenv/versions/3.11.2/include/python3.11 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -std=c++17 -c /workdir/kernels/fast_argmax_binding.cpp -o fast_argmax_binding.o 
+In file included from /workdir/kernels/fast_argmax_binding.cpp:6:
+/workdir/kernels/../binding_registry.h:48:38: warning: backslash-newline at end of file
+   48 | #define REGISTER_BINDING(name, func) \
+      |                                       
+/workdir/kernels/../binding_registry.h:15:7: warning: ‘BindingRegistry’ declared with greater visibility than the type of its field ‘BindingRegistry::bindings_’ [-Wattributes]
+   15 | class BindingRegistry {
+      |       ^~~~~~~~~~~~~~~
+ninja: build stopped: subcommand failed.

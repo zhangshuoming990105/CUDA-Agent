@@ -1,0 +1,10 @@
+# ninja log v7
+1	830	1770053254409841846	fused_sigmoid_scaling_residual.cuda.o	d23d69a6e9bde9a4
+1	4334	1770053254409841846	binding.o	db5c2268bf3967bb
+0	13346	1770053418005752232	fused_sigmoid_scaling_residual_binding.o	496ffc4488b29330
+13346	13548	1770053431349744922	cuda_extension.so	92381253567825f2
+1	860	1770053943425465528	fused_bias_sigmoid_scaling_residual.cuda.o	2c943f4f9bbcb448
+2	888	1770053943425465528	fused_gemm_postprocess.cuda.o	dfed403e9f433453
+2	13686	1770053943425465528	fused_bias_sigmoid_scaling_residual_binding.o	686a31c9cde155b3
+13686	13905	1770053957109458068	cuda_extension.so	28ebb9576fd6c95a
+1	218	1770054321441259457	cuda_extension.so	a0c74eef4dbb5f88

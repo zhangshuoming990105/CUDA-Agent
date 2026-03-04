@@ -1,0 +1,57 @@
+{
+  "binding.cpp": {
+    "mtime": 1765458497.0,
+    "size": 356,
+    "hash": "43da662b9aedb537a4cb2f04c57d92aeddbe018a9b5f7374ae28ec9bba0b3b62"
+  },
+  "kernels/batch_norm_relu6.cu": {
+    "mtime": 1770045752.564056,
+    "size": 3211,
+    "hash": "79741eca1a3336e5ef11b24edd6f84f7ecec747bebe7b4521889e17ed9d5273e"
+  },
+  "kernels/batch_norm_relu6_binding.cpp": {
+    "mtime": 1770045806.76789,
+    "size": 4089,
+    "hash": "bd7134b3ec976b1c40d6fbbd556431d8b4c1727d6df30323c266b32b931386f8"
+  },
+  "kernels/conv_cuda.cpp": {
+    "mtime": 1770045815.5078633,
+    "size": 5578,
+    "hash": "46ce5c2107a0145095be396a42c844d92e9005c9904dea6a7c07788c4da8ee60"
+  },
+  "kernels/conv_cuda_binding.cpp": {
+    "mtime": 1770045912.8235655,
+    "size": 4489,
+    "hash": "c921f899099a6d5b25e19e54031778044a0638b41c20c170ad01b33881d769ab"
+  },
+  "kernels/depthwise_conv.cu": {
+    "mtime": 1770046093.5870123,
+    "size": 1488,
+    "hash": "57c62a553462a51536c5adc374499a8dcb65feca7b73e5b1897fc9e3f4a22ab5"
+  },
+  "kernels/depthwise_conv_binding.cpp": {
+    "mtime": 1770046250.0265334,
+    "size": 1763,
+    "hash": "2db790cc04de87c212a318b237f4a7cce53fd363b2f2a6498f124744b15319da"
+  },
+  "kernels/optimized_batch_norm.cu": {
+    "mtime": 1770046478.4538345,
+    "size": 3993,
+    "hash": "2807352ffd257b79547ab6284792553a32868d07b25cd027ef0561ee60c2f3db"
+  },
+  "kernels/optimized_batch_norm_binding.cpp": {
+    "mtime": 1770046536.8696556,
+    "size": 4333,
+    "hash": "d42c93d1496cf1df7991e0ce652f181a04a7b2143271c73a6444ba3ea1d63f08"
+  },
+  "kernels/optimized_depthwise_conv.cu": {
+    "mtime": 1770047065.2920358,
+    "size": 2053,
+    "hash": "38fe0717ca4d4457bf9a7f7e20d82443304bb997a6564a91b6bae8620196e7b6"
+  },
+  "kernels/optimized_depthwise_conv_binding.cpp": {
+    "mtime": 1770046775.4209247,
+    "size": 1853,
+    "hash": "914931be8175118bae13e2e1508b66e96042b81a53e28e017ad19c7010fa9750"
+  }
+}

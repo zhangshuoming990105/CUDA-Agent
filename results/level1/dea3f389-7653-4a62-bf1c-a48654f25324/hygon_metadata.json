@@ -1,0 +1,15 @@
+{
+    "problem_id": "dea3f389-7653-4a62-bf1c-a48654f25324",
+    "score": "3.5",
+    "speedup_torch_compile": "2.987434567522137",
+    "speedup_torch_baseline": "2.9820372756835325",
+    "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Performs 4D tensor-matrix multiplication: \n        C[b, i, j, k] = sum_l A[b, i, j, l] * B[l, k]\n\n    Args:\n        A (torch.Tensor): Input 4D tensor of shape (b, i, j, l)\n        B (torch.Tensor): Input matrix of shape (l, k)\n\n    Returns:\n        torch.Tensor: Output 4D tensor of shape (b, i, j, k)\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n\n    def forward(self, A, B):\n        \"\"\"\n        Performs the 4D tensor-matrix multiplication.\n\n        Args:\n            A (torch.Tensor): Input 4D tensor of shape (b, i, j, l)\n            B (torch.Tensor): Input matrix of shape (l, k)\n\n        Returns:\n            torch.Tensor: Output 4D tensor of shape (b, i, j, k)\n        \"\"\"\n        return torch.einsum(\"bijl,lk->bijk\", A, B)\n\n# Test code\nb = 8\ni = 256\nj = 512\nl = 256\nk = 768\n\ndef get_inputs():\n    A = torch.rand(b, i, j, l)\n    B = torch.rand(l, k)\n    return [A, B]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed",
+    "hygon_compile_success": true,
+    "hygon_compile_time_sec": 13.72,
+    "hygon_verify_success": true,
+    "hygon_torch_baseline_us": 21519.348,
+    "hygon_torch_compile_us": 21544.788,
+    "hygon_cuda_extension_us": 14136.528,
+    "hygon_speedup_torch_baseline": 1.522251,
+    "hygon_speedup_torch_compile": 1.524051
+}
