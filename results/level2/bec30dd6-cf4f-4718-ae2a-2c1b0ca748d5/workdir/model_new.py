@@ -20,9 +20,9 @@ class ModelNew(nn.Module):
         weight = self.conv_transpose.weight.to(torch.float16).contiguous()
         
         # Step 2: ConvTranspose3D using PyTorch with Tensor Cores (TF32 already enabled)
-        torch.backends.cudnn.allow_tf32 = True
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cuda.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.allow_tf32 = True
         
         x = torch.conv_transpose3d(
             x,
@@ -36,9 +36,9 @@ class ModelNew(nn.Module):
         # Convert back to channels first for the fused kernel
         x = x.to(torch.float32).contiguous(memory_format=torch.contiguous_format)
         
-        torch.backends.cudnn.allow_tf32 = False
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cuda.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.allow_tf32 = False
         
         # Step 3: Fused kernel for bias, scale, batchnorm, and global avgpool
         running_mean = self.batch_norm.running_mean

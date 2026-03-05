@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "1.6973443319934645",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a single matrix multiplication (C = A * B) with irregular shapes\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n    \n    def forward(self, A: torch.Tensor, B: torch.Tensor) -> torch.Tensor:\n        \"\"\"\n        Performs matrix multiplication of A and B.\n\n        Args:\n            A: Input tensor with shape (M, K).\n            B: Input tensor with shape (K, N).\n\n        Returns:\n            C: Output tensor with shape (M, N).\n        \"\"\"\n        return torch.matmul(A, B)\n\nM = 8205\nK = 2949\nN = 5921\n\ndef get_inputs():\n    A = torch.rand(M, K)\n    B = torch.rand(K, N)\n    return [A, B]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 7.62,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 8912.829,
-    "hygon_torch_compile_us": 8914.029,
-    "hygon_cuda_extension_us": 8726.262,
-    "hygon_speedup_torch_baseline": 1.02138,
-    "hygon_speedup_torch_compile": 1.021517
+    "hygon_torch_baseline_us": 8758.541,
+    "hygon_torch_compile_us": 8758.652,
+    "hygon_cuda_extension_us": 8752.413,
+    "hygon_speedup_torch_baseline": 1.0007,
+    "hygon_speedup_torch_compile": 1.000713
 }

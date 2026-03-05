@@ -3,3 +3,6 @@
 1	1959	1772626229110784074	fused_groupnorm_min_clamp_dropout.cuda.o	5d1e9980bea271e9
 1	3890	1772626231046787019	binding.o	c6bb9989c36a8ccf
 0	9884	1772626237041796136	fused_groupnorm_min_clamp_dropout_binding_hip.o	b304d500e033fa77
+1	2087	1772692369570347547	fused_groupnorm_min_clamp_dropout.cuda.o	8f218a38959bb68
+1	4075	1772692371564351232	binding.o	9e4ea5a67a5bec8c
+1	10736	1772692378225363541	fused_groupnorm_min_clamp_dropout_binding_hip.o	83eedffea0ae27b1

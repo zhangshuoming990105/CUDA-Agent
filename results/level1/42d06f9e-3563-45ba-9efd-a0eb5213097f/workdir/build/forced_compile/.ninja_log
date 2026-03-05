@@ -6,3 +6,9 @@
 0	10002	1772623196400582009	instance_norm_hip_binding.o	eccebb52395f967f
 1	10034	1772623196432582115	instance_norm_optimized_hip_binding.o	27d80388a23be1ec
 1	10052	1772623196451582178	instance_norm_vectorized_hip_binding.o	f0208ade58d2195b
+1	1954	1772689255385406776	instance_norm_optimized_cuda.cuda.o	79643b8f0e2ed3cc
+1	1962	1772689255391406788	instance_norm_cuda.cuda.o	69c2396df9aacb39
+1	3739	1772689257175410362	binding.o	7ad41f909aef175f
+1	10034	1772689263470422973	instance_norm_optimized_hip_binding.o	fd3bb1df7d2188b3
+0	10054	1772689263490423014	instance_norm_vectorized_hip_binding.o	f478dff4c98dcffe
+1	10061	1772689263497423027	instance_norm_hip_binding.o	a9fd4c6cfc9b27ef

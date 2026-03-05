@@ -48,8 +48,8 @@ class ModelNew(nn.Module):
         B = x.size(0)
         
         # Enable TF32 for all operations
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Step 1: Convolution using cuDNN
         x = cuda_extension.conv_forward(x, self.conv1.weight, self.conv1.bias,
@@ -73,7 +73,7 @@ class ModelNew(nn.Module):
         output = x[:, 0] @ self.fc_out.weight.T + self.fc_out.bias
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return output

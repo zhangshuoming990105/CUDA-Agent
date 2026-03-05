@@ -16,13 +16,13 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for faster GEMM
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Step 1: GEMM using PyTorch's optimized implementation with TF32
         x = torch.addmm(self.gemm.bias, x, self.gemm.weight.T)
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Step 2: Fused scaling and batch normalization
         x = cuda_extension.fused_scale_batchnorm_forward(

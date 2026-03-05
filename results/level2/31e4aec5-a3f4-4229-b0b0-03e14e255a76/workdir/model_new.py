@@ -16,8 +16,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for better performance on supported GPUs
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Use cuDNN for the convolution WITH bias
         conv_out = cuda_extension.conv_forward(x, self.conv.weight, self.conv.bias, [1, 1], [0, 0], [1, 1])
@@ -25,6 +25,6 @@ class ModelNew(nn.Module):
         output = cuda_extension.fused_subtract_mish_forward(conv_out, self.subtract_value_1, self.subtract_value_2)
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         return output

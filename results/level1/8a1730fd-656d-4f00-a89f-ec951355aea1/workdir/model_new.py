@@ -24,8 +24,8 @@ class ModelNew(nn.Module):
         # Enable cuDNN and TensorFloat32
         torch.backends.cudnn.enabled = True
         torch.backends.cudnn.benchmark = True
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         original_weight = self.conv1d_transpose.weight
         bias = self.conv1d_transpose.bias
@@ -51,7 +51,7 @@ class ModelNew(nn.Module):
         
         # Step 3: Disable cuDNN and TF32
         torch.backends.cudnn.enabled = False
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return output

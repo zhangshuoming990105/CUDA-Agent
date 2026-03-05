@@ -14,8 +14,8 @@ class ModelNew(nn.Module):
         
     def forward(self, x):
         # Enable TF32 for faster matrix operations
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Use torch's functional API directly with TF32
         x = torch.conv_transpose3d(
@@ -41,7 +41,7 @@ class ModelNew(nn.Module):
         x = x - spatial_mean
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x

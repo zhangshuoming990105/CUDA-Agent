@@ -23,9 +23,9 @@ class ModelNew(nn.Module):
     def forward(self, x):
         # Step 1: GEMM using cuBLAS (without bias)
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         x_gemm = x @ self.gemm.weight.T
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Step 2: Fully fused operations (bias add, subtract, mean, gelu, residual add)
         x_fused = cuda_extension.fused_all_operations_forward(x_gemm, self.gemm.bias, self.subtract, x)

@@ -23,8 +23,8 @@ class ModelNew(nn.Module):
     )
     def forward(self, x):
         # Enable TF32 for faster operations
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.enabled = True
         torch.backends.cudnn.benchmark = True
         
@@ -46,8 +46,8 @@ class ModelNew(nn.Module):
         x = torch.tanh(x)
         
         # Disable TF32 and benchmark mode
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.benchmark = False
         
         return x

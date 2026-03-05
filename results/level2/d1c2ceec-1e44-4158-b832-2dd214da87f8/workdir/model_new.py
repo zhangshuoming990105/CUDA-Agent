@@ -12,8 +12,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Use PyTorch's compiled transposed convolution without bias
         x = self._conv_transpose_func(x, self.conv_transpose.weight, None, 
@@ -25,7 +25,7 @@ class ModelNew(nn.Module):
             x = cuda_extension.fused_softmax_sigmoid_forward(x, self.conv_transpose.bias)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x

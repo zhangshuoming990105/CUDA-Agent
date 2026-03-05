@@ -5,3 +5,8 @@
 1	3708	1772626077827553992	binding.o	40f01f29254843e
 1	10293	1772626084411564005	fused_layernorm_gelu_binding_hip.o	7fe160551572ec20
 1	10304	1772626084422564022	optimized_fused_layernorm_gelu_binding_hip.o	4fe58bb7361fd263
+2	2053	1772692354195319136	optimized_fused_layernorm_gelu.cuda.o	af892ce8b4efd108
+2	2089	1772692354234319208	fused_layernorm_gelu.cuda.o	99fc6fcd7def388e
+1	4151	1772692356301323028	binding.o	e3c455388fe5f64f
+1	10608	1772692362758334960	optimized_fused_layernorm_gelu_binding_hip.o	fc5ba820aa867bd5
+1	10618	1772692362768334978	fused_layernorm_gelu_binding_hip.o	e3c241bcf909df82

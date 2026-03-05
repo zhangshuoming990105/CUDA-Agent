@@ -33,8 +33,8 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, out_channels, length_out).
         """
         # Enable TF32 and tensor core optimizations
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.enabled = True
         torch.backends.cudnn.benchmark = True
         
@@ -49,8 +49,8 @@ class ModelNew(nn.Module):
         )
         
         # Disable optimizations for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.enabled = False
         torch.backends.cudnn.benchmark = False
         

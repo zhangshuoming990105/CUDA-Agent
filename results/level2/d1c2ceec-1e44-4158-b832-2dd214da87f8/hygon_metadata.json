@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "6.454661901471265",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Model that performs a 3D transposed convolution, applies Softmax and Sigmoid.\n    \"\"\"\n    def __init__(self, in_channels, out_channels, kernel_size, stride, padding, output_padding, bias=True):\n        super(Model, self).__init__()\n        self.conv_transpose = nn.ConvTranspose3d(in_channels, out_channels, kernel_size, stride=stride, padding=padding, output_padding=output_padding, bias=bias)\n        self.softmax = nn.Softmax(dim=1)\n        self.sigmoid = nn.Sigmoid()\n\n    def forward(self, x):\n        \"\"\"\n        Args:\n            x (torch.Tensor): Input tensor of shape (batch_size, in_channels, D, H, W).\n\n        Returns:\n            torch.Tensor: Output tensor of shape (batch_size, out_channels, D, H, W).\n        \"\"\"\n        x = self.conv_transpose(x)\n        x = self.softmax(x)\n        x = self.sigmoid(x)\n        return x\n\nbatch_size = 16\nin_channels = 32\nout_channels = 64\nD, H, W = 16, 32, 32\nkernel_size = 3\nstride = 2\npadding = 1\noutput_padding = 1\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_channels, D, H, W)]\n\ndef get_init_inputs():\n    return [in_channels, out_channels, kernel_size, stride, padding, output_padding]",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 13.9,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 14889.684,
-    "hygon_torch_compile_us": 8571.429,
-    "hygon_cuda_extension_us": 14064.299,
-    "hygon_speedup_torch_baseline": 1.058687,
-    "hygon_speedup_torch_compile": 0.609446
+    "hygon_torch_baseline_us": 14869.011,
+    "hygon_torch_compile_us": 8545.145,
+    "hygon_cuda_extension_us": 13944.284,
+    "hygon_speedup_torch_baseline": 1.066316,
+    "hygon_speedup_torch_compile": 0.612806
 }

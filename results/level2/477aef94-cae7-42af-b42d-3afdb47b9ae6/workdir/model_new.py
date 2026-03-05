@@ -16,8 +16,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Use PyTorch's low-level transposed convolution
         weight = self.conv_transpose.weight
@@ -41,7 +41,7 @@ class ModelNew(nn.Module):
         x = cuda_extension.fused_postprocess_forward(x)
         
         # Disable TF32 to maintain precision for other operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x

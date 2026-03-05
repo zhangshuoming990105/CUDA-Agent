@@ -45,8 +45,8 @@ class ModelNew(nn.Module):
         Performs the 2D convolution using cuDNN with TF32
         """
         # Enable TF32 globally for this convolution
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Convert strides, padding, dilation to lists for C++ interface
         stride_list = list(self.stride)
@@ -60,7 +60,7 @@ class ModelNew(nn.Module):
             output = cuda_extension.conv_forward(x, self.weight, None, stride_list, padding_list, dilation_list)
             
         # Disable TF32 globally
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return output

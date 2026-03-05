@@ -15,12 +15,12 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for faster GEMM
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Step 1: GEMM (using PyTorch's optimized implementation with TF32)
         x = x @ self.gemm.weight.t()
         
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Step 2: Fused Bias + GroupNorm + Swish + Multiply + Swish
         x = cuda_extension.fused_bias_groupnorm_swish_forward(

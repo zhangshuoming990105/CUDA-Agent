@@ -8,6 +8,13 @@ __pycache__/
 *.pyd
 *.dll
 
+# Compiled extension build directories
+results/*/workdir/build/
+results/*/workdir/compilation_full.log
+
+# Local HuggingFace arrow cache
+hygon_dataset/
+
 # Virtual environments
 .venv/
 venv/
@@ -22,7 +29,3 @@ env/
 .DS_Store
 .idea/
 .vscode/
-
-
-
-bang wo she za

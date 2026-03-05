@@ -38,9 +38,9 @@ class ModelNew(nn.Module):
         weight = self.conv_transpose2d.weight
         
         # Enable Tensor Cores (TF32)
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.enabled = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Use PyTorch's CUDNN-accelerated transposed convolution
         output = torch.conv_transpose2d(
@@ -54,8 +54,8 @@ class ModelNew(nn.Module):
         )
         
         # Disable Tensor Cores for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         torch.backends.cudnn.enabled = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return output

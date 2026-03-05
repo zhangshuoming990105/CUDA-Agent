@@ -28,8 +28,8 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor after sum reduction, shape (128, 1, 4095).
         """
         # Enable TF32 globally
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Set matmul precision to high (TF32)
         torch.set_float32_matmul_precision('high')
@@ -48,7 +48,7 @@ class ModelNew(nn.Module):
         
         # Restore default settings
         torch.set_float32_matmul_precision('highest')
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return result

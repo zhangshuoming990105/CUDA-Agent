@@ -16,15 +16,15 @@ class ModelNew(nn.Module):
         x = cuda_extension.avg_pool_3d_forward(x)
         
         # Use PyTorch's optimized transposed conv with TF32 - do not add bias here
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         x = torch.conv_transpose3d(x, self.conv_transpose.weight, None,
                                   self.conv_transpose.stride, self.conv_transpose.padding,
                                   self.conv_transpose.output_padding, self.conv_transpose.groups)
         
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Fuse bias addition with clamp, spatial softmax, and scaling
         x = cuda_extension.fused_bias_clamp_softmax_scale_forward(x, self.conv_transpose.bias, self.scale)

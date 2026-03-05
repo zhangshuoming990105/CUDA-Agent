@@ -2,9 +2,9 @@ ninja_required_version = 1.3
 cxx = c++
 nvcc = /opt/dtk/bin/hipcc
 
-cflags = -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -I/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir -I/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17
+cflags = -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -I/workspace/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir -I/workspace/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17
 post_cflags = -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2
-cuda_cflags = -DWITH_HIP -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -I/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir -I/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2 -DCUDA_HAS_FP16=1 -D__HIP_NO_HALF_OPERATORS__=1 -D__HIP_NO_HALF_CONVERSIONS__=1 -O3 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -fno-gpu-rdc
+cuda_cflags = -DWITH_HIP -DTORCH_EXTENSION_NAME=cuda_extension -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1014\" -I/workspace/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir -I/workspace/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THH -isystem /opt/dtk/include -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O3 -std=c++17 -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2 -DCUDA_HAS_FP16=1 -D__HIP_NO_HALF_OPERATORS__=1 -D__HIP_NO_HALF_CONVERSIONS__=1 -O3 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -fno-gpu-rdc
 cuda_post_cflags = 
 cuda_dlink_post_cflags = 
 ldflags = -shared -L/usr/local/lib/python3.10/dist-packages/torch/lib -lc10 -lc10_hip -ltorch_cpu -ltorch_hip -ltorch -ltorch_python -L/opt/dtk/lib -lamdhip64
@@ -22,18 +22,18 @@ rule cuda_compile
 rule link
   command = $cxx $in $ldflags -o $out
 
-build squeeze_conv_relu_binding_hip.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/squeeze_conv_relu_binding_hip.cpp
-build squeeze_conv_relu.cuda.o: cuda_compile /workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/squeeze_conv_relu.hip
-build optimized_concat.cuda.o: cuda_compile /workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/optimized_concat.hip
-build conv_hip_binding.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/conv_hip_binding.cpp
-build optimized_concat_binding_hip.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/optimized_concat_binding_hip.cpp
-build expand1x1_conv_relu.cuda.o: cuda_compile /workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/expand1x1_conv_relu.hip
-build conv_cuda_hip.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/conv_cuda_hip.cpp
-build binding.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/binding.cpp
-build expand1x1_conv_relu_binding_hip.o: compile /workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/expand1x1_conv_relu_binding_hip.cpp
+build conv_cuda_hip.o: compile /workspace/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/conv_cuda_hip.cpp
+build squeeze_conv_relu_binding_hip.o: compile /workspace/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/squeeze_conv_relu_binding_hip.cpp
+build expand1x1_conv_relu_binding_hip.o: compile /workspace/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/expand1x1_conv_relu_binding_hip.cpp
+build expand1x1_conv_relu.cuda.o: cuda_compile /workspace/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/expand1x1_conv_relu.hip
+build optimized_concat.cuda.o: cuda_compile /workspace/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/optimized_concat.hip
+build squeeze_conv_relu.cuda.o: cuda_compile /workspace/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/squeeze_conv_relu.hip
+build optimized_concat_binding_hip.o: compile /workspace/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/optimized_concat_binding_hip.cpp
+build conv_hip_binding.o: compile /workspace/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/kernels/conv_hip_binding.cpp
+build binding.o: compile /workspace/workspace/cuda-agent-base/CUDA-Agent/results/level3/267e7458-e9f9-4a1b-9d4f-2a0067ad5e15/workdir/binding.cpp
 
 
 
-build cuda_extension.so: link squeeze_conv_relu_binding_hip.o squeeze_conv_relu.cuda.o optimized_concat.cuda.o conv_hip_binding.o optimized_concat_binding_hip.o expand1x1_conv_relu.cuda.o conv_cuda_hip.o binding.o expand1x1_conv_relu_binding_hip.o
+build cuda_extension.so: link conv_cuda_hip.o squeeze_conv_relu_binding_hip.o expand1x1_conv_relu_binding_hip.o expand1x1_conv_relu.cuda.o optimized_concat.cuda.o squeeze_conv_relu.cuda.o optimized_concat_binding_hip.o conv_hip_binding.o binding.o
 
 default cuda_extension.so

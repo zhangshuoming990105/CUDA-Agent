@@ -76,8 +76,8 @@ class ModelNew(nn.Module):
     
     def forward(self, x):
         # Enable Tensor Cores
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # First 1x1 group convolution
         out = torch.conv2d(x, self.conv1, None, stride=1, padding=0, dilation=1, groups=3)
@@ -132,8 +132,8 @@ class ModelNew(nn.Module):
         out += shortcut
         
         # Disable Tensor Cores for other operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return out
 

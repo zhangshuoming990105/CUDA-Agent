@@ -28,15 +28,15 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for faster convolution
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Step 1: Convolution using cuDNN (without bias)
         x = cuda_extension.conv_forward(x, self.conv.weight, None, [1, 1], [0, 0], [1, 1])
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Step 2: Fused activation + batch norm
         x = cuda_extension.fused_activation_batchnorm_forward(x, self.conv.bias, self.bn.weight, self.bn.bias,

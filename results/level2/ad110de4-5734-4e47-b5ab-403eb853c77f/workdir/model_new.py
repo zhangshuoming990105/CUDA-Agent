@@ -19,8 +19,8 @@ class ModelNew(nn.Module):
     @torch.compile
     def forward(self, x):
         # Enable TF32 and mixed precision
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Use mixed precision for the forward pass
         x = x.half()
@@ -40,7 +40,7 @@ class ModelNew(nn.Module):
         x = x.float()
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x

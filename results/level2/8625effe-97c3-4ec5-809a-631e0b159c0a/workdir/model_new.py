@@ -15,8 +15,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for the transposed convolution
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Step 1: Transposed convolution using PyTorch (with TF32)
         x = torch.conv_transpose2d(
@@ -30,8 +30,8 @@ class ModelNew(nn.Module):
         )
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Step 2: Softmax along dim=1
         x = torch.softmax(x, dim=1)

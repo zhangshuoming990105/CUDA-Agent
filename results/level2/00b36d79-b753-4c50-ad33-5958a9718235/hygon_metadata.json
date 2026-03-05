@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "2.27956537249955",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a matrix multiplication, scales the result, and applies batch normalization.\n    \"\"\"\n    def __init__(self, in_features, out_features, scale_shape, eps=1e-5, momentum=0.1):\n        super(Model, self).__init__()\n        self.gemm = nn.Linear(in_features, out_features)\n        self.scale = nn.Parameter(torch.randn(scale_shape))\n        self.bn = nn.BatchNorm1d(out_features, eps=eps, momentum=momentum)\n\n    def forward(self, x):\n        x = self.gemm(x)\n        x = x * self.scale\n        x = self.bn(x)\n        return x\n\nbatch_size = 16384\nin_features = 4096\nout_features = 4096\nscale_shape = (out_features,)\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_features)]\n\ndef get_init_inputs():\n    return [in_features, out_features, scale_shape]",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 13.58,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 34500.946,
-    "hygon_torch_compile_us": 31125.336,
-    "hygon_cuda_extension_us": 28364.648,
-    "hygon_speedup_torch_baseline": 1.216336,
-    "hygon_speedup_torch_compile": 1.097328
+    "hygon_torch_baseline_us": 34163.712,
+    "hygon_torch_compile_us": 31118.573,
+    "hygon_cuda_extension_us": 33399.841,
+    "hygon_speedup_torch_baseline": 1.02287,
+    "hygon_speedup_torch_compile": 0.931698
 }

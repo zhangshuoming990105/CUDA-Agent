@@ -22,7 +22,7 @@ class ModelNew(nn.Module):
             torch.Tensor: Output 4D tensor of shape (8, 256, 512, 768)
         """
         # Use TF32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Reshape A to 2D and perform matrix multiplication
         batch_size = A.shape[0]
@@ -36,6 +36,6 @@ class ModelNew(nn.Module):
         output = result.reshape(batch_size, i, j, k)
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return output

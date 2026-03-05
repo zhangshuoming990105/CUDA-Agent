@@ -7,3 +7,10 @@
 1	10200	1772628826715582829	global_avg_pool_parallel_binding_hip.o	b243100208ad56da
 1	10308	1772628826823583031	fused_batchnorm_relu_maxpool_binding_hip.o	777f21d743f8bdf7
 1	11478	1772628827993585224	fused_batchnorm_relu_binding_hip.o	9e0156a7c77ff5c6
+2	1986	1772692817943176086	global_avg_pool_parallel.cuda.o	22f4c5e7be837687
+2	1987	1772692817944176088	fused_batchnorm_relu.cuda.o	e6ccc617fae72785
+1	1991	1772692817949176097	fused_batchnorm_relu_maxpool.cuda.o	ed241c8f40c5526d
+1	3844	1772692819807179534	binding.o	81c8489e4d5c93a
+1	10391	1772692826354191931	global_avg_pool_parallel_binding_hip.o	4b498972308d4690
+1	10600	1772692826563192326	fused_batchnorm_relu_binding_hip.o	b385e906dfb6bf3b
+1	10640	1772692826604192404	fused_batchnorm_relu_maxpool_binding_hip.o	63ab472cf4fd0490

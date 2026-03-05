@@ -14,8 +14,8 @@ class ModelNew(nn.Module):
     @torch.compile(backend='inductor', options={'max_autotune': True})
     def forward(self, x):
         # Enable Tensor Core optimization
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.enabled = True
         torch.backends.cuda.use_tensor_core = True
         
@@ -36,8 +36,8 @@ class ModelNew(nn.Module):
         x = x.view(16, 128, 34, 34, 34)
         
         # Disable Tensor Core optimization
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.enabled = False
         torch.backends.cuda.use_tensor_core = False
         

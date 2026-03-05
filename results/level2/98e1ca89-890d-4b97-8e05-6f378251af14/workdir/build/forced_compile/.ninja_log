@@ -3,3 +3,6 @@
 0	2044	1772626902032355570	fused_activation_batchnorm_cuda.cuda.o	565fabe6e3af95f7
 0	3856	1772626903849362665	binding.o	f216545ae20ef4c3
 1	9972	1772626909965386548	fused_activation_batchnorm_hip_binding.o	3f627e1b0d613d3a
+0	2170	1772692482322555900	fused_activation_batchnorm_cuda.cuda.o	62adb17baf916f55
+1	3950	1772692484107559198	binding.o	b81064280d52c57e
+0	10508	1772692490665571317	fused_activation_batchnorm_hip_binding.o	aa594f6e17624c7a

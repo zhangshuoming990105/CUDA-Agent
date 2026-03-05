@@ -107,8 +107,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
 
         # Set cuDNN to use TF32
         torch.backends.cudnn.benchmark = True
@@ -159,8 +159,8 @@ class ModelNew(nn.Module):
         x = torch.matmul(x_avg, self.classifier.weight.T) + self.classifier.bias
 
         # Disable TF32 and cuDNN benchmark
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.benchmark = False
 
         return x

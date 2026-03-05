@@ -20,13 +20,13 @@ class ModelNew(nn.Module):
             Output tensor of shape (batch_size, 1).
         """
         # Enable TF32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Step 1: Matrix multiplication + bias using PyTorch's optimized implementation
         linear_out = x @ self.linear.weight.T + self.linear.bias
         
         # Disable TF32 for other operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Step 2: Fused sigmoid + sum operation
         output = cuda_extension.fused_sigmoid_sum_forward(linear_out)

@@ -20,8 +20,8 @@ class ModelNew(nn.Module):
             C: Output tensor with shape (M, N).
         """
         # Enable TensorFloat32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         result = torch.matmul(A, B)
         # Disable TensorFloat32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         return result

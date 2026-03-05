@@ -15,13 +15,13 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TensorFloat32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Perform matrix multiplication with TF32
         x = x @ self.matmul.weight.T
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Use fused kernel for bias + add_value + activations
         x = cuda_extension.fused_bias_add_activations_forward(x, self.matmul.bias, self.add_value)

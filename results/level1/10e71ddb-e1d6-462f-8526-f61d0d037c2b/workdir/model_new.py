@@ -12,8 +12,8 @@ class ModelNew(nn.Module):
     @torch.compile(backend='inductor', options={'max_autotune': True})
     def forward(self, x):
         # Enable TF32 and use float16 for the convolution
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.enabled = True
         torch.backends.cudnn.benchmark = True
         
@@ -37,7 +37,7 @@ class ModelNew(nn.Module):
         
         # Disable features
         torch.backends.cudnn.enabled = False
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return output

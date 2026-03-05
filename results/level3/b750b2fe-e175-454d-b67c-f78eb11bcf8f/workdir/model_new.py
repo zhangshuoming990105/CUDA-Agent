@@ -30,8 +30,8 @@ class ModelNew(nn.Module):
         :return: The output tensor, shape (batch_size, output_size)
         """
         # Enable TF32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cuda.allow_tf32_reduced_precision_reduction = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.allow_tf32_reduced_precision_reduction = True
         
         # Iterate through layers, skipping the dummy ReLU layers
         for i, layer in enumerate(self.network):
@@ -44,7 +44,7 @@ class ModelNew(nn.Module):
                     x = x.clamp_min(0.0)
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cuda.allow_tf32_reduced_precision_reduction = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.allow_tf32_reduced_precision_reduction = False
         
         return x

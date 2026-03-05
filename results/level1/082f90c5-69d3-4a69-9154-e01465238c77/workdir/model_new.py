@@ -29,9 +29,9 @@ class ModelNew(nn.Module):
             torch.Tensor: Tensor of the same shape as `x` after applying cumulative sum.
         """
         # Enable TF32 and tensor core operations
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
-        torch.backends.cuda.cudnn_allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.cudnn_allow_tf32 = True
         
         # Use contiguous memory layout and convert to FP16
         x_fp16 = x.contiguous().half()
@@ -43,8 +43,8 @@ class ModelNew(nn.Module):
         result = result_fp16.float()
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
-        torch.backends.cuda.cudnn_allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.cudnn_allow_tf32 = False
         
         return result

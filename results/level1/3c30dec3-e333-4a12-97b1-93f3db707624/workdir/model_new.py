@@ -8,7 +8,7 @@ class ModelNew(nn.Module):
     
     def forward(self, A: torch.Tensor, B: torch.Tensor) -> torch.Tensor:
         # Enable TensorFloat32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         result = torch.bmm(A, B)
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         return result

@@ -52,8 +52,8 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, out_channels, height_out, width_out).
         """
         # Enable TF32 and FP16 optimization
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cuda.allow_bf16_reduced_precision_reduction = True
         
         # Convert to FP16 for tensor core usage
@@ -77,8 +77,8 @@ class ModelNew(nn.Module):
             output += self.conv_transpose2d.bias[:, None, None]
         
         # Disable optimizations for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cuda.allow_bf16_reduced_precision_reduction = False
         
         return output

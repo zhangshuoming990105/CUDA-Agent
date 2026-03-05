@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "1.0687775248788456",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a LogSoftmax activation.\n    \"\"\"\n    def __init__(self, dim: int = 1):\n        super(Model, self).__init__()\n        self.dim = dim\n    \n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        \"\"\"\n        Applies LogSoftmax activation to the input tensor.\n\n        Args:\n            x (torch.Tensor): Input tensor of shape (batch_size, dim).\n\n        Returns:\n            torch.Tensor: Output tensor with LogSoftmax applied, same shape as input.\n        \"\"\"\n        return torch.log_softmax(x, dim=self.dim)\n\nbatch_size = 4096\ndim = 393216\n\ndef get_inputs():\n    x = torch.rand(batch_size, dim)\n    return [x]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 14.07,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 101020.16,
-    "hygon_torch_compile_us": 104249.194,
-    "hygon_cuda_extension_us": 100421.057,
-    "hygon_speedup_torch_baseline": 1.005966,
-    "hygon_speedup_torch_compile": 1.038121
+    "hygon_torch_baseline_us": 101049.243,
+    "hygon_torch_compile_us": 104210.632,
+    "hygon_cuda_extension_us": 100562.592,
+    "hygon_speedup_torch_baseline": 1.004839,
+    "hygon_speedup_torch_compile": 1.036276
 }

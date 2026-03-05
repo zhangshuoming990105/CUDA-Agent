@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "2.284365283710178",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    A model that performs a matrix multiplication, scaling, and residual addition.\n\n    Args:\n        in_features (int): Number of input features.\n        out_features (int): Number of output features.\n        scaling_factor (float): Scaling factor to apply after matrix multiplication.\n    \"\"\"\n    def __init__(self, in_features, out_features, scaling_factor):\n        super(Model, self).__init__()\n        self.matmul = nn.Linear(in_features, out_features)\n        self.scaling_factor = scaling_factor\n\n    def forward(self, x):\n        \"\"\"\n        Forward pass of the model.\n\n        Args:\n            x (torch.Tensor): Input tensor of shape (batch_size, in_features).\n\n        Returns:\n            torch.Tensor: Output tensor of shape (batch_size, out_features).\n        \"\"\"\n        x = self.matmul(x)\n        original_x = x.clone().detach()\n        x = x * self.scaling_factor\n        x = x + original_x\n        return x\n\nbatch_size = 16384\nin_features = 4096\nout_features = 4096\nscaling_factor = 0.5\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_features)]\n\ndef get_init_inputs():\n    return [in_features, out_features, scaling_factor]",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 13.56,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 34387.61,
-    "hygon_torch_compile_us": 30888.828,
-    "hygon_cuda_extension_us": 27081.955,
-    "hygon_speedup_torch_baseline": 1.269761,
-    "hygon_speedup_torch_compile": 1.140569
+    "hygon_torch_baseline_us": 34207.639,
+    "hygon_torch_compile_us": 31241.04,
+    "hygon_cuda_extension_us": 31930.344,
+    "hygon_speedup_torch_baseline": 1.071321,
+    "hygon_speedup_torch_compile": 0.978412
 }

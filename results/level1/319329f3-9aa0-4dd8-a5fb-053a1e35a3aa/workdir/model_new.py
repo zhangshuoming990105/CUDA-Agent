@@ -12,8 +12,8 @@ class ModelNew(nn.Module):
         
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # Enable TF32
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.allow_fp16_reduced_precision_reduction = True
         
         # Convert to fp16 for tensor core usage
@@ -34,8 +34,8 @@ class ModelNew(nn.Module):
         output = output_fp16.float()
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.allow_fp16_reduced_precision_reduction = False
         
         return output

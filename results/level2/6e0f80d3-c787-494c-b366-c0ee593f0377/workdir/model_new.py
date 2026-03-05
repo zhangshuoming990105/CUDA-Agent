@@ -29,8 +29,8 @@ class ModelNew(nn.Module):
     })
     def forward(self, x):
         # Enable TF32 and fast math
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cuda.use_fast_math = True
         
         # Use PyTorch's functional transposed convolution
@@ -43,8 +43,8 @@ class ModelNew(nn.Module):
         x = x.reshape(x.shape[0], x.shape[1], 1, 1)
         
         # Disable optimizations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cuda.use_fast_math = False
         return x
 

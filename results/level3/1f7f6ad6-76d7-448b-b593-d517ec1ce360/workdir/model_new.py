@@ -66,13 +66,13 @@ class ModelNew(nn.Module):
 
     def forward(self, x, mask=None):
         # Set TF32 globally
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         try:
             output = self._forward_without_custom_kernel(x)
             return output
         finally:
             # Reset TF32
-            torch.backends.cuda.matmul.allow_tf32 = False
-            torch.backends.cudnn.allow_tf32 = False
+            # torch.backends.cuda.matmul.allow_tf32 = False
+            # torch.backends.cudnn.allow_tf32 = False

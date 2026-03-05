@@ -15,8 +15,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Use PyTorch's implementation which should use cuDNN optimally
         x = torch.conv_transpose3d(
@@ -30,8 +30,8 @@ class ModelNew(nn.Module):
         )
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Use fused kernel for post operations
         x = cuda_extension.fused_post_conv_forward(x, self.multiplier)

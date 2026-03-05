@@ -15,8 +15,8 @@ class ModelNew(nn.Module):
         Performs the matrix multiplication with TF32 optimization.
         """
         # Enable TF32 for faster matrix multiplication on supported GPUs
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         result = torch.matmul(A, B)
         # Disable TF32 to restore default precision for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         return result

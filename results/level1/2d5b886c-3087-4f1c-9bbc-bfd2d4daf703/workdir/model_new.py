@@ -22,8 +22,8 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor with HardSigmoid applied, same shape as input.
         """
         # Enable TF32 for faster operations
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Hardsigmoid formula: max(0, min(1, (x + 3)/6))
         # Rewritten to use multiplication instead of division
@@ -31,7 +31,7 @@ class ModelNew(nn.Module):
         x = x.add(3.0).mul(1.0/6.0).clamp_(0.0, 1.0)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x

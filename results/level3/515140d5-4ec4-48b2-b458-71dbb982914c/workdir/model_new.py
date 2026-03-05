@@ -30,7 +30,7 @@ class ModelNew(nn.Module):
         Forward pass of the optimized Vanilla RNN.
         """
         # Enable TensorFloat32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         if initial_hidden is not None:
             self.hidden = initial_hidden
@@ -53,5 +53,5 @@ class ModelNew(nn.Module):
         output = torch.addmm(self.h2o.bias, h_new, self.h2o.weight.T, beta=1, alpha=1)
         
         # Disable TensorFloat32
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         return output

@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "1.8519836068982183",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs Max reduction over a specific dimension.\n    \"\"\"\n    def __init__(self, dim: int):\n        \"\"\"\n        Initializes the model with the dimension to reduce over.\n\n        Args:\n            dim (int): The dimension to reduce over.\n        \"\"\"\n        super(Model, self).__init__()\n        self.dim = dim\n\n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        \"\"\"\n        Applies Max reduction over the specified dimension to the input tensor.\n\n        Args:\n            x (torch.Tensor): Input tensor.\n\n        Returns:\n            torch.Tensor: Output tensor after Max reduction over the specified dimension.\n        \"\"\"\n        return torch.max(x, dim=self.dim)[0]\n\nbatch_size = 128\ndim1 = 4096\ndim2 = 4095\n\ndef get_inputs():\n    x = torch.rand(batch_size, dim1, dim2)\n    return [x]\n\ndef get_init_inputs():\n    return [1] # Example, change to desired dimension",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 7.91,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 44593.93,
-    "hygon_torch_compile_us": 47502.902,
-    "hygon_cuda_extension_us": 226031.006,
-    "hygon_speedup_torch_baseline": 0.197291,
-    "hygon_speedup_torch_compile": 0.210161
+    "hygon_torch_baseline_us": 44425.534,
+    "hygon_torch_compile_us": 47283.618,
+    "hygon_cuda_extension_us": 41505.814,
+    "hygon_speedup_torch_baseline": 1.070345,
+    "hygon_speedup_torch_compile": 1.139205
 }

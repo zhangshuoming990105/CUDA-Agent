@@ -14,7 +14,7 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Linear layer without bias
         x = torch.matmul(x, self.linear.weight.t())
@@ -23,6 +23,6 @@ class ModelNew(nn.Module):
         x = cuda_extension.fused_bias_relu_div_forward(x, self.linear.bias)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return x

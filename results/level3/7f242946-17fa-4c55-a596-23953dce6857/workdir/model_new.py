@@ -42,7 +42,7 @@ class ModelNew(nn.Module):
     
     def forward(self, x):
         # Enable TF32
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Get pre-converted FP16 parameters
         weights_fp16, biases_fp16 = self._get_cached_fp16_params()
@@ -66,6 +66,6 @@ class ModelNew(nn.Module):
         x = x_fp16.float()
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return x

@@ -21,12 +21,12 @@ class ModelNew(nn.Module):
             torch.Tensor: Output matrix C, shape (N, N).
         """
         # Enable TF32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Perform matrix multiplication
         C = torch.matmul(A, B)
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return C

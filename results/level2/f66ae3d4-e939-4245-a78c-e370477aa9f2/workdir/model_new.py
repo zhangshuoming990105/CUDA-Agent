@@ -14,15 +14,15 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Step 1: Linear layer using PyTorch's addmm (fused matrix multiply + bias)
         x = torch.addmm(self.matmul.bias, x, self.matmul.weight.T)
         
         # Disable TF32 for other operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Step 2: Fused post-processing kernel
         x = cuda_extension.fused_kernel_forward(x)

@@ -35,8 +35,8 @@ class ModelNew(nn.Module):
         with FP16 precision for faster computation.
         """
         # Enable TF32 for faster computation
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Convert inputs to FP16
         x_fp16 = x.half()
@@ -54,7 +54,7 @@ class ModelNew(nn.Module):
         output = output_fp16.float()
         
         # Disable TF32 to preserve precision for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return output

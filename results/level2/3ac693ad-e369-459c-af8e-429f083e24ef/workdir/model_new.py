@@ -75,8 +75,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Use TF32 for faster convolution
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
 
         # Use cuDNN for convolution
         conv_out = cuda_extension.conv_forward(x, self.conv.weight, self.conv.bias,
@@ -89,7 +89,7 @@ class ModelNew(nn.Module):
         output = self.post_process(conv_out, gamma, beta, self.scale)
 
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
 
         return output

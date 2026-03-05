@@ -17,8 +17,8 @@ class ModelNew(nn.Module):
     @torch.compile(backend='inductor', options={'max_autotune': True})
     def forward(self, x):
         # Enable TF32 for faster ConvTranspose
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Step 1: ConvTranspose3D
         x = torch.conv_transpose3d(
@@ -32,8 +32,8 @@ class ModelNew(nn.Module):
         )
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Step 2: Sum with sum_weight
         x = x + self.sum_weight

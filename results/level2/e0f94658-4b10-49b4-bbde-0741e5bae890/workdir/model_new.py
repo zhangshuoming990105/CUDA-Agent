@@ -20,8 +20,8 @@ class ModelNew(nn.Module):
             Output tensor of shape (batch_size, out_channels, depth', height', width')
         """
         # Enable TF32 for faster convolution
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Use cuDNN for 3D convolution
         x = cuda_extension.conv_forward(
@@ -34,8 +34,8 @@ class ModelNew(nn.Module):
         )
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Use fused kernel for max pooling, log sum exp, and ReLU
         x = cuda_extension.fused_maxpool_logsumexp_relu_forward(x)

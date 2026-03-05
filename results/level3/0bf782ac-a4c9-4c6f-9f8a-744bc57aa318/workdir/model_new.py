@@ -29,8 +29,8 @@ class ModelNew(nn.Module):
         features = [x]
         
         # Enable TF32 globally for this forward pass
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         for i in range(self.num_layers):
             # Get batchnorm parameters from the original structure
@@ -55,7 +55,7 @@ class ModelNew(nn.Module):
             features.append(conv_out)
         
         # Disable TF32 globally after the forward pass
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return torch.cat(features, dim=1)

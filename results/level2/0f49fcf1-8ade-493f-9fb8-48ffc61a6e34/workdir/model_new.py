@@ -15,8 +15,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for transposed convolution
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Step 1: Transposed convolution using PyTorch's optimized implementation
         x = torch.conv_transpose3d(x, self.conv_transpose.weight, bias=None,
@@ -25,8 +25,8 @@ class ModelNew(nn.Module):
                                   output_padding=self.conv_transpose.output_padding)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Step 2: Fused postprocess kernel
         x = cuda_extension.fused_postprocess_optimized_forward(x, self.conv_transpose.bias, self.bias, self.scaling_factor)

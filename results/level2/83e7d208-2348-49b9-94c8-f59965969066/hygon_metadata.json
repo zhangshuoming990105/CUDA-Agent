@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "2.9170171962817366",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Model that performs a matrix multiplication (Gemm), followed by LogSumExp, LeakyReLU, \n    LeakyReLU, GELU, and GELU activations.\n    \"\"\"\n    def __init__(self, in_features, out_features, bias=True):\n        super(Model, self).__init__()\n        self.linear = nn.Linear(in_features, out_features, bias=bias)\n\n    def forward(self, x):\n        # Gemm\n        x = self.linear(x)\n        # LogSumExp\n        x = torch.logsumexp(x, dim=1, keepdim=True)\n        # LeakyReLU\n        x = torch.nn.functional.leaky_relu(x, negative_slope=0.01)\n        # LeakyReLU\n        x = torch.nn.functional.leaky_relu(x, negative_slope=0.01)\n        # GELU\n        x = torch.nn.functional.gelu(x)\n        # GELU\n        x = torch.nn.functional.gelu(x)\n        return x\n\nbatch_size = 1024\nin_features = 8192\nout_features = 8192\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_features)]\n\ndef get_init_inputs():\n    return [in_features, out_features]",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 13.93,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 9945.216,
-    "hygon_torch_compile_us": 9703.344,
-    "hygon_cuda_extension_us": 11707.589,
-    "hygon_speedup_torch_baseline": 0.849467,
-    "hygon_speedup_torch_compile": 0.828808
+    "hygon_torch_baseline_us": 9942.685,
+    "hygon_torch_compile_us": 9687.157,
+    "hygon_cuda_extension_us": 9740.149,
+    "hygon_speedup_torch_baseline": 1.020794,
+    "hygon_speedup_torch_compile": 0.994559
 }

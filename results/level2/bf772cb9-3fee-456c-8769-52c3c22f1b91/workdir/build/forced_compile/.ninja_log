@@ -13,3 +13,16 @@
 0	10722	1772627213336571169	custom_transposed_conv3d_binding_hip.o	377f9368c60d2cba
 2	10967	1772627213581572126	fused_swish_groupnorm_hardswish_binding_hip.o	ce1a805797420941
 2	11420	1772627214034573895	fused_hardswish_binding_hip.o	4f3bfc35e37cc4cc
+2	2072	1772692547163675719	fused_hardswish.cuda.o	574b33a7a9c5f47a
+0	2101	1772692547192675773	fused_swish_groupnorm_hardswish.cuda.o	d1d0a84cb2492325
+1	2102	1772692547194675776	fused_swish_groupnorm.cuda.o	ef3860751a78b6b0
+1	2133	1772692547223675830	fused_swish.cuda.o	cbf4a3fadc6a70bb
+2	2229	1772692547320676009	fused_group_norm.cuda.o	3e0f73f9f23a8903
+1	2280	1772692547371676103	custom_transposed_conv3d.cuda.o	7c0270e25d93a675
+3	4073	1772692549170679428	binding.o	f41c9a6f3d5d09fd
+1	10572	1772692555669691437	fused_swish_binding_hip.o	e26a8da4b8e0378d
+0	10639	1772692555736691561	fused_hardswish_binding_hip.o	2e6050cf88dea59e
+1	10708	1772692555805691688	fused_group_norm_binding_hip.o	737365ad1fe43a41
+2	10774	1772692555871691810	fused_swish_groupnorm_binding_hip.o	6cc65400c4086268
+1	10841	1772692555939691936	custom_transposed_conv3d_binding_hip.o	e62c229ddbc400b2
+2	10861	1772692555958691971	fused_swish_groupnorm_hardswish_binding_hip.o	35d42ebe6d3cffa5

@@ -11,8 +11,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x, add_input):
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Step 1: Transposed convolution WITHOUT bias
         conv_out_no_bias = torch.conv_transpose3d(x, self.conv_transpose.weight, None, 
@@ -23,7 +23,7 @@ class ModelNew(nn.Module):
         output = cuda_extension.fused_conv_bias_add_hardswish_forward(conv_out_no_bias, self.conv_transpose.bias, add_input)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return output

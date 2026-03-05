@@ -13,3 +13,10 @@
 1	10152	1772622878280530455	custom_transposed_conv_binding_hip.o	4514a187e260dd3a
 0	10154	1772622878282530461	correct_transposed_conv_binding_hip.o	c37e53e31b7cc1a4
 1	11211	1772622879340533959	optimized_transposed_conv_binding_hip.o	fed9e8b5c2f63b03
+1	2396	1772689154987205635	custom_transposed_conv.cuda.o	3256c2e56f6e221b
+0	2404	1772689154995205651	correct_transposed_conv.cuda.o	2deac368dd4ab00e
+1	3158	1772689155748207160	optimized_transposed_conv.cuda.o	a458147f5a66eab3
+1	3854	1772689156450208566	binding.o	6861116578944f4e
+1	10257	1772689162853221394	optimized_transposed_conv_binding_hip.o	e8cb4ebb2aeae40
+1	10461	1772689163057221803	custom_transposed_conv_binding_hip.o	8f2de61b454e249
+0	10517	1772689163113221915	correct_transposed_conv_binding_hip.o	5e892f36253ff8dc

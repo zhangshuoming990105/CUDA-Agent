@@ -87,8 +87,8 @@ class ModelNew(nn.Module):
         
     def forward(self, x):
         # Step 1: Transposed convolution with TF32
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Calculate output shape
         output_size = (512, 128, 34, 34)
@@ -100,7 +100,7 @@ class ModelNew(nn.Module):
         out = self.fused_post_process(conv_out)
         
         # Restore original TF32 settings
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return out

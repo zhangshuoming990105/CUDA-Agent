@@ -16,15 +16,15 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Compute matrix multiplication using cuBLAS
         x = x @ self.gemm.weight.T
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Use custom fused bias+ReLU kernel
         x = cuda_extension.fused_bias_relu_forward(x, self.bias)

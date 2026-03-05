@@ -18,8 +18,8 @@ class ModelNew(nn.Module):
     def __init__(self):
         super().__init__()
         # Enable TF32 for better performance on Ampere+ GPUs
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
     
     @torch.compile(backend='inductor', options={
         'max_autotune': True,
@@ -43,5 +43,5 @@ class ModelNew(nn.Module):
     
     def __del__(self):
         # Disable TF32 when the model is destroyed
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False

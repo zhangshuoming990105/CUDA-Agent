@@ -33,8 +33,8 @@ class ModelNew(nn.Module):
         Performs the transposed 1D convolution using optimized ATen operation with TF32.
         """
         # Enable TF32 for this operation
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Convert parameters to lists
         stride = [self.stride]
@@ -46,8 +46,8 @@ class ModelNew(nn.Module):
         output = torch.ops.aten.conv_transpose1d(x, self.weight, self.bias, stride, padding, output_padding, self.groups, dilation)
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return output
 

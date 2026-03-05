@@ -3,3 +3,6 @@
 0	1905	1772626242453804367	fused_conv_bias_add_hardswish.cuda.o	fb35e91b38e4d8da
 0	3784	1772626244337807233	binding.o	1fc3a3b6a5295b61
 0	10062	1772626250615816781	fused_conv_bias_add_hardswish_binding_hip.o	30e481cf4651efef
+1	1963	1772692370648349540	fused_conv_bias_add_hardswish.cuda.o	70e3ced0b7c01030
+1	3831	1772692372521353001	binding.o	9945913a7e90c622
+1	10197	1772692378887364764	fused_conv_bias_add_hardswish_binding_hip.o	8b8781eda7a6ca9b

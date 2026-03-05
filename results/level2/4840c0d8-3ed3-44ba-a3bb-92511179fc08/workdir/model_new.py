@@ -22,13 +22,13 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, out_features).
         """
         # Enable TF32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Step 1: Matrix multiplication (without bias)
         gemm_out_no_bias = x @ self.gemm.weight.T
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Step 2: Fully fused Bias + BatchNorm + Scale + Softmax
         output = cuda_extension.fully_fused_gemm_bn_scale_softmax_forward(

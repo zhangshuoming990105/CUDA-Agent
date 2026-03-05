@@ -11,8 +11,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Use cuDNN for convolution
         conv_out = cuda_extension.conv_forward(
@@ -28,7 +28,7 @@ class ModelNew(nn.Module):
         x = cuda_extension.fused_scale_min_forward(conv_out)
         
         # Disable TF32 to restore default behavior
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x

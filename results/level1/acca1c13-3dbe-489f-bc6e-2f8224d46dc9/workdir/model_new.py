@@ -12,7 +12,7 @@ class ModelNew(nn.Module):
 
     def forward(self, anchor, positive, negative):
         # Enable TF32 for faster operations
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Compute differences
         pos_diff = anchor.sub(positive)
@@ -30,7 +30,7 @@ class ModelNew(nn.Module):
         loss = pos_norm.sub(neg_norm).add(self.margin).clamp_min(0.0).mean()
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return loss
 

@@ -21,8 +21,8 @@ class ModelNew(nn.Module):
         # Enable TF32 and CuDNN
         torch.backends.cudnn.enabled = True
         torch.backends.cudnn.benchmark = True
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Forward propagate LSTM
         # Use torch.compile to optimize the LSTM forward
@@ -31,8 +31,8 @@ class ModelNew(nn.Module):
         
         # Disable optimizations
         torch.backends.cudnn.enabled = False
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Return the hidden state (ignore the fc layer)
         return state[0]

@@ -33,7 +33,7 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TensorFloat32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Step 1: Linear layer - just the matmul part (no bias)
         x = torch.matmul(x, self.gemm.weight.T)
@@ -43,6 +43,6 @@ class ModelNew(nn.Module):
                                                       self.groupnorm.weight, self.groupnorm.bias)
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return x

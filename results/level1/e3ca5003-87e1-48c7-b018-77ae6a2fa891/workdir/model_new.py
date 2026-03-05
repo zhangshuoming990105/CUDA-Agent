@@ -41,11 +41,11 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor with shape (128, 4095).
         """
         # Enable TF32 for this operation
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         result = self._optimized_reduction(x)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return result

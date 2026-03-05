@@ -47,12 +47,12 @@ class ModelNew(nn.Module):
         x += self.pos_embedding
         
         # Use TensorFloat32
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Transformer
         x = self.transformer(x)
         
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # MLP head
         x = x[:, 0]

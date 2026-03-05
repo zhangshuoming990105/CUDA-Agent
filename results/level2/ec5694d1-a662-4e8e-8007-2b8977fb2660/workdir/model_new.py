@@ -3,8 +3,8 @@ import torch.nn as nn
 import cuda_extension
 
 # Enable TF32 globally
-torch.backends.cuda.matmul.allow_tf32 = True
-torch.backends.cudnn.allow_tf32 = True
+# torch.backends.cuda.matmul.allow_tf32 = True
+# torch.backends.cudnn.allow_tf32 = True
 
 
 class ModelNew(nn.Module):

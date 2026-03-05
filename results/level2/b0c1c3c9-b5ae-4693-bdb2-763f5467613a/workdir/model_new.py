@@ -25,13 +25,13 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, out_features).
         """
         # Enable TensorFloat32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Step 1: Linear layer (using PyTorch's efficient implementation)
         x = x @ self.bmm.weight.T + self.bmm.bias
         
         # Disable TensorFloat32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Step 2: Fused InstanceNorm + addition + multiplication
         x = cuda_extension.fused_norm_add_mul_forward(x, y, self.eps)

@@ -23,13 +23,13 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, out_features).
         """
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Compute gemm without bias
         gemm_out = x.matmul(self.weight.transpose(0, 1))
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Use fused bias + postprocess kernel
         batch_size = x.shape[0]

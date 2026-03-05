@@ -14,13 +14,13 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TensorFloat32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Step 1: Matrix multiplication using cuBLAS with TF32
         x = x @ self.matmul.weight.T + self.matmul.bias
         
         # Disable TensorFloat32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Step 2: Fused max pooling, sum, and scaling using custom CUDA kernel
         x = cuda_extension.fused_max_sum_scale_forward(x, self.scale_factor)

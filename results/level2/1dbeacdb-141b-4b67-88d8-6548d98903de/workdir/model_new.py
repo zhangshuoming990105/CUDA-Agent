@@ -13,8 +13,8 @@ class ModelNew(nn.Module):
     @torch.compile(backend='inductor', options={'max_autotune': True, 'epilogue_fusion': True})
     def forward(self, x):
         # Use PyTorch's native implementation with TF32 enabled
-        torch.backends.cudnn.allow_tf32 = True
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Run convolution
         conv_out = torch.conv3d(x, self.conv.weight, self.conv.bias,
@@ -29,7 +29,7 @@ class ModelNew(nn.Module):
         x = torch.sigmoid(x)
         x = x + self.bias
         
-        torch.backends.cudnn.allow_tf32 = False
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return x

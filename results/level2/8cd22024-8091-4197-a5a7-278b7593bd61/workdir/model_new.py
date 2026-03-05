@@ -13,8 +13,8 @@ class ModelNew(nn.Module):
         
     def forward(self, x):
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Use PyTorch's efficient ConvTranspose3D implementation
         x = torch.conv_transpose3d(
@@ -28,8 +28,8 @@ class ModelNew(nn.Module):
         x = cuda_extension.max_pool_post_fused_forward(x, self.subtract)
         
         # Disable TF32 to maintain precision for other operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x
 

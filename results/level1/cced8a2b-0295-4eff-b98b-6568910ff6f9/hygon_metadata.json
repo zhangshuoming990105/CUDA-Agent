@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "1.0718425951417243",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a matrix-scalar multiplication (C = A * s)\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n    \n    def forward(self, A: torch.Tensor, s: float) -> torch.Tensor:\n        \"\"\"\n        Performs matrix-scalar multiplication.\n\n        Args:\n            A: Input matrix of shape (M, N)\n            s: Scalar value\n\n        Returns:\n            C: Resulting matrix of shape (M, N)\n        \"\"\"\n        return A * s\n\nM = 16384 * 4\nN = 4096 * 4\n\ndef get_inputs():\n    A = torch.rand(M, N)\n    s = 3.14\n    return [A, s]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 7.29,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 12263.081,
-    "hygon_torch_compile_us": 11655.049,
-    "hygon_cuda_extension_us": 11659.521,
-    "hygon_speedup_torch_baseline": 1.051765,
-    "hygon_speedup_torch_compile": 0.999616
+    "hygon_torch_baseline_us": 12169.032,
+    "hygon_torch_compile_us": 11657.048,
+    "hygon_cuda_extension_us": 11664.592,
+    "hygon_speedup_torch_baseline": 1.043245,
+    "hygon_speedup_torch_compile": 0.999353
 }

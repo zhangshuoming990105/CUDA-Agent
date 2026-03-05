@@ -12,8 +12,8 @@ class ModelNew(nn.Module):
     @torch.compile(backend='inductor', options={'max_autotune': True})
     def forward(self, x):
         # Enable TF32 for faster convolution
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Use PyTorch's optimized convolution
         x = torch.conv2d(
@@ -26,7 +26,7 @@ class ModelNew(nn.Module):
         x = torch.relu(x)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x

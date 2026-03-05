@@ -21,7 +21,7 @@ class ModelNew(nn.Module):
             torch.Tensor: The product of A and B, also an upper triangular matrix of shape (N, N).
         """
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Compute matrix product
         C = A @ B
@@ -30,6 +30,6 @@ class ModelNew(nn.Module):
         C = C.triu(diagonal=0)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return C

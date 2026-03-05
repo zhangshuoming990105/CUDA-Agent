@@ -52,8 +52,8 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, out_channels, width_out, height_out, depth_out).
         """
         # Enable tensor core optimization
-        torch.backends.cudnn.allow_tf32 = True
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Use PyTorch's efficient conv3d implementation
         result = torch.conv3d(
@@ -67,7 +67,7 @@ class ModelNew(nn.Module):
         )
         
         # Disable tensor core optimization for other parts
-        torch.backends.cudnn.allow_tf32 = False
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return result

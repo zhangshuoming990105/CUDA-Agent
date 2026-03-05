@@ -96,8 +96,8 @@ class ModelNew(nn.Module):
     @torch.compile(backend="inductor")
     def forward(self, x):
         # Enable TensorFloat32
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Conv1
         x = torch.conv2d(x, self.conv1.weight, bias=None, stride=[2, 2], padding=[1, 1], groups=1)
@@ -127,7 +127,7 @@ class ModelNew(nn.Module):
         x = x @ self.fc.weight.T + self.fc.bias
         
         # Disable TensorFloat32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x

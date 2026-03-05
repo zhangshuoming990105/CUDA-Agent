@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "4.970028926520982",
     "pytorch_module": "import torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nclass Model(nn.Module):\n    def __init__(self, num_classes=1000):\n        super(Model, self).__init__()\n        self.conv1 = nn.Conv2d(in_channels=3, out_channels=96, kernel_size=11, stride=4, padding=2)\n    \n    def forward(self, x):\n        x = self.conv1(x)\n        return x\n\n# Test code\nbatch_size = 256\nnum_classes = 1000\n\ndef get_inputs():\n    return [torch.rand(batch_size, 3, 224, 224)]\n\ndef get_init_inputs():\n    return [num_classes]",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 14.3,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 32913.864,
-    "hygon_torch_compile_us": 33060.031,
-    "hygon_cuda_extension_us": 3517.196,
-    "hygon_speedup_torch_baseline": 9.357984,
-    "hygon_speedup_torch_compile": 9.399542
+    "hygon_torch_baseline_us": 32490.012,
+    "hygon_torch_compile_us": 32667.542,
+    "hygon_cuda_extension_us": 3510.726,
+    "hygon_speedup_torch_baseline": 9.254499,
+    "hygon_speedup_torch_compile": 9.305067
 }

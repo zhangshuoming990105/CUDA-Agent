@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "1.0769906902864148",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a HardSigmoid activation.\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n    \n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        \"\"\"\n        Applies HardSigmoid activation to the input tensor.\n\n        Args:\n            x (torch.Tensor): Input tensor of any shape.\n\n        Returns:\n            torch.Tensor: Output tensor with HardSigmoid applied, same shape as input.\n        \"\"\"\n        return torch.nn.functional.hardsigmoid(x)\n\nbatch_size = 4096\ndim = 393216\n\ndef get_inputs():\n    x = torch.rand(batch_size, dim)\n    return [x]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 13.55,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 18372.014,
-    "hygon_torch_compile_us": 17419.893,
-    "hygon_cuda_extension_us": 17422.093,
-    "hygon_speedup_torch_baseline": 1.054524,
-    "hygon_speedup_torch_compile": 0.999874
+    "hygon_torch_baseline_us": 18237.874,
+    "hygon_torch_compile_us": 17543.811,
+    "hygon_cuda_extension_us": 17543.753,
+    "hygon_speedup_torch_baseline": 1.039565,
+    "hygon_speedup_torch_compile": 1.000003
 }

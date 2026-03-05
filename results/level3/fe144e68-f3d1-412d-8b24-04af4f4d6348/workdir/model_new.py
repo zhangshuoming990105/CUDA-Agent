@@ -30,8 +30,8 @@ class DoubleConv(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for faster convolutions
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # First convolution using cuDNN
         conv1_weight = self.double_conv[0].weight
@@ -56,8 +56,8 @@ class DoubleConv(nn.Module):
         )
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x
 
@@ -97,8 +97,8 @@ class ModelNew(nn.Module):
         :return: Output tensor, shape (batch_size, out_channels, height, width)
         """
         # Enable TF32 globally for this forward pass
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         enc1 = self.encoder1(x)
         enc2 = self.encoder2(torch.max_pool2d(enc1, kernel_size=2, stride=2))
@@ -128,7 +128,7 @@ class ModelNew(nn.Module):
         output = cuda_extension.conv_forward(dec1, self.final_conv.weight, self.final_conv.bias, [1, 1], [0, 0], [1, 1])
         
         # Disable TF32 globally
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return output

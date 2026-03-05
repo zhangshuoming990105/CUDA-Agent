@@ -3,3 +3,6 @@
 1	1976	1772627098992124670	fused_tanh_scale_bias_maxpool.cuda.o	bfee575d78740664
 1	3711	1772627100733131469	binding.o	5d2ea35a77c89870
 1	10053	1772627107075156233	fused_tanh_scale_bias_maxpool_binding_hip.o	315bcef0f4435b9d
+0	2119	1772692532398648435	fused_tanh_scale_bias_maxpool.cuda.o	b08230c0bd0963c1
+1	3955	1772692534238651835	binding.o	7eb77c10c7291cb3
+1	10437	1772692540722663817	fused_tanh_scale_bias_maxpool_binding_hip.o	a7096c90dabe0e8

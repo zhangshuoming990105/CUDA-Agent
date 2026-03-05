@@ -30,8 +30,8 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor with Softplus applied, same shape as input.
         """
         # Enable TF32 for maximum performance
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Calculate softplus with overflow protection and fused operations
         clamped = x.clamp_max(80.0)
@@ -40,7 +40,7 @@ class ModelNew(nn.Module):
         result = log_val
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return result

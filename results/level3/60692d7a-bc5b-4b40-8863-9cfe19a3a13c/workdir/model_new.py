@@ -22,8 +22,8 @@ class ModelNew(nn.Module):
         identity = x
 
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
 
         # First convolution
         out = torch.conv2d(x, self.conv1.weight, bias=None, stride=self.conv1.stride,
@@ -72,7 +72,7 @@ class ModelNew(nn.Module):
         out = out.clamp_min(0.0)
 
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
 
         return out

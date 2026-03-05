@@ -23,9 +23,9 @@ class ModelNew(nn.Module):
             torch.Tensor: The result of matrix multiplication C of shape (N, N).
         """
         # Use TensorFloat32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         C = A @ B
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         # Apply lower triangular mask
         C = cuda_extension.lower_tril_mask(C)
         return C

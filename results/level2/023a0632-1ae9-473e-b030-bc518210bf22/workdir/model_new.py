@@ -29,11 +29,11 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, out_features).
         """
         # Enable TF32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         # Use PyTorch's optimized addmm (fuses matmul and addition)
         x = torch.addmm(self.gemm.bias, x, self.gemm.weight.t())
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Use fused kernel for BatchNorm + GELU + ReLU
         x = cuda_extension.fused_batchnorm_gelu_relu_forward(

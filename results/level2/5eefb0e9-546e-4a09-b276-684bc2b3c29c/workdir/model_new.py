@@ -17,8 +17,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Step 1: Conv3D using cuDNN with TF32 enabled
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         conv_output = cuda_extension.conv_forward(
             x,
@@ -29,8 +29,8 @@ class ModelNew(nn.Module):
             list(self.conv.dilation)
         )
         
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Step 2: Fully fused Bias + HardSwish + GroupNorm + Mean pooling
         fused_output = cuda_extension.fully_fused_bias_hardswish_groupnorm_mean_forward(

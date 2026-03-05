@@ -16,15 +16,15 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Step 1: Matrix multiplication with bias using cuBLAS with TF32
         linear_out = torch.addmm(self.linear.bias, x, self.linear.weight.T)
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Step 2: LogSumExp + Activations using custom kernel
         x = cuda_extension.logsumexp_activation_forward(linear_out)

@@ -32,8 +32,8 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, out_channels, height_out, width_out).
         """
         # Enable TF32 for better performance on compatible GPUs
-        torch.backends.cudnn.allow_tf32 = True
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Use PyTorch's functional API for the convolution
         x = torch.conv2d(
@@ -47,7 +47,7 @@ class ModelNew(nn.Module):
         )
         
         # Disable TF32 to maintain numerical stability for subsequent operations
-        torch.backends.cudnn.allow_tf32 = False
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return x

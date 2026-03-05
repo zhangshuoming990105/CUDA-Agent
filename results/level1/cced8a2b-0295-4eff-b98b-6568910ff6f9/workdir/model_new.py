@@ -19,12 +19,12 @@ class ModelNew(nn.Module):
         Performs matrix-scalar multiplication using optimized static method
         """
         # Enable TF32 for this operation
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Call the optimized static method
         result = self.optimized_mul(A)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return result

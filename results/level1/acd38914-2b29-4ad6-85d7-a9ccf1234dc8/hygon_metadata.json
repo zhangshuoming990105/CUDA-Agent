@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "1.0912923364363285",
     "pytorch_module": "import torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a HardTanh activation.\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n    \n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        \"\"\"\n        Applies HardTanh activation to the input tensor.\n\n        Args:\n            x (torch.Tensor): Input tensor of any shape.\n\n        Returns:\n            torch.Tensor: Output tensor with HardTanh applied, same shape as input.\n        \"\"\"\n        return F.hardtanh(x, min_val=-1., max_val=1.)\n\nbatch_size = 4096\ndim = 393216\n\ndef get_inputs():\n    x = torch.rand(batch_size, dim)\n    return [x]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 13.73,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 17670.296,
-    "hygon_torch_compile_us": 17424.272,
-    "hygon_cuda_extension_us": 17429.465,
-    "hygon_speedup_torch_baseline": 1.013817,
-    "hygon_speedup_torch_compile": 0.999702
+    "hygon_torch_baseline_us": 17527.287,
+    "hygon_torch_compile_us": 17434.392,
+    "hygon_cuda_extension_us": 17429.88,
+    "hygon_speedup_torch_baseline": 1.005589,
+    "hygon_speedup_torch_compile": 1.000259
 }

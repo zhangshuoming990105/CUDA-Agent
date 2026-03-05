@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "1.9310346553736486",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    def __init__(self):\n        super(Model, self).__init__()\n\n    def forward(self, Q: torch.Tensor, K: torch.Tensor, V: torch.Tensor) -> torch.Tensor:\n        out = torch.nn.functional.scaled_dot_product_attention(Q, K, V)\n        return out\n\nbatch_size = 32\nnum_heads = 32\nsequence_length = 512\nembedding_dimension = 1024\n\ndef get_inputs():\n    Q = torch.rand(batch_size, num_heads, sequence_length, embedding_dimension, device='cuda', dtype=torch.float16)\n    K = torch.rand(batch_size, num_heads, sequence_length, embedding_dimension, device='cuda', dtype=torch.float16)\n    V = torch.rand(batch_size, num_heads, sequence_length, embedding_dimension, device='cuda', dtype=torch.float16)\n    return [Q, K, V]\n\ndef get_init_inputs():\n    return []\n",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 13.92,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 24668.782,
-    "hygon_torch_compile_us": 25142.238,
-    "hygon_cuda_extension_us": 20173.61,
-    "hygon_speedup_torch_baseline": 1.222824,
-    "hygon_speedup_torch_compile": 1.246293
+    "hygon_torch_baseline_us": 24722.82,
+    "hygon_torch_compile_us": 25253.993,
+    "hygon_cuda_extension_us": 20204.951,
+    "hygon_speedup_torch_baseline": 1.223602,
+    "hygon_speedup_torch_compile": 1.249891
 }

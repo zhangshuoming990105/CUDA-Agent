@@ -21,8 +21,8 @@ class ModelNew(nn.Module):
                                                'coordinate_descent_tuning': True})
     def forward(self, x):
         # Enable Tensor Cores and cuDNN
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.enabled = True
         
         try:
@@ -48,6 +48,6 @@ class ModelNew(nn.Module):
             return x
         finally:
             # Restore original settings
-            torch.backends.cuda.matmul.allow_tf32 = False
-            torch.backends.cudnn.allow_tf32 = False
+            # torch.backends.cuda.matmul.allow_tf32 = False
+            # torch.backends.cudnn.allow_tf32 = False
             torch.backends.cudnn.enabled = False

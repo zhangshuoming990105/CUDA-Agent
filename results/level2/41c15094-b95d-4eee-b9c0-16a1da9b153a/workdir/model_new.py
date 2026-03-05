@@ -22,8 +22,8 @@ class ModelNew(nn.Module):
     @torch.compile
     def forward(self, x):
         # Step 1: Convolution using PyTorch's optimized implementation with TF32
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Calculate conv output
         conv_output = torch.conv2d(x, self.conv.weight, self.conv.bias, stride=1, padding=0, dilation=1)
@@ -40,7 +40,7 @@ class ModelNew(nn.Module):
         # Reshape back
         fused_output = fused_output.view(128, 32, 254, 254)
         
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return fused_output

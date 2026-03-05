@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "5.428482277285545",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Model that performs a 3D transposed convolution, scales the output, applies batch normalization, \n    and then performs global average pooling. \n    \"\"\"\n    def __init__(self, in_channels, out_channels, kernel_size, scale_factor, eps=1e-5, momentum=0.1):\n        super(Model, self).__init__()\n        self.conv_transpose = nn.ConvTranspose3d(in_channels, out_channels, kernel_size)\n        self.scale_factor = scale_factor\n        self.batch_norm = nn.BatchNorm3d(out_channels, eps=eps, momentum=momentum)\n        self.global_avg_pool = nn.AdaptiveAvgPool3d((1, 1, 1))\n\n    def forward(self, x):\n        x = self.conv_transpose(x)\n        x = x * self.scale_factor\n        x = self.batch_norm(x)\n        x = self.global_avg_pool(x)\n        return x\n\nbatch_size = 16\nin_channels = 64\nout_channels = 128\ndepth, height, width = 16, 32, 32\nkernel_size = 5\nscale_factor = 2.0\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_channels, depth, height, width)]\n\ndef get_init_inputs():\n    return [in_channels, out_channels, kernel_size, scale_factor]",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 13.63,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 27784.586,
-    "hygon_torch_compile_us": 25812.775,
-    "hygon_cuda_extension_us": 14956.618,
-    "hygon_speedup_torch_baseline": 1.857678,
-    "hygon_speedup_torch_compile": 1.725843
+    "hygon_torch_baseline_us": 28179.434,
+    "hygon_torch_compile_us": 26262.036,
+    "hygon_cuda_extension_us": 15138.013,
+    "hygon_speedup_torch_baseline": 1.861502,
+    "hygon_speedup_torch_compile": 1.73484
 }

@@ -47,8 +47,8 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, out_channels, height_out, width_out).
         """
         # Enable TF32 for faster convolutions
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Step 1: Depthwise convolution
         x = torch.conv2d(x, self.depthwise.weight, bias=None, stride=self.stride, padding=self.padding, dilation=self.dilation, groups=x.size(1))
@@ -57,6 +57,6 @@ class ModelNew(nn.Module):
         x = torch.conv2d(x, self.pointwise.weight, bias=None, stride=1, padding=0, dilation=1)
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         return x

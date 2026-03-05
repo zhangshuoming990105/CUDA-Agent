@@ -17,8 +17,8 @@ class ModelNew(nn.Module):
         total_bias = self.conv_transpose.bias + self.bias.squeeze()
         
         # Step 2: Use PyTorch's tensor core optimized ConvTranspose with TF32
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         x = torch.conv_transpose2d(
             x,
@@ -29,8 +29,8 @@ class ModelNew(nn.Module):
             output_padding=0
         )
         
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Step 3: Fused postprocessing
         output = cuda_extension.fused_postprocessing_forward(x)

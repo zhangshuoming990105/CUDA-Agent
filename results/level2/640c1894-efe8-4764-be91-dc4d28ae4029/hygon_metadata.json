@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "4.322413895581492",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Model that performs average pooling, 3D transposed convolution, clamping,\n    spatial softmax, and multiplication by a learnable scale.\n    \"\"\"\n    def __init__(self, in_channels, out_channels, kernel_size, stride, padding, output_padding, pool_kernel_size, clamp_min, clamp_max):\n        super(Model, self).__init__()\n        self.avg_pool = nn.AvgPool3d(pool_kernel_size)\n        self.conv_transpose = nn.ConvTranspose3d(in_channels, out_channels, kernel_size, stride=stride, padding=padding, output_padding=output_padding)\n        self.clamp_min = clamp_min\n        self.clamp_max = clamp_max\n        self.scale = nn.Parameter(torch.ones(1, out_channels, 1, 1, 1))\n\n    def forward(self, x):\n        \"\"\"\n        Args:\n            x (torch.Tensor): Input tensor of shape (batch_size, in_channels, depth, height, width).\n\n        Returns:\n            torch.Tensor: Output tensor of shape (batch_size, out_channels, depth, height, width).\n        \"\"\"\n        x = self.avg_pool(x)\n        x = self.conv_transpose(x)\n        x = torch.clamp(x, self.clamp_min, self.clamp_max)\n        b, c, d, h, w = x.shape\n        x = x.view(b, c, -1)                     # flatten spatial dims\n        x = torch.softmax(x, dim=2)\n        x = x.view(b, c, d, h, w)\n        x = x * self.scale\n        return x\n\nbatch_size = 32\nin_channels = 32\nout_channels = 64\ndepth, height, width = 32, 64, 64\nkernel_size = 3\nstride = 2\npadding = 1\noutput_padding = 1\npool_kernel_size = 2\nclamp_min = 0.0\nclamp_max = 1.0\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_channels, depth, height, width)]\n\ndef get_init_inputs():\n    return [in_channels, out_channels, kernel_size, stride, padding, output_padding, pool_kernel_size, clamp_min, clamp_max]\n",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 14.01,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 37814.093,
-    "hygon_torch_compile_us": 27832.816,
-    "hygon_cuda_extension_us": 27541.302,
-    "hygon_speedup_torch_baseline": 1.372996,
-    "hygon_speedup_torch_compile": 1.010585
+    "hygon_torch_baseline_us": 37633.878,
+    "hygon_torch_compile_us": 27968.927,
+    "hygon_cuda_extension_us": 27372.223,
+    "hygon_speedup_torch_baseline": 1.374893,
+    "hygon_speedup_torch_compile": 1.0218
 }

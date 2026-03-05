@@ -17,8 +17,8 @@ class ModelNew(nn.Module):
     @torch.autocast(device_type='cuda', dtype=torch.float16)
     def forward(self, x):
         # Enable TF32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.enabled = True
         
         # Use PyTorch's transposed convolution (uses Tensor Cores)
@@ -44,8 +44,8 @@ class ModelNew(nn.Module):
         x *= self.scale
         
         # Disable TF32 to restore default behavior
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.enabled = False
         
         return x.to(torch.float32)

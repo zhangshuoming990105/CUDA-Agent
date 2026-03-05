@@ -77,8 +77,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Use TF32 for faster convolutions
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Branch 1x1 using PyTorch optimized conv
         branch1x1 = torch.conv2d(x, self.branch1x1.weight, self.branch1x1.bias, stride=[1, 1], padding=[0, 0], dilation=[1, 1])
@@ -100,8 +100,8 @@ class ModelNew(nn.Module):
         result = torch.cat(outputs, 1)
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return result
 

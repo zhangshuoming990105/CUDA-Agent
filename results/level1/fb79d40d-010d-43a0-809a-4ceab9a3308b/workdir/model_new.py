@@ -26,8 +26,8 @@ class ModelNew(nn.Module):
         Performs the 2D convolution using cuDNN with TF32 optimization.
         """
         # Enable TF32 for better performance on NVIDIA Ampere and later GPUs
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Convert stride, padding, dilation to list
         stride = [self.stride, self.stride]
@@ -38,7 +38,7 @@ class ModelNew(nn.Module):
         output = cuda_extension.conv_forward(x, self.conv2d.weight, self.conv2d.bias, stride, padding, dilation)
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return output

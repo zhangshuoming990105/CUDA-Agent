@@ -18,7 +18,7 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Use TF32 for faster matrix multiplies
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # First linear layer: matmul + fused bias + sigmoid
         x = x @ self.linear1.weight.t()  # (16384, 4096)
@@ -29,6 +29,6 @@ class ModelNew(nn.Module):
         x = cuda_extension.bias_logsumexp_fused_forward(x, self.linear2.bias)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return x

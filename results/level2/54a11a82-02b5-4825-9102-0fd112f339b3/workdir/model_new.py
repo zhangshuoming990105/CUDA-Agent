@@ -22,8 +22,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for faster ConvTranspose
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Step 1: ConvTranspose using PyTorch (with TF32)
         # Use functional API to avoid nn.Module overhead
@@ -40,7 +40,7 @@ class ModelNew(nn.Module):
         fused_out = cuda_extension.fused_post_process_forward(conv_out, self.bias)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return fused_out

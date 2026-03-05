@@ -22,12 +22,12 @@ class ModelNew(nn.Module):
         using PyTorch's optimized operations with TF32.
         """
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Use PyTorch's built-in cumprod which is optimized
         result = x.cumprod(dim=1)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return result

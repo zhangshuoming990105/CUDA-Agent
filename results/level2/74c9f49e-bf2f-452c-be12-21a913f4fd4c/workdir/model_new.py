@@ -17,13 +17,13 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TensorFloat32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Step 1: Matrix multiplication using PyTorch's optimized implementation with TF32
         x = x @ self.matmul.weight.t() + self.matmul.bias
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Step 2: Fused swish, bias addition, and group norm
         x = cuda_extension.fused_swish_add_bias_group_norm_forward(

@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "2.628790280464624",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a matrix multiplication, applies Swish activation, and scales the result.\n    \"\"\"\n    def __init__(self, in_features, out_features, scaling_factor):\n        super(Model, self).__init__()\n        self.matmul = nn.Linear(in_features, out_features)\n        self.scaling_factor = scaling_factor\n\n    def forward(self, x):\n        x = self.matmul(x)\n        x = x * torch.sigmoid(x)  # Swish activation\n        x = x * self.scaling_factor\n        return x\n\nbatch_size = 128\nin_features = 32768\nout_features = 32768\nscaling_factor = 2.0\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_features)]\n\ndef get_init_inputs():\n    return [in_features, out_features, scaling_factor]",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 14.19,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 22166.884,
-    "hygon_torch_compile_us": 22118.404,
-    "hygon_cuda_extension_us": 145364.734,
-    "hygon_speedup_torch_baseline": 0.152491,
-    "hygon_speedup_torch_compile": 0.152158
+    "hygon_torch_baseline_us": 21373.511,
+    "hygon_torch_compile_us": 21693.663,
+    "hygon_cuda_extension_us": 21103.558,
+    "hygon_speedup_torch_baseline": 1.012792,
+    "hygon_speedup_torch_compile": 1.027962
 }

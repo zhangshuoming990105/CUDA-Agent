@@ -17,7 +17,7 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TensorFloat32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Matrix multiplication
         gemm_out = x @ self.linear.weight.t()
@@ -26,6 +26,6 @@ class ModelNew(nn.Module):
         output = cuda_extension.fused_post_linear_forward(gemm_out, self.linear.bias)
         
         # Disable TensorFloat32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return output

@@ -13,8 +13,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Use torch's optimized ConvTranspose with TF32, without bias
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         conv_out = torch.conv_transpose3d(
             x, 
@@ -29,7 +29,7 @@ class ModelNew(nn.Module):
         # Use fused post-conv kernel (includes both biases)
         x = cuda_extension.fused_post_conv_forward(conv_out, self.conv_transpose.bias, self.bias)
         
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x

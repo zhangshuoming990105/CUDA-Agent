@@ -20,7 +20,7 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, hidden_size).
         """
         # Enable TF32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         if self._weight_column_sum is None:
             # Compute sum of columns of weight
@@ -30,7 +30,7 @@ class ModelNew(nn.Module):
         x = x.matmul(self._weight_column_sum)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Apply scaling
         x = x / 2 * self.scaling_factor

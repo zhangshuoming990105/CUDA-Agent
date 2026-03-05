@@ -24,8 +24,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TensorFloat32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Custom layer norm
         x_norm1 = cuda_extension.layernorm_forward(x, self.ln_1.weight, self.ln_1.bias,
@@ -41,8 +41,8 @@ class ModelNew(nn.Module):
         x = x + mlp_out
         
         # Disable TensorFloat32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x
         

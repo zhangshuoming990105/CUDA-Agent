@@ -26,13 +26,13 @@ class ModelNew(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # Input is NCHW: (8, 3, 16, 128, 128)
         # Convert to 4D for PyTorch's optimizations? Wait, let's use PyTorch's functional API with TF32
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         output = torch.conv3d(x, self.conv3d.weight, self.conv3d.bias if hasattr(self.conv3d, 'bias') else None,
                              self.stride, self.padding, self.dilation)
         
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return output

@@ -20,13 +20,13 @@ class ModelNew(nn.Module):
             Output tensor of shape (M, N)
         """
         # Save current TF32 setting
-        tf32_allowed = torch.backends.cuda.matmul.allow_tf32
+        # tf32_allowed = torch.backends.cuda.matmul.allow_tf32
         try:
             # Enable TF32
-            torch.backends.cuda.matmul.allow_tf32 = True
+            # torch.backends.cuda.matmul.allow_tf32 = True
             # Perform matrix multiplication
             result = torch.matmul(A, B)
         finally:
             # Restore previous TF32 setting
-            torch.backends.cuda.matmul.allow_tf32 = tf32_allowed
+            # torch.backends.cuda.matmul.allow_tf32 = tf32_allowed
         return result

@@ -23,10 +23,10 @@ class ModelNew(nn.Module):
         weight = self.matmul.weight
         
         # Enable TF32 for this operation
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         x = x @ weight.T
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Step 2: Use custom fused kernel for all postprocessing steps
         x = cuda_extension.fused_postprocess_forward(

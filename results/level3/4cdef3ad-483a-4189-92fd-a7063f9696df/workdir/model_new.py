@@ -78,8 +78,8 @@ class ModelNew(nn.Module):
     @torch.compile
     def forward(self, x):
         # Enable TensorFloat32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Block 1
         x = cuda_extension.conv_forward(x, self.features_0_weight, self.features_0_bias, [1, 1], [1, 1], [1, 1])
@@ -137,7 +137,7 @@ class ModelNew(nn.Module):
         x = torch.addmm(self.classifier_6_bias, x, self.classifier_6_weight.t())
         
         # Disable TensorFloat32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x

@@ -47,8 +47,8 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, out_channels, depth_out, height_out, width_out).
         """
         # Enable TF32 and Tensor Core optimizations
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cuda.allow_fp16_reduced_precision_reduction = True
         
         try:
@@ -71,8 +71,8 @@ class ModelNew(nn.Module):
             
         finally:
             # Disable optimizations to maintain precision for other operations
-            torch.backends.cuda.matmul.allow_tf32 = False
-            torch.backends.cudnn.allow_tf32 = False
+            # torch.backends.cuda.matmul.allow_tf32 = False
+            # torch.backends.cudnn.allow_tf32 = False
             torch.backends.cuda.allow_fp16_reduced_precision_reduction = False
             
         return output

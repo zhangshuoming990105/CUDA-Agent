@@ -3,3 +3,6 @@
 0	2042	1772628042576153280	fused_bias_mish_vectorized.cuda.o	6bad04b9d0607fba
 0	3688	1772628044227156280	binding.o	a8b83a95bcf1bc09
 0	9855	1772628050395167486	fused_bias_mish_vectorized_binding_hip.o	71884694a5580db7
+0	2240	1772692600932775078	fused_bias_mish_vectorized.cuda.o	809c630028c7e57c
+0	3818	1772692602516778005	binding.o	a663eab96ba6b0cd
+0	10212	1772692608910789820	fused_bias_mish_vectorized_binding_hip.o	dcab2a0ed6b80ca6

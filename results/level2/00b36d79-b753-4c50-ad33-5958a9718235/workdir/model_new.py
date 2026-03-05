@@ -16,7 +16,7 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Use fused GEMM + bias
         weight = self.gemm.weight
@@ -24,7 +24,7 @@ class ModelNew(nn.Module):
         x = torch.addmm(bias, x, weight.T)
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Use fused kernel for scale + batch norm
         x = cuda_extension.fused_post_gemm_forward(x, self.scale, 

@@ -15,7 +15,7 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TensorFloat32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Step 1: Compute matrix multiplication using PyTorch's optimized implementation
         # This should use cuBLAS under the hood with TF32
@@ -25,7 +25,7 @@ class ModelNew(nn.Module):
         x = cuda_extension.fused_bias_gelu_softmax_forward(matmul_out, self.linear.bias)
         
         # Disable TensorFloat32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         return x
 
 batch_size = 1024

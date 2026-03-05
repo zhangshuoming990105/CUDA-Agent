@@ -20,7 +20,7 @@ class ModelNew(nn.Module):
         Returns:
             torch.Tensor: Output tensor of shape (N, M, L).
         """
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         result = torch.matmul(A, B)
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         return result

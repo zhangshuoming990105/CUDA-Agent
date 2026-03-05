@@ -53,7 +53,7 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, out_channels, height_out, width_out).
         """
         # Enable TF32
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Split input and weight into groups
         x_groups = x.chunk(self.groups, dim=1)
@@ -75,6 +75,6 @@ class ModelNew(nn.Module):
         output = torch.cat(outputs, dim=1)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return output

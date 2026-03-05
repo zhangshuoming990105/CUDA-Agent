@@ -17,8 +17,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Calculate ConvTranspose output using PyTorch's optimized implementation
         # This uses cuDNN and other optimizations under the hood
@@ -36,7 +36,7 @@ class ModelNew(nn.Module):
         output = cuda_extension.fused_bias_clamp_div_optimized_forward(conv_out, self.conv_transpose.bias, self.min_value, self.divisor)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return output

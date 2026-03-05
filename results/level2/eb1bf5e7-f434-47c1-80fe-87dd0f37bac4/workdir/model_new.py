@@ -23,9 +23,9 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, out_features).
         """
         # Step 1: Linear layer (matmul + bias) using cuBLAS with TF32 enabled
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         x = x @ self.matmul.weight.T + self.matmul.bias
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Step 2: Fused AvgPool + GELU + Scale + Max operation
         x = cuda_extension.fused_postprocess_forward(x)

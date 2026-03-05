@@ -16,8 +16,8 @@ class ModelNew(nn.Module):
         Performs transposed 3D convolution using Tensor Core with FP16 and fused operations.
         """
         # Enable TF32
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.enabled = True
         
         # Use PyTorch's automatic mixed precision
@@ -33,8 +33,8 @@ class ModelNew(nn.Module):
                                           self.conv_transpose3d.groups)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.enabled = False
         
         # Convert back to float32 for output

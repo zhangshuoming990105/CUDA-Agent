@@ -13,8 +13,8 @@ class ModelNew(nn.Module):
     
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # Use PyTorch's native implementation with TF32
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.enabled = True
         
         output = torch.conv_transpose1d(
@@ -28,8 +28,8 @@ class ModelNew(nn.Module):
             self.conv1d_transpose.dilation
         )
         
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.enabled = False
         
         return output

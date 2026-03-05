@@ -31,7 +31,7 @@ class ModelNew(nn.Module):
         out_features = 4096
         
         # Enable TF32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Compute matrix multiplication without bias
         matmul_out = x @ self.matmul.weight.t()
@@ -41,6 +41,6 @@ class ModelNew(nn.Module):
             matmul_out, self.matmul.bias, batch_size, out_features)
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return output

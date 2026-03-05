@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "3.1237568615010027",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Performs 3D tensor-matrix multiplication.\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n    \n    def forward(self, A, B):\n        \"\"\"\n        Performs 3D tensor-matrix multiplication.\n\n        Args:\n            A (torch.Tensor): Input 3D tensor of shape (N, M, K).\n            B (torch.Tensor): Input matrix of shape (K, L).\n\n        Returns:\n            torch.Tensor: Output tensor of shape (N, M, L), resulting from the multiplication of A and B along the last dimension of A.\n        \"\"\"\n        return torch.matmul(A, B)\n\nN = 16\nM = 1024\nK = 2048\nL = 768\n\ndef get_inputs():\n    A = torch.rand(N, M, K)\n    B = torch.rand(K, L)\n    return [A, B]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 7.2,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 2203.587,
-    "hygon_torch_compile_us": 2178.787,
-    "hygon_cuda_extension_us": 2010.651,
-    "hygon_speedup_torch_baseline": 1.095957,
-    "hygon_speedup_torch_compile": 1.083623
+    "hygon_torch_baseline_us": 2191.142,
+    "hygon_torch_compile_us": 2181.942,
+    "hygon_cuda_extension_us": 2184.118,
+    "hygon_speedup_torch_baseline": 1.003216,
+    "hygon_speedup_torch_compile": 0.999004
 }

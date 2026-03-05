@@ -12,8 +12,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for faster convolution
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.enabled = True
 
         # Use custom cuDNN implementation for convolution
@@ -22,8 +22,8 @@ class ModelNew(nn.Module):
                                                list(self.conv.dilation))
 
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.enabled = False
 
         # Use custom fused post-conv kernel

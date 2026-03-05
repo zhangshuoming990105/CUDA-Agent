@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "1.7386634823922704",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a Softplus activation.\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n    \n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        \"\"\"\n        Applies Softplus activation to the input tensor.\n\n        Args:\n            x (torch.Tensor): Input tensor of any shape.\n\n        Returns:\n            torch.Tensor: Output tensor with Softplus applied, same shape as input.\n        \"\"\"\n        return torch.nn.functional.softplus(x)\n\nbatch_size = 4096\ndim = 393216\n\ndef get_inputs():\n    x = torch.rand(batch_size, dim)\n    return [x]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 7.5,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 24594.83,
-    "hygon_torch_compile_us": 21309.572,
-    "hygon_cuda_extension_us": 17462.016,
-    "hygon_speedup_torch_baseline": 1.408476,
-    "hygon_speedup_torch_compile": 1.220339
+    "hygon_torch_baseline_us": 24525.34,
+    "hygon_torch_compile_us": 21129.32,
+    "hygon_cuda_extension_us": 17527.213,
+    "hygon_speedup_torch_baseline": 1.399272,
+    "hygon_speedup_torch_compile": 1.205515
 }

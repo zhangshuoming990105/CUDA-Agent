@@ -5,3 +5,8 @@
 0	4004	1772626765225821361	binding.o	8571a32d8673a534
 0	9995	1772626771216844755	fused_softmax_bias_scale_sigmoid_binding_hip.o	c407a5b686b3e680
 1	10387	1772626771608846286	fused_bias_scale_sigmoid_binding_hip.o	8f93fa097a72b10a
+1	2035	1772692467798529061	fused_bias_scale_sigmoid.cuda.o	5653b63a6413bb71
+1	2065	1772692467826529113	fused_softmax_bias_scale_sigmoid.cuda.o	9cbfb343bcc20092
+1	3910	1772692469678532535	binding.o	a4bda90be1f1dda6
+0	10377	1772692476145544485	fused_bias_scale_sigmoid_binding_hip.o	4f1812e560e9855
+1	10433	1772692476202544591	fused_softmax_bias_scale_sigmoid_binding_hip.o	1ac4866dfbbf25a3

@@ -37,8 +37,8 @@ class ModelNew(nn.Module):
         x_reshaped = x.view(B, C, seq_len).permute(2, 0, 1)
         
         # Enable TF32 for faster matrix operations
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # 1. Compute q, k, v using in_proj
         qkv = x_reshaped @ self.attn.in_proj_weight.t() + self.attn.in_proj_bias
@@ -63,8 +63,8 @@ class ModelNew(nn.Module):
         out = out @ self.attn.out_proj.weight.t() + self.attn.out_proj.bias
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # 6. Residual connection
         out = out + x_reshaped

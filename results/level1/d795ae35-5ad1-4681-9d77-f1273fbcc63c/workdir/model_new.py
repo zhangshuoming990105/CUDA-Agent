@@ -34,8 +34,8 @@ class ModelNew(nn.Module):
         """
         # Enable cuDNN and TF32 for maximum performance
         torch.backends.cudnn.enabled = True
-        torch.backends.cudnn.allow_tf32 = True
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Use PyTorch's functional API which should use cuDNN
         output = torch.conv_transpose3d(
@@ -50,7 +50,7 @@ class ModelNew(nn.Module):
         
         # Disable cuDNN and TF32 for other operations
         torch.backends.cudnn.enabled = False
-        torch.backends.cudnn.allow_tf32 = False
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return output

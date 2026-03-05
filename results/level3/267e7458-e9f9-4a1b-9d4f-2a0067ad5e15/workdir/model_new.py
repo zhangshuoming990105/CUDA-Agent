@@ -34,16 +34,16 @@ class ModelNew(nn.Module):
         )
         
         # Expand 3x3 convolution with TF32 + ReLU
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         x3_conv = cuda_extension.conv_forward(
             x, self.expand3x3.weight, self.expand3x3.bias, [1, 1], [1, 1], [1, 1]
         )
         x3 = x3_conv.clamp_min(0.0)
         
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Optimized Concatenation
         return cuda_extension.optimized_concat_forward([x1, x3], 1)

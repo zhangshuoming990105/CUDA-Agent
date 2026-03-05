@@ -15,8 +15,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Step 1: Linear layer using torch.matmul with TF32
         x = x @ self.fc.weight.t() + self.fc.bias
@@ -28,7 +28,7 @@ class ModelNew(nn.Module):
         x = cuda_extension.fused_leakyrelu_sum_forward(x, self.negative_slope)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x

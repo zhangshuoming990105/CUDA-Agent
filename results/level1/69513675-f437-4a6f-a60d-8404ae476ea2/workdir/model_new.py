@@ -22,16 +22,16 @@ class ModelNew(nn.Module):
             Output tensor of shape (M, N).
         """
         # Enable TF32 for this operation
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # First compute B @ A, which is (N, K) @ (K, M) = (N, M)
         # Then transpose to get (M, N)
         result = (B @ A).T
         
         # Disable TF32 after
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return result
 

@@ -29,8 +29,8 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, out_channels, D', H', W').
         """
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Convert to float16 for better performance on tensor cores
         x_fp16 = x.half()
@@ -52,8 +52,8 @@ class ModelNew(nn.Module):
         bias_fp32 = self.conv.bias.float()
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Use fused Bias + Mish + Tanh kernel
         output = cuda_extension.fused_conv_bias_mish_tanh_forward(conv_out_fp32, bias_fp32)

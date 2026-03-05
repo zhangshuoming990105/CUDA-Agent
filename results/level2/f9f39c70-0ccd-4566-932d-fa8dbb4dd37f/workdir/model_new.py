@@ -23,8 +23,8 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, hidden_size).
         """
         # Enable TF32 for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Use the same weight and bias as the original model
         weight = self.gemm.weight
@@ -34,8 +34,8 @@ class ModelNew(nn.Module):
         x = x.matmul(weight.transpose(0, 1))
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Use fused kernel for bias + sigmoid + scaling + residual
         x = cuda_extension.fused_bias_sigmoid_scaling_residual_forward(x, bias)

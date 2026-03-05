@@ -35,7 +35,7 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor after Max reduction over the specified dimension.
         """
         # Enable TF32
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Reshape for efficient reduction
         x_reshaped = x.permute(0, 2, 1).contiguous().view(-1, 4096)
@@ -44,6 +44,6 @@ class ModelNew(nn.Module):
         result = x_reshaped.amax(dim=1).view(128, 4095)
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return result

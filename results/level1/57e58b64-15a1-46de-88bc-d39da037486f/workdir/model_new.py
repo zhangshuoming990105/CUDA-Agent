@@ -40,8 +40,8 @@ class ModelNew(nn.Module):
         # This approach isn't working. Let's use torch's built-in method but optimize it properly.
         
         # Use torch's functional with TF32 and other optimizations
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.enabled = True
         
         # Use lower precision for the weight if possible
@@ -60,8 +60,8 @@ class ModelNew(nn.Module):
         
         output = output.to(torch.float32)
         
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.enabled = False
         
         return output

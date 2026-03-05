@@ -83,8 +83,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TF32 for all operations
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.enabled = True
         
         x = cuda_extension.conv_forward(x, self.conv1.weight, None, [self.conv1.stride[0], self.conv1.stride[1]],
@@ -107,7 +107,7 @@ class ModelNew(nn.Module):
         x = torch.matmul(x, self.fc.weight.transpose(0, 1)) + self.fc.bias
         
         # Disable TF32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
 
         return x

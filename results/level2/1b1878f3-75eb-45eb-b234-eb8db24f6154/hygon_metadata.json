@@ -5,11 +5,12 @@
     "speedup_torch_baseline": "374.64654120821587",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Model that performs a matrix multiplication, division, summation, and scaling.\n    \"\"\"\n    def __init__(self, input_size, hidden_size, scaling_factor):\n        super(Model, self).__init__()\n        self.weight = nn.Parameter(torch.randn(hidden_size, input_size))\n        self.scaling_factor = scaling_factor\n\n    def forward(self, x):\n        \"\"\"\n        Args:\n            x (torch.Tensor): Input tensor of shape (batch_size, input_size).\n        Returns:\n            torch.Tensor: Output tensor of shape (batch_size, hidden_size).\n        \"\"\"\n        x = torch.matmul(x, self.weight.T)  # Gemm\n        x = x / 2  # Divide\n        x = torch.sum(x, dim=1, keepdim=True) # Sum\n        x = x * self.scaling_factor  # Scaling\n        return x\n\n\nbatch_size   = 1024  \ninput_size   = 8192  \nhidden_size  = 8192 \nscaling_factor = 1.5\n\ndef get_inputs():\n    return [torch.rand(batch_size, input_size)]\n\ndef get_init_inputs():\n    return [input_size, hidden_size, scaling_factor]",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 13.99,
-    "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 9650.487,
-    "hygon_torch_compile_us": 9408.767,
-    "hygon_cuda_extension_us": 163.544,
-    "hygon_speedup_torch_baseline": 59.008505,
-    "hygon_speedup_torch_compile": 57.530493
+    "hygon_compile_time_sec": 0.0,
+    "hygon_verify_success": false,
+    "hygon_torch_baseline_us": 9480.421,
+    "hygon_torch_compile_us": 9457.189,
+    "hygon_cuda_extension_us": 168.064,
+    "hygon_speedup_torch_baseline": 56.409588,
+    "hygon_speedup_torch_compile": 56.271355,
+    "hygon_verify_error": "[PASS] check 1/5\n[PASS] check 2/5\n[PASS] check 3/5\n[PASS] check 4/5\n\nTraceback (most recent call last):\n  File \"/usr/lib/python3.10/runpy.py\", line 196, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/workspace/workspace/cuda-agent-base/CUDA-Agent/results/level2/1b1878f3-75eb-45eb-b234-eb8db24f6154/workdir/utils/verification.py\", line 103, in <module>\n    main()\n  File \"/workspace/workspace/cuda-agent-base/CUDA-Agent/results/level2/1b1878f3-75eb-45eb-b234-eb8db24f6154/workdir/utils/verification.py\", line 95, in main\n    check_equal(cuda_output, torch_output)\n  File \"/workspace/workspace/cuda-agent-base/CUDA-Agent/results/level2/1b1878f3-75eb-45eb-b234-eb8db24f6154/workdir/utils/verification.py\", line 35, in check_equal\n    torch.testing.assert_close(actual, expected, atol=1e-2, rtol=1e-2)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/testing/_comparison.py\", line 1524, in assert_close\n    raise error_metas[0].to_error(msg)\nAssertionError: Tensor-likes are not close!\n\nMismatched elements: 1 / 1024 (0.1%)\nGreatest absolute difference: 0.01123809814453125 at index (748, 0) (up to 0.01 allowed)\nGreatest relative difference: 0.15343749523162842 at index (748, 0) (up to 0.01 allowed)"
 }

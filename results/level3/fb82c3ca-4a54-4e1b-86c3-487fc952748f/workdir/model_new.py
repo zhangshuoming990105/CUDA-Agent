@@ -26,16 +26,16 @@ class ModelNew(nn.Module):
         """
         
         # Enable TF32 and cuDNN for better performance
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.enabled = True
         
         # Forward propagate LSTM - we only need the state
         _, state = self.lstm(x, (h0, c0))
         
         # Disable TF32 and cuDNN for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.enabled = False
         
         # Return the cell state (same as original)

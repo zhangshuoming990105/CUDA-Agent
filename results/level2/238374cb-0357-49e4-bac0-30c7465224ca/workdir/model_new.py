@@ -40,8 +40,8 @@ class ModelNew(nn.Module):
             torch.Tensor: Output tensor of shape (batch_size, out_channels, D', H', W').
         """
         # Enable TF32 for better performance
-        torch.backends.cudnn.allow_tf32 = True
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Step 1: Compute ConvTranspose
         output = torch.conv_transpose3d(x, self.conv_transpose.weight, self.conv_transpose.bias, 
@@ -51,7 +51,7 @@ class ModelNew(nn.Module):
         output = self.fused_layernorm_gelu(output, self.layer_norm.weight, self.layer_norm.bias, self.layer_norm.eps)
         
         # Disable TF32
-        torch.backends.cudnn.allow_tf32 = False
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return output

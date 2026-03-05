@@ -11,7 +11,7 @@ class ModelNew(nn.Module):
     })
     def forward(self, predictions, targets):
         # Enable TF32
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Calculate squared difference
         squared_diff = torch.sub(predictions, targets).square()
@@ -20,6 +20,6 @@ class ModelNew(nn.Module):
         mean_val = squared_diff.flatten().mean()
         
         # Restore default
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return mean_val

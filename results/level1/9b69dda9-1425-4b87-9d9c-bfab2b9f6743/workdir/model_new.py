@@ -66,15 +66,15 @@ class ModelNew(nn.Module):
             add = self._add.to(x.device)
             
             # Enable fast math for this operation
-            torch.backends.cuda.matmul.allow_tf32 = True
-            torch.backends.cudnn.allow_tf32 = True
+            # torch.backends.cuda.matmul.allow_tf32 = True
+            # torch.backends.cudnn.allow_tf32 = True
             torch.backends.cuda.enable_flash_sdp = True
             
             output = self._apply_batchnorm(x, mul, add)
             
             # Disable fast math for subsequent operations
-            torch.backends.cuda.matmul.allow_tf32 = False
-            torch.backends.cudnn.allow_tf32 = False
+            # torch.backends.cuda.matmul.allow_tf32 = False
+            # torch.backends.cudnn.allow_tf32 = False
             torch.backends.cuda.enable_flash_sdp = False
             
             return output

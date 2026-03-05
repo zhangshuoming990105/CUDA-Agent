@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "12.960636299783202",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Model that performs a transposed convolution, applies Mish activation, adds a value, \n    applies Hardtanh activation, and scales the output.\n    \"\"\"\n    def __init__(self, in_channels, out_channels, kernel_size, stride, padding, output_padding, add_value, scale):\n        super(Model, self).__init__()\n        self.conv_transpose = nn.ConvTranspose2d(in_channels, out_channels, kernel_size, stride, padding, output_padding)\n        self.add_value = add_value\n        self.scale = scale\n\n    def forward(self, x):\n        x = self.conv_transpose(x)\n        x = torch.nn.functional.mish(x) # Mish activation\n        x = x + self.add_value\n        x = torch.nn.functional.hardtanh(x, min_val=-1, max_val=1) # Hardtanh activation\n        x = x * self.scale # Scaling\n        return x\n\nbatch_size = 128\nin_channels  = 64  \nout_channels = 64  \nheight = width = 128  \nkernel_size  = 3\nstride       = 2  \npadding      = 1\noutput_padding = 1\nadd_value = 0.5\nscale = 2\n\ndef get_inputs():\n    return [torch.rand(batch_size, in_channels, height, width)]\n\ndef get_init_inputs():\n    return [in_channels, out_channels, kernel_size, stride, padding, output_padding, add_value, scale]",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 7.79,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 93158.716,
-    "hygon_torch_compile_us": 64411.261,
-    "hygon_cuda_extension_us": 20996.091,
-    "hygon_speedup_torch_baseline": 4.436955,
-    "hygon_speedup_torch_compile": 3.067774
+    "hygon_torch_baseline_us": 86742.853,
+    "hygon_torch_compile_us": 56531.775,
+    "hygon_cuda_extension_us": 16174.043,
+    "hygon_speedup_torch_baseline": 5.36309,
+    "hygon_speedup_torch_compile": 3.495216
 }

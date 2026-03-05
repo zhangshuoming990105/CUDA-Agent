@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "2.6569582815546324",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Performs batched matrix multiplication (C = A * B) where A, B, and C have the same batch dimension.\n    \"\"\"\n    def __init__(self):\n        super(Model, self).__init__()\n    \n    def forward(self, A: torch.Tensor, B: torch.Tensor) -> torch.Tensor:\n        \"\"\"\n        Performs batched matrix multiplication.\n\n        Args:\n            A: Input tensor of shape (batch_size, m, k).\n            B: Input tensor of shape (batch_size, k, n).\n\n        Returns:\n            C: Output tensor of shape (batch_size, m, n).\n        \"\"\"\n        return torch.bmm(A, B)\n\nbatch_size = 128\nm = 128 * 4\nk = 256 * 4\nn = 512 * 4\n\ndef get_inputs():\n    A = torch.rand(batch_size, m, k)\n    B = torch.rand(batch_size, k, n)\n    return [A, B]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 13.82,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 10216.124,
-    "hygon_torch_compile_us": 10218.155,
-    "hygon_cuda_extension_us": 17568.173,
-    "hygon_speedup_torch_baseline": 0.581513,
-    "hygon_speedup_torch_compile": 0.581629
+    "hygon_torch_baseline_us": 10361.637,
+    "hygon_torch_compile_us": 10310.966,
+    "hygon_cuda_extension_us": 10231.037,
+    "hygon_speedup_torch_baseline": 1.012765,
+    "hygon_speedup_torch_compile": 1.007812
 }

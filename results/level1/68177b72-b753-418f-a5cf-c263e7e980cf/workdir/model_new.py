@@ -12,7 +12,7 @@ def tuned_gelu(x):
     Tuned GELU implementation with all optimizations enabled
     """
     # Enable TF32 for better performance on Ampere+ GPUs
-    torch.backends.cuda.matmul.allow_tf32 = True
+    # torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cuda.use_fast_math = True
     
     # Use precomputed constants
@@ -28,7 +28,7 @@ def tuned_gelu(x):
     result = x * cdf
     
     # Disable optimizations
-    torch.backends.cuda.matmul.allow_tf32 = False
+    # torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cuda.use_fast_math = False
     
     return result

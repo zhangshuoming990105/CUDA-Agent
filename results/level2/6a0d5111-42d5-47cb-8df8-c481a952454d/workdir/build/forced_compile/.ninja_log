@@ -5,3 +5,8 @@
 1	3796	1772626531997244724	binding.o	65c0eb980a89a171
 1	10050	1772626538250254234	fused_scale_pool_bias_binding_hip.o	7e9bb7c4a43260d0
 1	10446	1772626538647254837	fused_transpose_bias_scale_pool_bias_binding_hip.o	5f376e9b9f8ba856
+1	2044	1772692436627471461	fused_scale_pool_bias.cuda.o	38a48f0592ddb9cb
+1	2045	1772692436627471461	fused_transpose_bias_scale_pool_bias.cuda.o	ef6f3fd8b5d28309
+1	3930	1772692438520474959	binding.o	42319a9699124110
+1	10549	1772692445139487190	fused_scale_pool_bias_binding_hip.o	1917607eb777c7a2
+1	10586	1772692445176487258	fused_transpose_bias_scale_pool_bias_binding_hip.o	a7f17d423441314b

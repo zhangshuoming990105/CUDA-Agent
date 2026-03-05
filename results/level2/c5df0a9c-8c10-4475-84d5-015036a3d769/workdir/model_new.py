@@ -15,8 +15,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Enable TensorFloat32 for faster operations
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         # Step 1: 3D Convolution using cuDNN
         x = cuda_extension.conv_forward(x, self.conv.weight, self.conv.bias,
@@ -39,7 +39,7 @@ class ModelNew(nn.Module):
         x = torch.sum(x, dim=self.sum_dim)
         
         # Disable TensorFloat32
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         return x

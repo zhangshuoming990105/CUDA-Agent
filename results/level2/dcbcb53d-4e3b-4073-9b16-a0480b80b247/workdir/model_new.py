@@ -16,13 +16,13 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Use TensorFloat32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # First do the matrix multiplication using torch's matmul (which uses cuBLAS with TF32)
         x = x.matmul(self.matmul.weight.transpose(0, 1))
         
         # Disable TF32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         # Then apply fused bias + dropout + softmax
         x = cuda_extension.fused_bias_dropout_softmax_forward(x, self.matmul.bias, self.dropout_p)

@@ -16,13 +16,13 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Step 1: Convolution with TF32
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         
         conv_out = torch.conv2d(x, self.weight, self.bias, stride=1, padding=0)
         
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         
         # Step 2: Fused operation: subtract 0.5, hardswish, maxpool, mish
         fused_out = cuda_extension.fused_postprocess_forward(conv_out, self.subtract_value)

@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "2.809987993901878",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    A model that performs a matrix multiplication, divides by a scalar, and applies GELU activation.\n    \"\"\"\n    def __init__(self, input_size, output_size, divisor):\n        super(Model, self).__init__()\n        self.linear = nn.Linear(input_size, output_size)\n        self.divisor = divisor\n\n    def forward(self, x):\n        \"\"\"\n        Args:\n            x (torch.Tensor): Input tensor of shape (batch_size, input_size).\n        Returns:\n            torch.Tensor: Output tensor of shape (batch_size, output_size).\n        \"\"\"\n        x = self.linear(x)\n        x = x / self.divisor\n        x = torch.nn.functional.gelu(x)\n        return x\n\nbatch_size = 1024\ninput_size = 8192\noutput_size = 8192\ndivisor = 10.0\n\ndef get_inputs():\n    return [torch.rand(batch_size, input_size)]\n\ndef get_init_inputs():\n    return [input_size, output_size, divisor]",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 13.78,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 9565.765,
-    "hygon_torch_compile_us": 9408.166,
-    "hygon_cuda_extension_us": 11786.029,
-    "hygon_speedup_torch_baseline": 0.811619,
-    "hygon_speedup_torch_compile": 0.798247
+    "hygon_torch_baseline_us": 9822.448,
+    "hygon_torch_compile_us": 9532.184,
+    "hygon_cuda_extension_us": 9875.511,
+    "hygon_speedup_torch_baseline": 0.994627,
+    "hygon_speedup_torch_compile": 0.965235
 }

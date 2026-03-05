@@ -19,8 +19,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Step 1: ConvTranspose using cuDNN with TF32
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.enabled = True
         
         conv_out = torch.conv_transpose2d(
@@ -33,8 +33,8 @@ class ModelNew(nn.Module):
             self.conv_transpose.groups
         )
         
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.enabled = False
 
         # Step 2: Fused GELU + GroupNorm

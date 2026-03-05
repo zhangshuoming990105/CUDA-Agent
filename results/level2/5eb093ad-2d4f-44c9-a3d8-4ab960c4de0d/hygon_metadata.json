@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "2.5201902218198104",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    A model that performs a matrix multiplication, group normalization, leaky ReLU activation, and element-wise sum.\n    \"\"\"\n    def __init__(self, input_size, hidden_size, num_groups, eps=1e-5, negative_slope=0.01):\n        super(Model, self).__init__()\n        self.fc = nn.Linear(input_size, hidden_size)\n        self.gn = nn.GroupNorm(num_groups=num_groups, num_channels=hidden_size, eps=eps)\n        self.leaky_relu = nn.LeakyReLU(negative_slope=negative_slope)\n\n    def forward(self, x):\n        \"\"\"\n        Performs the forward pass of the model.\n\n        Args:\n            x: Input tensor of shape (batch_size, input_size).\n\n        Returns:\n            Output tensor of shape (batch_size, hidden_size).\n        \"\"\"\n        x = self.fc(x)\n        x = self.gn(x)\n        x = self.leaky_relu(x)\n        x = x + x\n        return x\n\n\nbatch_size = 1024\ninput_size = 8192\nhidden_size = 8192\nnum_groups = 512\n\ndef get_inputs():\n    return [torch.rand(batch_size, input_size)]\n\ndef get_init_inputs():\n    return [input_size, hidden_size, num_groups]",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 13.68,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 12315.088,
-    "hygon_torch_compile_us": 9821.868,
-    "hygon_cuda_extension_us": 14079.869,
-    "hygon_speedup_torch_baseline": 0.874659,
-    "hygon_speedup_torch_compile": 0.697582
+    "hygon_torch_baseline_us": 12327.815,
+    "hygon_torch_compile_us": 9779.001,
+    "hygon_cuda_extension_us": 12323.0,
+    "hygon_speedup_torch_baseline": 1.000391,
+    "hygon_speedup_torch_compile": 0.793557
 }

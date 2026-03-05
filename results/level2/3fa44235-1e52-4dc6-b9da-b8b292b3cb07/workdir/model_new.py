@@ -20,8 +20,8 @@ class ModelNew(nn.Module):
 
     def forward(self, x):
         # Step 1: Convolution using Tensor Cores (TF32)
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
         torch.backends.cudnn.enabled = True
         
         x = cuda_extension.conv_forward(
@@ -29,8 +29,8 @@ class ModelNew(nn.Module):
             list(self.conv.stride), list(self.conv.padding), list(self.conv.dilation)
         )
         
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.enabled = False
         
         # Step 2: Fused group norm, min, clamp, dropout

@@ -10,7 +10,7 @@ class ModelNew(nn.Module):
         batch_size, num_heads, seq_len, d_k = Q.shape
         
         # Use TF32 for faster matrix multiplication
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Step 1: Compute Q @ K.transpose(-2, -1)
         qk = Q @ K.transpose(-1, -2)
@@ -23,6 +23,6 @@ class ModelNew(nn.Module):
         output = softmax_qk @ V
         
         # Disable TF32 for other operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return output

@@ -11,8 +11,8 @@ class ModelNew(nn.Module):
     def forward(self, x, h0):
         # Enable cuDNN and TF32
         torch.backends.cudnn.enabled = True
-        torch.backends.cudnn.allow_tf32 = True
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cudnn.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Flatten parameters for better performance
         self.gru.flatten_parameters()
@@ -22,7 +22,7 @@ class ModelNew(nn.Module):
         
         # Disable cuDNN and TF32
         torch.backends.cudnn.enabled = False
-        torch.backends.cudnn.allow_tf32 = False
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cudnn.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return output

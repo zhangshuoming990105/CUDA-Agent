@@ -38,7 +38,7 @@ class ModelNew(nn.Module):
         
     def forward(self, x):
         # Enable TensorFloat32 for faster GEMM
-        torch.backends.cuda.matmul.allow_tf32 = True
+        # torch.backends.cuda.matmul.allow_tf32 = True
         
         # Step 1: GEMM using PyTorch's optimized implementation
         x_gemm = torch.matmul(x, self.gemm.weight.t()) + self.gemm.bias
@@ -47,6 +47,6 @@ class ModelNew(nn.Module):
         output = self.fused_postprocess(x_gemm, self.group_norm.weight, self.group_norm.bias, self.bias)
         
         # Disable TensorFloat32 for subsequent operations
-        torch.backends.cuda.matmul.allow_tf32 = False
+        # torch.backends.cuda.matmul.allow_tf32 = False
         
         return output

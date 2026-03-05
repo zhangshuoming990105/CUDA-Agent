@@ -5,11 +5,11 @@
     "speedup_torch_baseline": "1.074172631882541",
     "pytorch_module": "import torch\nimport torch.nn as nn\n\nclass Model(nn.Module):\n    \"\"\"\n    Simple model that performs a LeakyReLU activation.\n    \"\"\"\n    def __init__(self, negative_slope: float = 0.01):\n        \"\"\"\n        Initializes the LeakyReLU module.\n\n        Args:\n            negative_slope (float, optional): The negative slope of the activation function. Defaults to 0.01.\n        \"\"\"\n        super(Model, self).__init__()\n        self.negative_slope = negative_slope\n    \n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        \"\"\"\n        Applies LeakyReLU activation to the input tensor.\n\n        Args:\n            x (torch.Tensor): Input tensor of any shape.\n\n        Returns:\n            torch.Tensor: Output tensor with LeakyReLU applied, same shape as input.\n        \"\"\"\n        return torch.nn.functional.leaky_relu(x, negative_slope=self.negative_slope)\n\nbatch_size = 4096\ndim = 393216\n\ndef get_inputs():\n    x = torch.rand(batch_size, dim)\n    return [x]\n\ndef get_init_inputs():\n    return []  # No special initialization inputs needed",
     "hygon_compile_success": true,
-    "hygon_compile_time_sec": 7.2,
+    "hygon_compile_time_sec": 0.0,
     "hygon_verify_success": true,
-    "hygon_torch_baseline_us": 18348.232,
-    "hygon_torch_compile_us": 17457.87,
-    "hygon_cuda_extension_us": 17439.583,
-    "hygon_speedup_torch_baseline": 1.052103,
-    "hygon_speedup_torch_compile": 1.001049
+    "hygon_torch_baseline_us": 18321.619,
+    "hygon_torch_compile_us": 17465.996,
+    "hygon_cuda_extension_us": 17442.427,
+    "hygon_speedup_torch_baseline": 1.050405,
+    "hygon_speedup_torch_compile": 1.001351
 }
